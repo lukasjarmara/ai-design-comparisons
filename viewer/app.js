@@ -62,10 +62,17 @@ const shuffle = (list) => {
   return a;
 };
 
+/* Phones keep one row: the options move into the designs menu. */
+const options = $('.options');
+const placeOptions = () => (narrow.matches ? $('.panel').prepend(options) : picker.after(options));
+narrow.addEventListener('change', placeOptions);
+placeOptions();
+
 function drawPicker() {
   $('summary span').textContent = chosen.length === 1 ? '1 design' : `${chosen.length} designs`;
   const row = (v) => `<label class="check"><input type="checkbox" name="design" value="${v.id}" ${chosen.includes(v.id) ? 'checked' : ''}>${nameOf(v)}${blindOrder ? '' : ` <small>${facts(v)}</small>`}</label>`;
-  $('.panel').innerHTML = blindOrder
+  $('.options').classList.toggle('single', chosen.length < 2);
+  $('.list').innerHTML = blindOrder
     ? blindOrder.map((id) => row(allOf(brief).find((v) => v.id === id))).join('')
     : brief.rounds.map((r) => `<h3>${esc(r.name)}</h3>${r.variants.map(row).join('')}`).join('');
 }
@@ -117,7 +124,7 @@ function watch(frame) {
 
 function fit() {
   if (!brief) return;
-  const size = form.size.value, [w, h] = SIZES[size], n = chosen.length, GAP = 14, HEAD = narrow.matches && matchMedia('(pointer: coarse)').matches ? 44 : 40;
+  const size = form.size.value, [w, h] = SIZES[size], n = chosen.length, GAP = 14, HEAD = narrow.matches ? 48 : 40;
   const swipe = narrow.matches && size === 'mobile';
   stage.classList.toggle('swipe', swipe);
   const pad = narrow.matches ? 24 : 32;

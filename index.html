@@ -7,7 +7,7 @@
 <title>AI design comparisons</title>
 <meta name="description" content="The same design briefs built by Claude, GPT and Gemini models, side by side and usable.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c9cac9'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='8' fill='none' stroke='%23c4122f' stroke-width='3.5' transform='rotate(-8 16 16)'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="viewer/style.css">
+<link rel="stylesheet" href="viewer/style.css?v=6e44cd54">
 </head>
 <body>
 <div id="index">
@@ -25,19 +25,21 @@
     <select name="brief" aria-label="Brief"></select>
     <details class="picker">
       <summary><span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <div class="panel"></div>
+      <div class="panel"><div class="list"></div></div>
     </details>
-    <a class="grow button" id="brieflink" target="_blank">Read the brief</a>
-    <label class="check"><input type="checkbox" name="blind">Hide names</label>
-    <label class="check"><input type="checkbox" name="sync" checked>Scroll together</label>
+    <div class="options">
+      <a class="button" id="brieflink" target="_blank">Read the brief</a>
+      <label class="check"><input type="checkbox" name="blind">Hide names</label>
+      <label class="check"><input type="checkbox" name="sync" checked>Scroll together</label>
+    </div>
     <div class="seg" role="radiogroup" aria-label="Screen size">
-      <label><input type="radio" name="size" value="desktop" checked>Desktop</label>
-      <label><input type="radio" name="size" value="mobile">Mobile</label>
+      <label><input type="radio" name="size" value="desktop" checked><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM9 20h6m-3-4v4"/></svg><span>Desktop</span></label>
+      <label><input type="radio" name="size" value="mobile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3h9v18h-9zM11 18h2"/></svg><span>Mobile</span></label>
     </div>
   </form>
   <main class="stage"></main>
 </div>
-<script src="viewer/data.js"></script>
-<script src="viewer/app.js"></script>
+<script src="viewer/data.js?v=41fad4b7"></script>
+<script src="viewer/app.js?v=e411814d"></script>
 </body>
 </html>

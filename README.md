@@ -23,6 +23,7 @@ Costs are the tokens each run used at the provider's API list price in December 
 1. Put the page in `sites/<brief>/<design>/index.html`, using relative paths only.
 2. Save a 16:10 desktop screenshot as `thumbs/<brief>/<design>.webp`.
 3. Add it to a round in [`viewer/data.js`](viewer/data.js).
+4. Run `python3 version.py`, so browsers load the new version instead of a cached one.
 
 There is no build step. Preview with `python3 -m http.server`.
 

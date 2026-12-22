@@ -6,7 +6,7 @@
 }
 * { box-sizing: border-box; margin: 0; }
 ::selection { background: var(--ink); color: #fff; }
-html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--edge) transparent; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; scrollbar-color: var(--edge) transparent; }
 body { background: var(--booth); color: var(--ink); font: 400 16px/1.45 'Familjen Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
 [hidden] { display: none !important; }
 a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
@@ -65,7 +65,10 @@ th { font-weight: 600; }
 body.comparing { display: flex; flex-direction: column; min-height: 100dvh; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 9px 16px; background: var(--bar); position: relative; z-index: 2; }
 .bar .back { padding: 0 9px; }
-.bar .grow { margin-right: auto; }
+.options { flex: 1; display: flex; align-items: center; gap: 8px; }
+.options .button { margin-right: auto; }
+.options.single .check { display: none; }
+.seg svg { display: none; }
 .bar select { font-weight: 700; max-width: 46vw; }
 .seg { display: flex; background: var(--raise); border-radius: 6px; }
 .seg label, .check { position: relative; display: flex; align-items: center; min-height: var(--hit); padding: 0 12px; border-radius: 6px; font-weight: 500; cursor: pointer; white-space: nowrap; }
@@ -108,13 +111,27 @@ iframe { display: block; border: 0; transform-origin: 0 0; background: #fff; }
   h1 { font-size: min(13.6vw, 84px); grid-area: 1 / 1 / 2 / 3; }
   h1 br { display: inline; }
   .github { grid-area: 1 / 2; z-index: 1; }
-  .bar { padding: 8px 10px; column-gap: 5px; justify-content: space-between; font-size: min(15px, 3.6vw); }
-  .bar select { flex: 1 0 40%; min-width: 0; max-width: none; font-size: 16px; }
-  .bar .grow { display: none; }
-  .bar > .check { padding: 0; gap: 5px; }
-  .bar .seg { order: -1; }
-  .bar > .back, .bar > select, .bar > .picker { order: -2; }
-  .bar .seg label { padding: 0 8px; }
+  .bar { flex-wrap: nowrap; gap: 0; padding: 4px 12px 4px 2px; }
+  .bar .back, .bar > select, .bar > .picker > summary, .seg { background-color: transparent; }
+  .bar .back { padding: 0 11px; }
+  .bar .back svg { width: 22px; height: 22px; }
+  .bar > select { field-sizing: content; flex: 0 1 auto; min-width: 0; max-width: none; margin-right: auto; padding: 0 24px 0 2px; font-size: 18px; letter-spacing: -.01em; text-overflow: ellipsis; background-position: right 2px center; }
+  .bar .seg { order: 1; margin-left: 4px; }
+  .seg label { width: 40px; padding: 0; justify-content: center; color: var(--soft); }
+  .seg label:has(:checked) { background: none; color: #fff; }
+  .seg label:has(:checked)::before { content: ''; position: absolute; inset: 4px 2px; border-radius: 6px; background: var(--ink); }
+  .seg svg { display: block; position: relative; width: 20px; height: 20px; pointer-events: none; }
+  .seg span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bar > .picker > summary { padding: 0 6px; gap: 3px; }
+  .panel .options { flex-direction: column; align-items: stretch; gap: 0; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--edge); }
+  .panel .options .button { order: 1; margin: 0; padding: 0 10px; background: none; text-decoration: underline; }
+  .panel .options .check { font-weight: 500; }
+  .panel .check { min-height: 44px; }
+  .panel .list .check { flex-wrap: wrap; gap: 0 8px; padding: 4px 10px 4px 35px; }
+  .panel .list .check input { position: absolute; left: 10px; }
+  .pane header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; gap: 0 8px; min-height: 48px; }
+  .pane p { grid-row: 2; font-size: 14px; line-height: 1.25; }
+  .pane .tools { grid-area: 1 / 2 / 3 / 3; margin-right: -12px; }
   .stage { padding: 4px 12px 12px; }
   .stage.swipe { display: flex; justify-content: flex-start; align-content: normal; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .stage.swipe .pane { flex: none; scroll-snap-align: center; }
