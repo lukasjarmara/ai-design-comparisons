@@ -28,6 +28,6 @@ There is no build step. Preview with `python3 -m http.server`.
 
 ## Third-party material
 
-- FOX.CZ is a real shop. The redesigns are unofficial and use its photos and logo, so they are published as screenshots, not working pages.
+- FOX.CZ is a real shop. The redesigns are unofficial concepts that use its photos and logo. Their buy buttons lead to fox.cz instead of a checkout, and the pages are hidden from search engines.
 - Photos in the Schnitt & Raum taste version are from Wikimedia Commons, credited in [its credits page](sites/schnitt-raum/taste/credits.html).
 - The viewer uses Familjen Grotesk under the [SIL Open Font License](viewer/familjen-grotesk-LICENSE.txt).

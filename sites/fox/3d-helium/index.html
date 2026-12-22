@@ -1,8 +1,1852 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
 <meta name="robots" content="noindex">
-<title>FOX.CZ concept, screenshots</title>
-<style>body{margin:0;background:#8d908e}img{display:block;width:100%;height:auto;margin-bottom:6px}.m{display:none}@media(max-width:700px){.d{display:none}.m{display:block}}</style>
-<div class="d"><img src="desktop-01.webp" width="1440" height="900" alt="Screen 1 of 11"><img src="desktop-02.webp" width="1440" height="900" alt="Screen 2 of 11"><img src="desktop-03.webp" width="1440" height="900" alt="Screen 3 of 11" loading=lazy><img src="desktop-04.webp" width="1440" height="900" alt="Screen 4 of 11" loading=lazy><img src="desktop-05.webp" width="1440" height="900" alt="Screen 5 of 11" loading=lazy><img src="desktop-06.webp" width="1440" height="900" alt="Screen 6 of 11" loading=lazy><img src="desktop-07.webp" width="1440" height="900" alt="Screen 7 of 11" loading=lazy><img src="desktop-08.webp" width="1440" height="900" alt="Screen 8 of 11" loading=lazy><img src="desktop-09.webp" width="1440" height="900" alt="Screen 9 of 11" loading=lazy><img src="desktop-10.webp" width="1440" height="900" alt="Screen 10 of 11" loading=lazy><img src="desktop-11.webp" width="1440" height="900" alt="Screen 11 of 11" loading=lazy></div><div class="m"><img src="mobile-01.webp" width="390" height="844" alt="Screen 1 of 16"><img src="mobile-02.webp" width="390" height="844" alt="Screen 2 of 16"><img src="mobile-03.webp" width="390" height="844" alt="Screen 3 of 16" loading=lazy><img src="mobile-04.webp" width="390" height="844" alt="Screen 4 of 16" loading=lazy><img src="mobile-05.webp" width="390" height="844" alt="Screen 5 of 16" loading=lazy><img src="mobile-06.webp" width="390" height="844" alt="Screen 6 of 16" loading=lazy><img src="mobile-07.webp" width="390" height="844" alt="Screen 7 of 16" loading=lazy><img src="mobile-08.webp" width="390" height="844" alt="Screen 8 of 16" loading=lazy><img src="mobile-09.webp" width="390" height="844" alt="Screen 9 of 16" loading=lazy><img src="mobile-10.webp" width="390" height="844" alt="Screen 10 of 16" loading=lazy><img src="mobile-11.webp" width="390" height="844" alt="Screen 11 of 16" loading=lazy><img src="mobile-12.webp" width="390" height="844" alt="Screen 12 of 16" loading=lazy><img src="mobile-13.webp" width="390" height="844" alt="Screen 13 of 16" loading=lazy><img src="mobile-14.webp" width="390" height="844" alt="Screen 14 of 16" loading=lazy><img src="mobile-15.webp" width="390" height="844" alt="Screen 15 of 16" loading=lazy><img src="mobile-16.webp" width="390" height="844" alt="Screen 16 of 16" loading=lazy></div>
+<script src="../shared/notice.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FOX.CZ — Carlinkit Adapter for VW ID. Buzz</title>
+  <meta name="description" content="Czech-made PETG Carbon Carlinkit holder and CNC-engraved black lacquered aluminium cooling plate for the VW ID. Buzz. Explore the interactive 3D hardware model. Carlinkit Tbox sold separately.">
+  <style>
+    /* Self-hosted offline fonts */
+    @font-face {
+      font-family: 'Archivo';
+      font-style: normal;
+      font-weight: 400 800;
+      font-stretch: 100% 125%;
+      font-display: swap;
+      src: url('assets/fonts/archivo-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      font-style: normal;
+      font-weight: 400 800;
+      font-stretch: 100% 125%;
+      font-display: swap;
+      src: url('assets/fonts/archivo-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Golos Text';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url('assets/fonts/golos-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Golos Text';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url('assets/fonts/golos-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    :root {
+      --obsidian: #090B0E;
+      --obsidian-elevated: #11151B;
+      --obsidian-panel: #161B22;
+      --canvas: #F3F4F6;
+      --white: #FFFFFF;
+      --ink: #12151A;
+      --ink-muted: #4C5360;
+      --ink-light: #F3F5F8;
+      --ink-light-muted: #A9B1BF;
+      --rule: #D3D7DF;
+      --rule-dark: rgba(255, 255, 255, 0.12);
+      --accent: #E8CA3A;
+      --accent-hover: #F2D64E;
+      --accent-ink: #0C0E12;
+      --ok: #1B6A43;
+      --ok-bg: #E3F3EA;
+      --warn-ink: #F2D64E;
+      --warn-bg: rgba(232, 202, 58, 0.14);
+
+      --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+      --font-body: 'Golos Text', system-ui, -apple-system, sans-serif;
+
+      --container: 1320px;
+      --gutter: clamp(1.25rem, 4vw, 3.25rem);
+      --header-h: 68px;
+      --radius-sm: 6px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 20px);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      scrollbar-color: #3E4552 var(--obsidian);
+      scrollbar-width: thin;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.56;
+      color: var(--ink-light);
+      background: var(--obsidian);
+    }
+
+    main {
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.22em;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(100% - (var(--gutter) * 2), var(--container));
+      margin-inline: auto;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-stretch: 112%;
+      letter-spacing: -0.028em;
+      line-height: 1.04;
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    h2 {
+      font-size: clamp(2.1rem, 4vw, 3.35rem);
+      font-weight: 750;
+    }
+
+    h3 {
+      font-size: clamp(1.15rem, 1.6vw, 1.38rem);
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+
+    p { margin: 0; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 300;
+      padding: 0.75rem 1.25rem;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0.7rem 1.5rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-family: var(--font-display);
+      font-stretch: 105%;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink-light);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 0.45rem 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 120;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      background: rgba(9, 11, 14, 0.46);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out);
+    }
+    .site-header.scrolled {
+      background: rgba(9, 11, 14, 0.92);
+      border-bottom-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-stretch: 115%;
+      font-weight: 800;
+      font-size: 1.14rem;
+      letter-spacing: 0.015em;
+      color: #FFFFFF;
+    }
+    .brand img {
+      width: 28px;
+      height: 25px;
+      object-fit: contain;
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 1.7rem;
+    }
+
+    .nav-link {
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.82);
+      transition: color 140ms ease;
+    }
+    .nav-link:hover { color: #FFFFFF; }
+
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: none;
+      border: 0;
+      padding: 0.3rem 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .nav-dropdown-trigger:hover { color: #FFFFFF; }
+    .nav-dropdown-trigger svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 180ms var(--ease-out);
+    }
+    .nav-dropdown-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 14px);
+      right: 0;
+      min-width: 224px;
+      background: var(--obsidian-panel);
+      border-radius: var(--radius-md);
+      padding: 0.5rem;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.5);
+      display: none;
+    }
+    .dropdown-menu.open { display: block; }
+    .dropdown-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.58rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      color: var(--ink-light);
+      text-decoration: none;
+    }
+    .dropdown-menu a:hover { background: rgba(255, 255, 255, 0.08); }
+    .dropdown-sep {
+      height: 1px;
+      margin: 0.35rem 0.6rem;
+      background: var(--rule-dark);
+    }
+    .dropdown-sub {
+      font-size: 0.78rem;
+      color: var(--ink-light-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: transparent;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 115;
+      background: var(--obsidian);
+      padding: 1.5rem var(--gutter) 2.5rem;
+      overflow-y: auto;
+      display: none;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .mobile-nav-list li { border-bottom: 1px solid var(--rule-dark); }
+    .mobile-nav-list a {
+      display: flex;
+      padding: 1rem 0;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .mobile-nav-secondary {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+    .mobile-nav-secondary a {
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--obsidian-panel);
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    /* =========================================================================
+       HERO: Full-bleed Interactive Real-Time 3D Launch Stage
+       ========================================================================= */
+    .hero-3d {
+      position: relative;
+      min-height: min(100svh, 920px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: var(--header-h);
+      background:
+        radial-gradient(ellipse 68% 62% at 64% 46%, rgba(44, 54, 70, 0.56) 0%, rgba(16, 20, 27, 0.28) 48%, rgba(9, 11, 14, 0) 78%),
+        radial-gradient(circle at 22% 84%, rgba(232, 202, 58, 0.08) 0%, rgba(9, 11, 14, 0) 42%),
+        linear-gradient(180deg, #090B0E 0%, #0D1117 64%, #090B0E 100%);
+      overflow: hidden;
+    }
+
+    /* Full-bleed interactive 3D canvas layer */
+    .stage-3d-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .stage-3d-fallback[hidden],
+    .stage-3d-wrap.is-fallback ~ .hero-dock-wrap { display: none; }
+
+    #fox-3d-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    .stage-3d-fallback {
+      position: absolute;
+      right: 4vw;
+      top: 50%;
+      transform: translateY(-48%);
+      width: min(52vw, 620px);
+      pointer-events: none;
+    }
+    .stage-3d-fallback img {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      padding: 1.5rem;
+    }
+
+    /* Hero foreground layout */
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+      padding-block: clamp(2.5rem, 6vh, 4rem);
+    }
+
+    .hero-copy {
+      max-width: 520px;
+      pointer-events: auto;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.75rem, 5.6vw, 4.95rem);
+      font-weight: 800;
+      font-stretch: 114%;
+      line-height: 0.99;
+      letter-spacing: -0.032em;
+      color: #FFFFFF;
+    }
+
+    .hero-lead {
+      margin-top: 1.3rem;
+      font-size: clamp(1.02rem, 1.45vw, 1.18rem);
+      line-height: 1.5;
+      color: rgba(243, 245, 248, 0.86);
+      max-width: 42ch;
+    }
+
+    .hero-actions {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .hero-disclosure {
+      margin-top: 1.3rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+      color: rgba(243, 245, 248, 0.82);
+    }
+
+    .dot-warn {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Floating Tbox indicator shown only when Tbox is toggled on */
+    .stage-tbox-flag {
+      position: absolute;
+      top: calc(var(--header-h) + 1.25rem);
+      right: var(--gutter);
+      z-index: 4;
+      padding: 0.42rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: rgba(232, 202, 58, 0.16);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+    }
+    .stage-tbox-flag.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Bottom interactive 3D control dock */
+    .hero-dock-wrap {
+      position: relative;
+      z-index: 5;
+      padding-bottom: clamp(1.25rem, 3vh, 2.25rem);
+    }
+
+    .hero-dock {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: rgba(18, 22, 29, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .dock-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dock-btn {
+      min-height: 36px;
+      padding: 0.4rem 0.92rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.8);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+    .dock-btn:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .dock-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .dock-toggle {
+      min-height: 36px;
+      padding: 0.4rem 0.92rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink-light);
+      font-size: 0.85rem;
+      font-weight: 550;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    .dock-toggle:hover {
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+    .dock-toggle[aria-pressed="true"] {
+      background: var(--warn-bg);
+      border-color: rgba(232, 202, 58, 0.55);
+      color: var(--accent);
+    }
+
+    .dock-zoom {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .dock-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink-light);
+      font-size: 1.05rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dock-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .dock-hint {
+      font-size: 0.82rem;
+      color: var(--ink-light-muted);
+      padding-left: 0.35rem;
+    }
+
+    /* =========================================================================
+       Shared Band Styles (Obsidian ↔ Architectural Light Rhythm)
+       ========================================================================= */
+    .band {
+      padding-block: clamp(4.5rem, 8.5vw, 7.5rem);
+    }
+
+    .band-light {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .band-white {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .band-dark {
+      background: var(--obsidian);
+      color: var(--ink-light);
+    }
+
+    .band-elevated {
+      background: var(--obsidian-elevated);
+      color: var(--ink-light);
+    }
+
+    .band-header {
+      max-width: 66ch;
+      margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+    }
+    .band-header p {
+      margin-top: 0.9rem;
+      font-size: 1.06rem;
+      color: var(--ink-muted);
+      max-width: 58ch;
+    }
+    .band-dark .band-header p,
+    .band-elevated .band-header p {
+      color: var(--ink-light-muted);
+    }
+
+    /* =========================================================================
+       Band 2: Real-Photo Hardware Strip (Side-by-side proof of 3D fidelity)
+       ========================================================================= */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .proof-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .proof-frame {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      aspect-ratio: 1 / 1;
+      padding: clamp(1.25rem, 3vw, 2rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .proof-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .proof-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.2rem;
+    }
+
+    .proof-status {
+      font-size: 0.82rem;
+      font-weight: 650;
+      color: var(--ok);
+      white-space: nowrap;
+    }
+    .proof-status.is-separate {
+      color: #8A6500;
+    }
+
+    .proof-item p {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================================================
+       Band 3: Installed Dashboard Feature (Full-bleed visual proof)
+       ========================================================================= */
+    .feature-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(2rem, 5vw, 4.75rem);
+      align-items: center;
+    }
+
+    .feature-photo-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .feature-photo-stack img {
+      width: 100%;
+      border-radius: var(--radius-md);
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+
+    .benefit-rows {
+      border-top: 1px solid var(--rule-dark);
+    }
+
+    .benefit-row {
+      display: grid;
+      grid-template-columns: minmax(195px, 0.48fr) minmax(0, 1fr);
+      gap: 0.4rem 1.5rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--rule-dark);
+      align-items: baseline;
+    }
+
+    .benefit-row h3 {
+      font-size: 1.06rem;
+      color: #FFFFFF;
+    }
+
+    .benefit-row p {
+      font-size: 0.95rem;
+      color: var(--ink-light-muted);
+    }
+
+    /* =========================================================================
+       Band 4: Infotainment & Apps (Obsidian Stage)
+       ========================================================================= */
+    .apps-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(2.25rem, 5vw, 4.75rem);
+      align-items: center;
+    }
+
+    .screen-frame {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #050608;
+    }
+    .screen-frame img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+
+    .app-icon-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem 1rem;
+    }
+
+    .app-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--ink-light);
+      min-width: 0;
+    }
+    .app-chip img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #FFFFFF;
+    }
+    .app-chip span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .apps-note {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule-dark);
+      font-size: 0.9rem;
+      color: var(--ink-light-muted);
+    }
+
+    /* =========================================================================
+       Band 5: Fit Checker & Tbox Guide (Light architectural surface)
+       ========================================================================= */
+    .fit-tbox-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+
+    .fit-selector {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .fit-btn {
+      padding: 0.55rem 1.05rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--rule);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .fit-btn:hover { border-color: var(--ink); }
+    .fit-btn[aria-pressed="true"] {
+      background: var(--obsidian);
+      border-color: var(--obsidian);
+      color: #FFFFFF;
+    }
+
+    .fit-result {
+      margin-top: 1rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: var(--radius-sm);
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .fit-photo {
+      margin-top: 1.5rem;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .fit-photo img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+
+    .tbox-panel {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: clamp(1.6rem, 3vw, 2.4rem);
+      box-shadow: 0 12px 32px rgba(15, 20, 28, 0.06);
+    }
+    .tbox-panel h3 {
+      font-size: 1.48rem;
+      font-weight: 750;
+    }
+    .tbox-panel > p {
+      margin-top: 0.85rem;
+      color: var(--ink-muted);
+      font-size: 0.97rem;
+    }
+
+    .tbox-specs {
+      list-style: none;
+      margin: 1.4rem 0 0;
+      padding: 0;
+      border-top: 1px solid var(--rule);
+    }
+    .tbox-specs li {
+      padding: 0.72rem 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.94rem;
+    }
+    .tbox-specs li strong { color: var(--ink); }
+    .tbox-specs li span { color: var(--ink-muted); text-align: right; }
+
+    .tips-box {
+      margin-top: 1.4rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--rule);
+    }
+    .tips-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+    .tips-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================================================
+       Band 6: Assembly Video & Steps + Story
+       ========================================================================= */
+    .assembly-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(2rem, 5vw, 4.75rem);
+      align-items: center;
+    }
+
+    .video-card {
+      position: relative;
+      display: block;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--obsidian);
+      text-decoration: none;
+    }
+    .video-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      transition: transform 420ms var(--ease-out);
+    }
+    .video-card:hover img { transform: scale(1.03); }
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 11, 14, 0.05) 45%, rgba(9, 11, 14, 0.86) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+    }
+    .play-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      width: fit-content;
+      padding: 0.58rem 1.15rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .steps-list {
+      list-style: none;
+      margin: 2rem 0 0;
+      padding: 0;
+      border-top: 1px solid var(--rule);
+    }
+    .step-item {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 1rem;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .step-num {
+      font-family: var(--font-display);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.15rem;
+      font-weight: 750;
+      color: var(--ink-muted);
+    }
+    .step-item h3 { margin-bottom: 0.35rem; }
+    .step-item p { font-size: 0.96rem; color: var(--ink-muted); max-width: 56ch; }
+
+    .inline-link {
+      font-weight: 650;
+      text-decoration: underline;
+    }
+    .band-white .inline-link:hover,
+    .band-light .inline-link:hover { color: #6B5600; }
+
+    /* Story Band */
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+    .story-emblem {
+      background: var(--obsidian);
+      border-radius: var(--radius-md);
+      padding: clamp(2rem, 4vw, 3rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      color: var(--ink-light-muted);
+      text-align: center;
+      font-size: 0.88rem;
+    }
+    .story-emblem img { width: min(210px, 100%); }
+    .story-copy {
+      max-width: 65ch;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+    }
+    .story-copy h2 { color: var(--ink); margin-bottom: 0.25rem; }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 840px;
+      border-top: 1px solid var(--rule);
+    }
+    .faq-item { border-bottom: 1px solid var(--rule); }
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 1.25rem 0;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .faq-icon::before,
+    .faq-icon::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      background: var(--ink);
+      transform: translate(-50%, -50%);
+      transition: transform 200ms var(--ease-out), opacity 180ms ease;
+    }
+    .faq-icon::before { width: 14px; height: 1.75px; }
+    .faq-icon::after { width: 1.75px; height: 14px; }
+    .faq-item[open] .faq-icon::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+      opacity: 0;
+    }
+    .faq-answer {
+      padding: 0 2.5rem 1.35rem 0;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      max-width: 68ch;
+    }
+    .faq-contact {
+      margin-top: 2rem;
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+    }
+
+    /* Checkout Band */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+    .checkout-media {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .checkout-media img {
+      max-height: 360px;
+      width: auto;
+      object-fit: contain;
+    }
+    .box-contents {
+      list-style: none;
+      margin: 1.65rem 0;
+      padding: 0;
+      border-top: 1px solid var(--rule-dark);
+    }
+    .box-contents li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--rule-dark);
+      font-size: 0.98rem;
+      color: var(--ink-light);
+    }
+    .box-contents li.is-excluded {
+      color: var(--accent);
+      font-weight: 650;
+    }
+    .icon-check, .icon-x {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .checkout-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem 1.25rem;
+      margin-top: 1.75rem;
+    }
+    .checkout-note {
+      margin-top: 1rem;
+      font-size: 0.88rem;
+      color: var(--ink-light-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #060709;
+      color: var(--ink-light-muted);
+      padding-block: 3rem 2.5rem;
+      border-top: 1px solid var(--rule-dark);
+      font-size: 0.9rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr));
+      gap: 2.5rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+    .footer-brand p {
+      margin-top: 0.75rem;
+      max-width: 34ch;
+    }
+    .footer-col h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 0.85rem;
+    }
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .footer-col a {
+      text-decoration: none;
+      transition: color 140ms ease;
+    }
+    .footer-col a:hover { color: #FFFFFF; }
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem 2rem;
+      font-size: 0.86rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .nav-desktop { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .proof-grid,
+      .feature-split,
+      .apps-layout,
+      .fit-tbox-grid,
+      .assembly-grid,
+      .story-grid,
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .hero-3d {
+        min-height: auto;
+        justify-content: flex-start;
+      }
+      .stage-3d-wrap {
+        position: relative;
+        height: 40svh;
+        min-height: 290px;
+        order: 2;
+      }
+      .stage-3d-fallback {
+        position: static;
+        transform: none;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem var(--gutter);
+      }
+      .stage-3d-fallback img {
+        max-height: 100%;
+        width: auto;
+      }
+      .hero-grid {
+        order: 1;
+        padding-block: 1.25rem 0.25rem;
+        flex: 0 0 auto;
+      }
+      .hero-copy h1 {
+        font-size: clamp(2.15rem, 8.5vw, 3rem);
+      }
+      .hero-lead {
+        margin-top: 0.75rem;
+        font-size: 0.98rem;
+      }
+      .hero-actions {
+        margin-top: 1.15rem;
+      }
+      .hero-disclosure {
+        margin-top: 0.85rem;
+        font-size: 0.84rem;
+      }
+      .hero-dock-wrap {
+        order: 3;
+        padding-bottom: 1.25rem;
+      }
+      .stage-tbox-flag {
+        top: 0.75rem;
+        bottom: auto;
+        right: 0.75rem;
+      }
+      .dock-hint { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .header-actions .btn { display: none; }
+      .benefit-row { grid-template-columns: 1fr; }
+      .app-icon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-top { grid-template-columns: 1fr; }
+      .faq-answer { padding-right: 0; }
+      .dock-zoom { display: none; }
+      .hero-dock {
+        padding: 0.6rem;
+      }
+      .hero-dock .dock-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .dock-btn {
+        padding: 0.36rem 0.72rem;
+        font-size: 0.84rem;
+      }
+      .dock-toggle {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="FOX.CZ home">
+        <img src="assets/0-engrave82x82mm-BW_pro_export-bezlogaVW.png" alt="" width="28" height="25">
+        <span>FOX.CZ</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a class="nav-link" href="#hardware">Hardware</a>
+        <a class="nav-link" href="#benefits">Benefits</a>
+        <a class="nav-link" href="#assembly">Assembly</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-trigger" id="more-trigger" type="button" aria-expanded="false" aria-controls="more-menu">
+            <span>More</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6l4 4 4-4"/>
+            </svg>
+          </button>
+          <div class="dropdown-menu" id="more-menu" role="menu">
+            <a role="menuitem" href="https://www.fox.cz/tips" target="_blank" rel="noopener noreferrer">Tips</a>
+            <a role="menuitem" href="https://www.fox.cz/videos" target="_blank" rel="noopener noreferrer">Videos</a>
+            <a role="menuitem" href="https://www.fox.cz/models" target="_blank" rel="noopener noreferrer">3D Models</a>
+            <div class="dropdown-sep"></div>
+            <a role="menuitem" href="https://www.fox.cz/modular-frame" target="_blank" rel="noopener noreferrer">Modular Frame</a>
+            <a role="menuitem" href="https://www.fox.cz/weight-on-seat" target="_blank" rel="noopener noreferrer">Weight on Seat</a>
+            <a role="menuitem" href="https://www.fox.cz/key-chain" target="_blank" rel="noopener noreferrer">Key Chain</a>
+            <a role="menuitem" href="https://www.fox.cz/camping-ha" target="_blank" rel="noopener noreferrer">Camping HA <span class="dropdown-sub">Soon</span></a>
+            <a role="menuitem" href="https://www.fox.cz/camping" target="_blank" rel="noopener noreferrer">Camping Special <span class="dropdown-sub">Soon</span></a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="https://www.fox.cz/" target="_blank" rel="noopener noreferrer">Buy Adapter</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 6h14M3 10h14M3 14h14"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <ul class="mobile-nav-list">
+      <li><a href="#hardware">Hardware</a></li>
+      <li><a href="#benefits">Benefits</a></li>
+      <li><a href="#compatibility">Fit &amp; Tbox guide</a></li>
+      <li><a href="#assembly">Assembly</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#buy">Buy Adapter</a></li>
+    </ul>
+    <div style="margin-top: 1.5rem;">
+      <a class="btn btn-primary" style="width: 100%;" href="https://www.fox.cz/" target="_blank" rel="noopener noreferrer">Buy Adapter on Stripe</a>
+    </div>
+    <div class="mobile-nav-secondary">
+      <a href="https://www.fox.cz/tips" target="_blank" rel="noopener noreferrer">Tips</a>
+      <a href="https://www.fox.cz/videos" target="_blank" rel="noopener noreferrer">Videos</a>
+      <a href="https://www.fox.cz/models" target="_blank" rel="noopener noreferrer">3D Models</a>
+      <a href="https://www.fox.cz/modular-frame" target="_blank" rel="noopener noreferrer">Modular Frame</a>
+      <a href="https://www.fox.cz/weight-on-seat" target="_blank" rel="noopener noreferrer">Weight on Seat</a>
+      <a href="https://www.fox.cz/key-chain" target="_blank" rel="noopener noreferrer">Key Chain</a>
+      <a href="https://www.fox.cz/camping-ha" target="_blank" rel="noopener noreferrer">Camping HA</a>
+      <a href="https://www.fox.cz/camping" target="_blank" rel="noopener noreferrer">Camping Special</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Hero: Interactive Real-Time 3D Launch Stage -->
+    <section class="hero-3d" id="top">
+      <div class="stage-3d-wrap" id="fox-3d-stage" aria-label="Interactive 3D model of the FOX.CZ Carlinkit adapter and aluminium cooling plate for VW ID. Buzz">
+        <canvas id="fox-3d-canvas"></canvas>
+        <div class="stage-3d-fallback" id="fox-3d-fallback" hidden>
+          <img src="assets/9-product.webp" alt="FOX.CZ PETG Carbon holder and CNC-engraved aluminium cooling plate for VW ID. Buzz." width="800" height="768">
+        </div>
+        <div class="stage-tbox-flag" id="stage-tbox-flag">Carlinkit Tbox shown for fit — sold separately</div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Carlinkit adapter for ID. Buzz.</h1>
+          <p class="hero-lead">Czech-made PETG Carbon mount and CNC-engraved aluminium cooling plate. Inspect the diamond vents, cable grooves, and cooling stack in 3D.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://www.fox.cz/" target="_blank" rel="noopener noreferrer">Buy Adapter</a>
+            <a class="btn btn-outline-light" href="https://www.youtube.com/watch?v=Nw7EGkVrrJA" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.8v10.4L13 8 4 2.8z"/></svg>
+              Watch installation
+            </a>
+          </div>
+          <p class="hero-disclosure">
+            <span class="dot-warn" aria-hidden="true"></span>
+            <span>Holder and cooling plate only. Carlinkit Tbox is sold separately.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="container hero-dock-wrap">
+        <div class="hero-dock" role="toolbar" aria-label="3D model views">
+          <div class="dock-group" role="group" aria-label="Camera angle presets">
+            <button class="dock-btn" type="button" data-3d-preset="hero" aria-pressed="true">Hero</button>
+            <button class="dock-btn" type="button" data-3d-preset="exploded" aria-pressed="false">Exploded</button>
+            <button class="dock-btn" type="button" data-3d-preset="cutouts" aria-pressed="false">Cutouts</button>
+            <button class="dock-btn" type="button" data-3d-preset="vents" aria-pressed="false">Vents</button>
+          </div>
+
+          <div class="dock-group">
+            <button class="dock-toggle" id="toggle-tbox" type="button" aria-pressed="false">Show Tbox (sold separately)</button>
+            <div class="dock-zoom">
+              <button class="dock-icon-btn" id="zoom-out-3d" type="button" aria-label="Zoom out 3D model">−</button>
+              <button class="dock-icon-btn" id="zoom-in-3d" type="button" aria-label="Zoom in 3D model">+</button>
+            </div>
+            <span class="dock-hint">Drag to rotate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Real Hardware Photography -->
+    <section class="band band-light" id="hardware">
+      <div class="container">
+        <div class="band-header">
+          <h2>Three parts, one clean pocket fit</h2>
+          <p>Actual FOX.CZ studio photographs of every component in the stack. Your order includes the PETG Carbon holder and aluminium cooling plate.</p>
+        </div>
+
+        <div class="proof-grid">
+          <article class="proof-item">
+            <div class="proof-frame">
+              <img src="assets/7-box.webp" alt="Black 3D-printed PETG Carbon holder with staggered diamond cooling vents, circular bottom hole, and finger cutout." width="480" height="480">
+            </div>
+            <div class="proof-meta">
+              <h3>PETG Carbon holder</h3>
+              <span class="proof-status">Included</span>
+            </div>
+            <p>Carbon-reinforced PETG with bumper-matched diamond vents, a circular GSM/GPS cutout underneath, finger notch, and left/right cable grooves.</p>
+          </article>
+
+          <article class="proof-item">
+            <div class="proof-frame">
+              <img src="assets/8-alSheet.webp" alt="Black lacquered aluminium cooling plate with CNC-cut VW ID. Buzz front silhouette and FOX.CZ lettering." width="480" height="480">
+            </div>
+            <div class="proof-meta">
+              <h3>Aluminium cooling plate</h3>
+              <span class="proof-status">Included</span>
+            </div>
+            <p>Black lacquered aluminium sheet drawing heat passively off the Tbox, finished with a CNC-cut ID. Buzz silhouette on top.</p>
+          </article>
+
+          <article class="proof-item">
+            <div class="proof-frame">
+              <img src="assets/12-carlinkitTbox.webp" alt="Carlinkit Tbox AI Box square black unit sold separately." width="1074" height="1074">
+            </div>
+            <div class="proof-meta">
+              <h3>Carlinkit Tbox</h3>
+              <span class="proof-status is-separate">Sold separately</span>
+            </div>
+            <p>Not included with the adapter. Recommended: 8 GB RAM / 128 GB storage model from Amazon, AliExpress, or your local dealer.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: Installed in the Real Cabin -->
+    <section class="band band-elevated" id="benefits">
+      <div class="container">
+        <div class="band-header">
+          <h2>Built for the ID. Buzz cabin</h2>
+          <p>Engineered around the inductive charging pocket beside the steering wheel — solving signal drops, heat buildup, and loose cables in one insert.</p>
+        </div>
+
+        <div class="feature-split">
+          <div class="feature-photo-stack">
+            <img src="assets/31-ads.webp" alt="FOX.CZ holder mounted in the yellow VW ID. Buzz charging pocket with YouTube visible on the infotainment display." width="1153" height="768">
+            <img src="assets/34-_KRZ8801.webp" alt="Close-up of the FOX.CZ adapter sitting flush inside the orange ID. Buzz charging pocket with USB-C cable plugged in." width="1152" height="768">
+          </div>
+
+          <div class="benefit-rows">
+            <div class="benefit-row">
+              <h3>100% signal stability</h3>
+              <p>Holds the Carlinkit Tbox directly inside the charging pocket equipped with the ID. Buzz's GSM and GPS signal booster.</p>
+            </div>
+            <div class="benefit-row">
+              <h3>Passive cooling</h3>
+              <p>The black lacquered aluminium plate and diamond vents pull heat away even without active air conditioning.</p>
+            </div>
+            <div class="benefit-row">
+              <h3>Tool-free handling</h3>
+              <p>A semicircular finger cutout lets you lift the adapter out in seconds — easy to remove for service or swap between cars.</p>
+            </div>
+            <div class="benefit-row">
+              <h3>Protected cable routing</h3>
+              <p>Left and right keyhole grooves prevent the USB-C cable from pinching during insertion or removal.</p>
+            </div>
+            <div class="benefit-row">
+              <h3>OEM-inspired vents</h3>
+              <p>Staggered diamond cutouts mirror the ID. Buzz front bumper pattern in matte carbon PETG.</p>
+            </div>
+            <div class="benefit-row">
+              <h3>Always tucked away</h3>
+              <p>No need to disconnect and hide the box every time you park — it stays securely seated inside the dash.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Infotainment & Apps -->
+    <section class="band band-dark" id="apps">
+      <div class="container">
+        <div class="apps-layout">
+          <div class="screen-frame">
+            <img src="assets/10-infotainment.webp" alt="VW ID. Buzz infotainment screen displaying park4night, IONITY, YouTube, Netflix, Car Scanner, ABRP, ChatGPT, and YT Music." width="1536" height="1536">
+          </div>
+
+          <div>
+            <h2>Your apps on the Buzz screen</h2>
+            <p style="margin-top: 1rem; color: var(--ink-light-muted); font-size: 1.04rem; max-width: 52ch;">With a Carlinkit Tbox mounted inside the holder, download Android apps from Google Play straight onto the car display — smoother than the factory system, with SIM and microSD slots.</p>
+
+            <div class="app-icon-grid" aria-label="Example supported apps">
+              <div class="app-chip"><img src="assets/17-googleMaps.webp" alt="" width="34" height="34"><span>Google Maps</span></div>
+              <div class="app-chip"><img src="assets/19-waze.webp" alt="" width="34" height="34"><span>Waze</span></div>
+              <div class="app-chip"><img src="assets/15-abrp.webp" alt="" width="34" height="34"><span>ABRP</span></div>
+              <div class="app-chip"><img src="assets/23-carScanner.webp" alt="" width="34" height="34"><span>Car Scanner</span></div>
+              <div class="app-chip"><img src="assets/24-ionity.png" alt="" width="34" height="34"><span>IONITY</span></div>
+              <div class="app-chip"><img src="assets/13-youtube.webp" alt="" width="34" height="34"><span>YouTube</span></div>
+              <div class="app-chip"><img src="assets/14-netflix.webp" alt="" width="34" height="34"><span>Netflix</span></div>
+              <div class="app-chip"><img src="assets/18-spotify.webp" alt="" width="34" height="34"><span>Spotify</span></div>
+              <div class="app-chip"><img src="assets/26-camp4night.webp" alt="" width="34" height="34"><span>park4night</span></div>
+              <div class="app-chip"><img src="assets/21-chrome.webp" alt="" width="34" height="34"><span>Chrome</span></div>
+              <div class="app-chip"><img src="assets/16-chatgpt.webp" alt="" width="34" height="34"><span>ChatGPT</span></div>
+              <div class="app-chip"><img src="assets/25-vlc.webp" alt="" width="34" height="34"><span>VLC</span></div>
+            </div>
+
+            <p class="apps-note">Watching videos while driving is dangerous and at your own risk — save YouTube and Netflix for charging stops or passengers. Car Scanner live battery and fault data requires a separate OBD adapter (e.g. OBD Link CX). Creating a Wi-Fi hotspot requires a data SIM inside the Tbox.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: Fit Checker & Tbox Buying Guide -->
+    <section class="band band-light" id="compatibility">
+      <div class="container">
+        <div class="fit-tbox-grid">
+          <div>
+            <h2>Check fit for your ID. Buzz</h2>
+            <p style="margin-top: 0.9rem; color: var(--ink-muted); max-width: 52ch;">Designed exclusively for the VW ID. Buzz charging pocket. Pick your version to confirm compatibility.</p>
+
+            <div class="fit-selector" role="group" aria-label="Select ID. Buzz version">
+              <button class="fit-btn" type="button" aria-pressed="true" data-fit="Fits directly — engineered for the inductive charging pocket on 2022–2024 ID. Buzz models (standard and short wheelbase).">2022–2024</button>
+              <button class="fit-btn" type="button" aria-pressed="false" data-fit="Fits directly — the front charging pocket is identical on long-wheelbase ID. Buzz models.">Long wheelbase</button>
+              <button class="fit-btn" type="button" aria-pressed="false" data-fit="Fits directly — compatible with updated 2025–present ID. Buzz models.">2025–present</button>
+              <button class="fit-btn" type="button" aria-pressed="false" data-fit="Fits directly — compatible with ID. Buzz GTX models.">GTX</button>
+            </div>
+
+            <div class="fit-result" id="fit-result" role="status" aria-live="polite">
+              Fits directly — engineered for the inductive charging pocket on 2022–2024 ID. Buzz models (standard and short wheelbase).
+            </div>
+
+            <div class="fit-photo">
+              <img src="assets/5-3xbuzz.webp" alt="Three VW ID. Buzz vans parked side by side in grey, yellow, and orange." width="1620" height="1080">
+            </div>
+          </div>
+
+          <div class="tbox-panel" id="where-to-buy">
+            <h3>Buying the Carlinkit Tbox separately</h3>
+            <p>Many owners already own a Carlinkit Tbox. Buying it yourself also preserves standard local warranty and refund options in your region. We recommend Amazon, AliExpress, or your local dealer.</p>
+
+            <ul class="tbox-specs">
+              <li><strong>Recommended spec</strong><span>8 GB RAM / 128 GB storage</span></li>
+              <li><strong>OS during development</strong><span>Android 13</span></li>
+              <li><strong>Expansion</strong><span>SIM &amp; microSD card slot</span></li>
+              <li><strong>Included with FOX.CZ?</strong><span>No — sold separately</span></li>
+              <li><strong>Other Android boxes</strong><span>Not tested / not compatible</span></li>
+            </ul>
+
+            <div class="tips-box">
+              <div class="tips-title">Tips for hassle-free use</div>
+              <ol class="tips-list">
+                <li>If you share internet from a mobile hotspot, turn off automatic hotspot shutdown in your phone settings.</li>
+                <li>If you charge a phone from the second USB port, use a charge-only cable or disable data transfer so the car does not report two Android Auto devices.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 6: Assembly & Video -->
+    <section class="band band-white" id="assembly">
+      <div class="container">
+        <div class="assembly-grid">
+          <a class="video-card" href="https://www.youtube.com/watch?v=Nw7EGkVrrJA" target="_blank" rel="noopener noreferrer" aria-label="Watch the installation video on YouTube (opens in a new tab)">
+            <img src="assets/33-_KRZ8841.webp" alt="Close-up of the assembled FOX.CZ adapter with engraved aluminium cooling plate and USB-C cable." width="768" height="1152">
+            <div class="video-overlay">
+              <span class="play-badge">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.8v10.4L13 8 4 2.8z"/></svg>
+                Watch video on YouTube
+              </span>
+            </div>
+          </a>
+
+          <div>
+            <h2>How it comes together</h2>
+            <p style="margin-top: 0.9rem; color: var(--ink-muted); max-width: 54ch;">Installation takes a few seconds and requires no tools.</p>
+
+            <ol class="steps-list">
+              <li class="step-item">
+                <span class="step-num">1</span>
+                <div>
+                  <h3>Insert the cooling plate and Tbox</h3>
+                  <p>Place the black lacquered aluminium cooling plate and your Carlinkit Tbox snugly into the PETG Carbon holder following the orientation in the video.</p>
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">2</span>
+                <div>
+                  <h3>Route the cable and drop it in</h3>
+                  <p>Guide the USB-C cable through the left or right keyhole groove so it cannot pinch, then slide the adapter into the inductive charging pocket beside the steering wheel.</p>
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">3</span>
+                <div>
+                  <h3>Connect via Apple CarPlay</h3>
+                  <p>Plug into USB-C, tap Apple CarPlay on the infotainment screen, choose AI BOX, and connect. Afterward, it boots automatically within about a minute of starting the car.</p>
+                </div>
+              </li>
+            </ol>
+
+            <div style="margin-top: 1.75rem;">
+              <a class="inline-link" href="https://www.youtube.com/watch?v=Nw7EGkVrrJA" target="_blank" rel="noopener noreferrer">Open step-by-step video on YouTube</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 7: Origin Story -->
+    <section class="band band-light" id="about">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-emblem">
+            <img src="assets/0-engrave82x82mm-BW_pro_export-bezlogaVW.png" alt="CNC engraving silhouette of the VW ID. Buzz front face." width="300" height="268">
+            <span>CNC-cut ID. Buzz silhouette on the black lacquered aluminium cooling plate.</span>
+          </div>
+
+          <div class="story-copy">
+            <h2>How and why it was made</h2>
+            <p>When development began, the ID. Buzz ran infotainment version 3.2 — slow and unable to install third-party apps. A Carlinkit AI Box plugged into USB-C solved the software side, turning the screen into a full multimedia center, but the box had nowhere to sit and dropped signal everywhere except inside the inductive charging pocket beside the steering wheel.</p>
+            <p>The first 3D-printed holder copied the phone pocket shape and held the box tight over the pocket's GSM and GPS signal booster. Extended testing revealed overheating and throttling, so an aluminium cooling plate and top vents were added to pull heat out passively.</p>
+            <p>Once cooling worked, the finish was refined to match the car: diamond vents inspired by the ID. Buzz bumper, left and right grooves so the cable never pinches, a switch from PLA to carbon-reinforced PETG for durability, and a black lacquered aluminium plate with the ID. Buzz silhouette CNC-cut on top.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 8: FAQ -->
+    <section class="band band-white" id="faq">
+      <div class="container">
+        <div class="band-header">
+          <h2>Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary><span>Does it fit into the new 2025 ID. Buzz?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">Yes. This adapter fits all versions of the ID. Buzz — short, long, and GTX — in both 2022–2024 and 2025–present models.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Will I lose my car warranty?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">No. It does not interfere with your car's warranty. It is a plug-and-play device that connects using USB-C.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Why aren't you selling the Carlinkit Tbox too?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">Many customers already own a Carlinkit at home. Otherwise, buying it yourself gives you the standard local warranty and refund options in your region.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Why buy this adapter instead of just the Carlinkit?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">It provides optimized passive cooling for long-term use, keeps the box hidden and secure instead of sliding around the cabin, sits over the pocket's GSM/GPS signal booster, and matches the ID. Buzz interior vents.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Can I use any Android Auto Box?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">No. The Carlinkit CarPlay AI Box is the only box tested to be compatible with our adapter.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Can I use it in cars other than the ID. Buzz?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">No. The adapter is designed exclusively to fit the VW ID. Buzz.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span>How difficult is it to install? Can I do it alone?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">Yes, anyone can install it. It takes only a few seconds and requires no tools. See the <a href="https://www.youtube.com/watch?v=Nw7EGkVrrJA" target="_blank" rel="noopener noreferrer">installation video on YouTube</a>.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Does it come with internet?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">No. The device itself does not include mobile data. For streaming or online apps, share a hotspot from your phone or insert a SIM card into the Carlinkit Tbox.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span>How does the Apple CarPlay connection work?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">When you first select Apple CarPlay on the infotainment screen, choose AI BOX and connect. After that, the Tbox boots and opens automatically within about a minute of starting the car.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Can I have my phone and the box connected at the same time?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">Both devices can be connected, though you switch between them rather than using both simultaneously. In practice, Carlinkit replaces Android Auto — keep your phone connected over Bluetooth for calls and let the Tbox handle everything else.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Do I need to pair it with my phone?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">No. Carlinkit connects to the car via USB-C using Apple CarPlay. No phone pairing is required for the connection itself.</div>
+          </details>
+        </div>
+
+        <p class="faq-contact">Still have questions? Email us at <a class="inline-link" href="mailto:support@fox.cz?subject=Question%20Regarding%20ID.%20Buzz%20Carlink%20Adapter">support@fox.cz</a>.</p>
+      </div>
+    </section>
+
+    <!-- Band 9: Checkout -->
+    <section class="band band-dark" id="buy">
+      <div class="container">
+        <div class="checkout-grid">
+          <div class="checkout-media">
+            <img src="assets/9-product.webp" alt="FOX.CZ PETG Carbon holder and black lacquered aluminium cooling plate." width="800" height="768">
+          </div>
+
+          <div>
+            <h2>Ready to fit your ID. Buzz?</h2>
+
+            <ul class="box-contents">
+              <li>
+                <svg class="icon-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5"/></svg>
+                <span>PETG Carbon adapter holder — Made in Czech Republic (EU)</span>
+              </li>
+              <li>
+                <svg class="icon-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5"/></svg>
+                <span>Black lacquered CNC-engraved aluminium cooling plate</span>
+              </li>
+              <li class="is-excluded">
+                <svg class="icon-x" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+                <span>Carlinkit Tbox is NOT included — sold separately</span>
+              </li>
+            </ul>
+
+            <div class="checkout-actions">
+              <a class="btn btn-primary" href="https://www.fox.cz/" target="_blank" rel="noopener noreferrer">Continue to Stripe checkout</a>
+              <a class="btn btn-outline-light" href="mailto:support@fox.cz?subject=Question%20Regarding%20ID.%20Buzz%20Carlink%20Adapter">Email support</a>
+            </div>
+            <p class="checkout-note">Exact pricing and shipping options are shown securely on Stripe checkout (opens in a new tab).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <img src="assets/0-engrave82x82mm-BW_pro_export-bezlogaVW.png" alt="" width="28" height="25">
+            <span>FOX.CZ</span>
+          </a>
+          <p>Czech-made accessories engineered for the VW ID. Buzz.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="https://www.fox.cz/tips" target="_blank" rel="noopener noreferrer">Tips</a></li>
+            <li><a href="https://www.fox.cz/videos" target="_blank" rel="noopener noreferrer">Videos</a></li>
+            <li><a href="https://www.fox.cz/models" target="_blank" rel="noopener noreferrer">3D Models</a></li>
+            <li><a href="mailto:support@fox.cz?subject=Question%20Regarding%20ID.%20Buzz%20Carlink%20Adapter">support@fox.cz</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>More from FOX.CZ</h3>
+          <ul>
+            <li><a href="https://www.fox.cz/modular-frame" target="_blank" rel="noopener noreferrer">Modular Frame</a></li>
+            <li><a href="https://www.fox.cz/weight-on-seat" target="_blank" rel="noopener noreferrer">Weight on Seat</a></li>
+            <li><a href="https://www.fox.cz/key-chain" target="_blank" rel="noopener noreferrer">Key Chain</a></li>
+            <li><a href="https://www.fox.cz/camping-ha" target="_blank" rel="noopener noreferrer">Camping HA (Coming Soon)</a></li>
+            <li><a href="https://www.fox.cz/camping" target="_blank" rel="noopener noreferrer">Camping Special (Coming Soon)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Not affiliated with Volkswagen Group or any of its subsidiaries.</span>
+        <span>Made in the Czech Republic (EU)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Offline local scripts (zero ES modules, zero external fetches — safe on file:// and in iframes) -->
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/vendor/fox-textures.js"></script>
+  <script src="assets/fox-3d-scene.js"></script>
+  <script>
+    (() => {
+      // Header scroll state
+      const header = document.getElementById('site-header');
+      const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 36);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Desktop "More" dropdown
+      const moreTrigger = document.getElementById('more-trigger');
+      const moreMenu = document.getElementById('more-menu');
+      const closeDropdown = () => {
+        moreTrigger.setAttribute('aria-expanded', 'false');
+        moreMenu.classList.remove('open');
+      };
+      moreTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const expanded = moreTrigger.getAttribute('aria-expanded') === 'true';
+        moreTrigger.setAttribute('aria-expanded', String(!expanded));
+        moreMenu.classList.toggle('open', !expanded);
+      });
+      document.addEventListener('click', (e) => {
+        if (!moreMenu.contains(e.target) && e.target !== moreTrigger) closeDropdown();
+      });
+
+      // Mobile drawer
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const setDrawer = (open) => {
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        mobileDrawer.classList.toggle('open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      };
+      menuToggle.addEventListener('click', () => setDrawer(!mobileDrawer.classList.contains('open')));
+      mobileDrawer.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener('click', () => setDrawer(false));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDropdown();
+          setDrawer(false);
+        }
+      });
+
+      // Fit selector
+      const fitButtons = Array.from(document.querySelectorAll('.fit-btn'));
+      const fitResult = document.getElementById('fit-result');
+      fitButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          fitButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          fitResult.textContent = btn.dataset.fit;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

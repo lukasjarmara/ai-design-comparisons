@@ -1,8 +1,324 @@
 <!doctype html>
 <html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<script src="../shared/notice.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>FOX.CZ concept, screenshots</title>
-<style>body{margin:0;background:#8d908e}img{display:block;width:100%;height:auto;margin-bottom:6px}.m{display:none}@media(max-width:700px){.d{display:none}.m{display:block}}</style>
-<div class="d"><img src="desktop-01.webp" width="1440" height="900" alt="Screen 1 of 14"><img src="desktop-02.webp" width="1440" height="900" alt="Screen 2 of 14"><img src="desktop-03.webp" width="1440" height="900" alt="Screen 3 of 14" loading=lazy><img src="desktop-04.webp" width="1440" height="900" alt="Screen 4 of 14" loading=lazy><img src="desktop-05.webp" width="1440" height="900" alt="Screen 5 of 14" loading=lazy><img src="desktop-06.webp" width="1440" height="900" alt="Screen 6 of 14" loading=lazy><img src="desktop-07.webp" width="1440" height="900" alt="Screen 7 of 14" loading=lazy><img src="desktop-08.webp" width="1440" height="900" alt="Screen 8 of 14" loading=lazy><img src="desktop-09.webp" width="1440" height="900" alt="Screen 9 of 14" loading=lazy><img src="desktop-10.webp" width="1440" height="900" alt="Screen 10 of 14" loading=lazy><img src="desktop-11.webp" width="1440" height="900" alt="Screen 11 of 14" loading=lazy><img src="desktop-12.webp" width="1440" height="900" alt="Screen 12 of 14" loading=lazy><img src="desktop-13.webp" width="1440" height="900" alt="Screen 13 of 14" loading=lazy><img src="desktop-14.webp" width="1440" height="900" alt="Screen 14 of 14" loading=lazy></div><div class="m"><img src="mobile-01.webp" width="390" height="844" alt="Screen 1 of 16"><img src="mobile-02.webp" width="390" height="844" alt="Screen 2 of 16"><img src="mobile-03.webp" width="390" height="844" alt="Screen 3 of 16" loading=lazy><img src="mobile-04.webp" width="390" height="844" alt="Screen 4 of 16" loading=lazy><img src="mobile-05.webp" width="390" height="844" alt="Screen 5 of 16" loading=lazy><img src="mobile-06.webp" width="390" height="844" alt="Screen 6 of 16" loading=lazy><img src="mobile-07.webp" width="390" height="844" alt="Screen 7 of 16" loading=lazy><img src="mobile-08.webp" width="390" height="844" alt="Screen 8 of 16" loading=lazy><img src="mobile-09.webp" width="390" height="844" alt="Screen 9 of 16" loading=lazy><img src="mobile-10.webp" width="390" height="844" alt="Screen 10 of 16" loading=lazy><img src="mobile-11.webp" width="390" height="844" alt="Screen 11 of 16" loading=lazy><img src="mobile-12.webp" width="390" height="844" alt="Screen 12 of 16" loading=lazy><img src="mobile-13.webp" width="390" height="844" alt="Screen 13 of 16" loading=lazy><img src="mobile-14.webp" width="390" height="844" alt="Screen 14 of 16" loading=lazy><img src="mobile-15.webp" width="390" height="844" alt="Screen 15 of 16" loading=lazy><img src="mobile-16.webp" width="390" height="844" alt="Screen 16 of 16" loading=lazy></div>
+<title>FOX.CZ Carlinkit adapter for VW ID. Buzz</title>
+<meta name="description" content="Czech-made holder and aluminium cooling plate that fit a Carlinkit Tbox (sold separately) into the VW ID. Buzz.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23f2682a'/%3E%3Cpath d='M2 2h12v3L8 13 2 5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/fonts.css">
+<style>
+:root{--ink:#14161b;--white:#f3f4f0;--orange:#f2682a;--lime:#dcd84a;--sky:#9fc6de;--blue:#1c3566;--bay:#adc093;--head:64px;
+--disp:'Anybody',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--white);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+::selection{background:var(--orange);color:var(--ink)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--disp);font-stretch:125%;font-weight:800;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(2rem,3.9vw,3.7rem)}
+h3{font-size:1.25rem;line-height:1.15;font-stretch:115%}
+p{text-wrap:pretty}
+.wordmark{font:900 1.45rem/1 var(--disp);font-stretch:150%;text-decoration:none;letter-spacing:-.02em}
+header{position:fixed;inset:0 0 auto;height:var(--head);z-index:20;background:var(--white);display:flex;align-items:center;gap:2rem;padding:0 clamp(16px,3vw,44px)}
+header nav{display:flex;gap:1.7rem;margin-left:auto;font-weight:600;font-size:.95rem}
+header nav a{text-decoration:none}header nav a:hover{text-decoration:underline}
+header .btn{min-height:40px;padding:0 1.1rem;font-size:.92rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.6rem;border-radius:999px;background:var(--ink);color:var(--white);font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .2s cubic-bezier(.16,1,.3,1),background-color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem}
+
+/* experience */
+#experience{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--orange);color:var(--ink);transition:background-color .55s cubic-bezier(.16,1,.3,1),color .3s}
+.stage[data-ch=holder]{background:var(--lime)}
+.stage[data-ch=tbox]{background:var(--sky)}
+.stage[data-ch=plate]{background:var(--blue);color:var(--white)}
+.stage[data-ch=vent],.stage[data-ch=car]{background:var(--bay)}
+.nose{position:absolute;top:0;left:40%;width:60%;height:84%;fill:var(--white);pointer-events:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;display:block}
+#gl.dragging{cursor:grabbing}
+.chapters{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none;z-index:2}
+.chapter{height:100vh;height:100svh;display:flex;align-items:center;padding:var(--head) clamp(16px,4.5vw,72px) 0;scroll-margin-top:0}
+.card{pointer-events:auto;width:min(36vw,520px);display:grid;gap:1.15rem;color:var(--ink)}
+.chapter[data-ch=plate] .card{color:var(--white)}
+.card h1{font-size:clamp(2.4rem,4.6vw,4.6rem);font-stretch:118%;font-weight:850}
+.card .lead{font-size:1.15rem;max-width:34ch}
+.card p{max-width:42ch}
+.card .actions{margin-top:.5rem}
+.labels{position:absolute;inset:0;pointer-events:none}
+.label{position:absolute;left:0;top:0;margin:-14px 0 0 -5px;display:flex;align-items:center;gap:8px;white-space:nowrap;font-weight:700;font-size:.82rem;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.label::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--white);border:3px solid var(--orange);flex:none;box-sizing:content-box;margin:-3px}
+.label{line-height:28px}
+.label::after{content:none}
+.label.on{opacity:1;visibility:visible}
+.label{background:var(--ink);color:var(--white);border-radius:999px;padding:0 12px 0 7px}
+.label.flip{flex-direction:row-reverse;padding:0 7px 0 12px;margin-left:5px}
+.tools{position:absolute;right:clamp(16px,3vw,44px);bottom:24px;z-index:3;display:flex;align-items:center;gap:.4rem;background:var(--ink);color:var(--white);border-radius:999px;padding:6px 8px}
+.tools button{font:700 .85rem var(--body);background:none;border:0;color:inherit;min-width:40px;height:40px;border-radius:999px;cursor:pointer;display:grid;place-items:center;padding:0 .7rem}
+.tools button:hover{background:#ffffff1f}
+.tools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tools label{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:.85rem;padding:0 .5rem;border-left:1px solid #ffffff40;margin-left:.2rem;padding-left:1rem}
+.tools input{width:130px;accent-color:var(--orange);height:40px}
+.tools input:disabled{opacity:.35}
+.hint{position:absolute;right:clamp(16px,3vw,44px);bottom:86px;z-index:1;font-weight:600;font-size:.9rem;pointer-events:none;transition:opacity .3s}
+.stage.touched .hint,.stage[data-ch=car] .hint{opacity:0}
+.rail{position:absolute;z-index:3;right:14px;top:50%;transform:translateY(-35%);display:flex;flex-direction:column;align-items:flex-end;pointer-events:auto}
+.rail a{display:flex;align-items:center;gap:10px;min-height:30px;text-decoration:none;font-size:.82rem;font-weight:700}
+.rail a::after{content:'';width:10px;height:10px;border-radius:9px;border:2px solid currentColor;transition:height .3s cubic-bezier(.16,1,.3,1),background-color .2s}
+.rail a span{opacity:0;transition:opacity .2s}
+.rail a:hover span,.rail a:focus-visible span,.rail a[aria-current] span{opacity:1}
+.rail a[aria-current]::after{height:24px;background:currentColor}
+#carshot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 50%;opacity:0;pointer-events:none}
+.stage[data-ch=car] .tools{display:none}
+.stage[data-ch=car] .rail{color:var(--white);filter:drop-shadow(0 1px 3px #000)}
+.chapter[data-ch=car] .card{background:var(--white);padding:2rem;border-radius:16px}
+.chapter[data-ch=car]{align-items:flex-end;padding-bottom:28px}
+.chapter[data-ch=car] .card{width:min(29vw,420px)}
+.chapter[data-ch=car] h2{font-size:clamp(1.8rem,2.6vw,2.6rem)}
+.fallback{display:none}
+.nogl #gl,.nogl .tools,.nogl .hint,.nogl .labels{display:none}
+.nogl .fallback{display:block;position:absolute;left:46%;right:8%;top:14%;bottom:12%}
+.fallback img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .3s;filter:drop-shadow(0 30px 30px #0003);border-radius:16px}
+.fallback img.on{opacity:1}
+
+/* rest */
+.band{padding:clamp(72px,10vw,150px) clamp(16px,4.5vw,72px)}
+.benefits{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,110px)}
+.benefits h2{position:sticky;top:110px;align-self:start}
+.benefits ul{list-style:none}
+.benefits li{padding:1.6rem 0;border-top:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.5rem}
+.benefits li:last-child{border-bottom:2px solid var(--ink)}
+.wide{width:100%;height:min(78vh,760px);object-fit:cover;object-position:70% 60%}
+.steps{background:var(--lime)}
+.steps h2{max-width:16ch;margin-bottom:3rem}
+.steps ol{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,36px)}
+.steps li{counter-increment:s;display:flex;flex-direction:column;gap:.9rem}
+.steps li img{width:100%;aspect-ratio:4/3.4;object-fit:cover;border-radius:16px}
+.steps h3::before{content:counter(s) ". "}
+.steps .actions{margin-top:3rem}
+.tbox{background:var(--blue);color:var(--white)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:start}
+.tbox h2{margin-bottom:1.2rem}
+.tbox .big{font-size:1.25rem;max-width:40ch;margin-bottom:2rem}
+.pack{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;margin-bottom:2rem}
+.pack img{width:100%}
+.tbox ul{padding-left:1.1rem;display:grid;gap:.45rem}
+.tbox h3{margin:2.2rem 0 .8rem}
+.tbox h3:first-child{margin-top:0}
+.warn{margin-top:1rem;background:var(--lime);color:var(--ink);padding:1rem 1.2rem;border-radius:12px;font-weight:600}
+.screen{margin-top:clamp(48px,7vw,100px)}
+.screen>img{border-radius:16px;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 35%}
+.apps{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem .5rem!important;margin-top:2rem}
+.apps li{display:flex;flex-direction:column;align-items:center;gap:.4rem;font-size:.8rem;text-align:center}
+.apps img{width:56px;height:56px;object-fit:contain;border-radius:12px;background:var(--white)}
+.story .split{margin-top:3rem}
+.story img{border-radius:16px;width:100%}
+.story ol{list-style:none;display:grid;gap:2rem}
+.story li{display:grid;gap:.5rem;max-width:62ch}
+.faq{background:var(--sky);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,100px)}
+.faq h2{margin-bottom:1.2rem}
+details{border-top:2px solid var(--ink)}
+details:last-child{border-bottom:2px solid var(--ink)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:1.15rem 0;font-weight:700;font-size:1.1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'';flex:none;width:11px;height:11px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:5px 6px 0 0;transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg);margin-top:10px}
+details p{padding:0 0 1.4rem;max-width:66ch}
+.buy{background:var(--orange)}
+.buy h2{font-size:clamp(2.4rem,6vw,5.6rem);max-width:13ch;margin-bottom:3rem}
+.order{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1100px}
+.order>div{border-radius:16px;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:1rem;align-items:flex-start}
+.order .yes{background:var(--white)}
+.order .no{border:2px dashed var(--ink)}
+.order ul{padding-left:1.1rem}
+.order img{height:200px;width:100%;object-fit:contain;}
+.order .yes img{mix-blend-mode:multiply}
+.order .btn{margin-top:auto}
+footer{background:var(--ink);color:var(--white);padding:64px clamp(16px,4.5vw,72px) 40px;display:grid;gap:2rem}
+footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:.8rem 1.8rem}
+footer .legal{color:#c3c6cc;font-size:.9rem}
+
+@media (max-width:859px){
+ :root{--head:56px}
+ body{font-size:16px}
+ header{gap:.8rem}
+ header nav{gap:1rem;font-size:.85rem}
+ header nav a.opt{display:none}
+ header .btn{min-height:38px;padding:0 .9rem}
+ .wordmark{font-size:1.1rem}
+ .nose{left:0;width:100%;height:62%}
+ .chapter[data-ch=car]{padding-bottom:10px}
+ .chapter[data-ch=car] h2{font-size:1.6rem}
+ .chapter{align-items:flex-end;padding:0 10px 10px}
+ .card,.chapter[data-ch=car] .card{width:100%;background:var(--white);color:var(--ink)!important;border-radius:16px;padding:18px 18px 16px;gap:.7rem;box-shadow:0 10px 30px #0000002e}
+ .card h1{font-size:clamp(1.85rem,8.6vw,3rem);font-stretch:108%}
+ .card h2{font-size:clamp(1.45rem,6.6vw,2.2rem);font-stretch:112%}
+ .card p,.card .lead{font-size:.95rem;line-height:1.45}
+ .card .actions{margin-top:.1rem;gap:.5rem}
+ .card .btn{min-height:46px;padding:0 1.1rem;font-size:.92rem;flex:1 1 auto}
+ .tools{left:10px;right:auto;top:calc(var(--head) + 10px);bottom:auto;gap:0;padding:4px 6px}
+ .tools button{min-width:40px}
+ .tools #reset{font-size:.8rem}
+ .tools label{padding:0 6px 0 10px}
+ .tools label{font-size:.78rem}
+ .tools input{width:68px}
+ .tools #reset{padding:0 .4rem}
+ header nav{white-space:nowrap}
+ .hint,.rail{display:none}
+ .label{font-size:.74rem}
+ #carshot{height:62%;object-position:38% 50%}
+ .nogl .fallback{left:8%;right:8%;top:12%;bottom:52%}
+ .benefits,.split,.faq{grid-template-columns:minmax(0,1fr)}
+ .benefits h2{position:static}
+ .benefits li{grid-template-columns:minmax(0,1fr);gap:.5rem}
+ .steps ol,.order{grid-template-columns:minmax(0,1fr)}
+ .wide{height:52vh}
+}
+@media (max-width:359px){header nav{display:none}header .btn{margin-left:auto}.card .btn{padding:0 .7rem;font-size:.82rem}.tools button{min-width:36px}.tools input{width:52px}}
+@media (max-width:859px) and (max-height:700px){.card .actions .btn{min-height:42px}.card h1{font-size:1.65rem}.card p:not(.note):not(.actions):not(.lead){font-size:.85rem}.card .lead{display:none}}
+@media (min-width:860px) and (max-height:700px){.card h1{font-size:3rem}.card h2{font-size:2.3rem}.card{gap:.8rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="wordmark" href="#top">FOX.CZ</a>
+<nav aria-label="Main"><a href="#holder">How it fits</a><a class="opt" href="#install">Installation</a><a class="opt" href="#carlinkit">The Tbox</a><a href="#faq">FAQ</a><a class="opt" href="mailto:support@fox.cz?subject=Question%20Regarding%20ID.%20Buzz%20Carlink%20Adapter">Support</a></nav>
+<a class="btn" href="https://www.fox.cz/" target="_blank" rel="noopener">Buy adapter</a>
+</header>
+<main>
+<div id="experience">
+<div class="stage" id="stage" data-ch="hero">
+<svg class="nose" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H100C82 34 68 82 55 97Q50 102 45 97C32 82 18 34 0 0Z"/></svg>
+<div class="fallback"><img src="../shared/photos/9-product.webp" alt="Holder and engraved aluminium plate"><img src="../shared/photos/7-box.webp" alt="Holder with vent face and finger cut-out"><img src="../shared/photos/12-carlinkitTbox.webp" alt="Carlinkit Tbox, sold separately"><img src="../shared/photos/8-alSheet.webp" alt="Engraved aluminium plate"><img src="../shared/photos/34-_KRZ8801.webp" alt="Vent face in the dashboard pocket"><img src="../shared/photos/31-ads.webp" alt="Adapter installed beside the steering wheel"></div>
+<canvas id="gl" tabindex="0" role="img" aria-label="Interactive 3D model of the holder, Carlinkit Tbox, aluminium plate and cable. Drag or use the arrow keys to turn it."></canvas>
+<img id="carshot" src="../shared/photos/31-ads.webp" alt="The adapter in the pocket between the steering wheel and the screen of an ID. Buzz, with the cable plugged into USB-C">
+<div class="labels" id="labels" aria-hidden="true"></div>
+<p class="hint">Drag to turn it</p>
+<div class="tools" role="group" aria-label="3D view controls">
+<button type="button" id="turnL" aria-label="Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v3"/></svg></button>
+<button type="button" id="turnR" aria-label="Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 5 5-5 5m5-5H10a6 6 0 0 0-6 6v3"/></svg></button>
+<button type="button" id="reset">Reset</button>
+<label><span>Pull apart</span><input type="range" id="apart" min="0" max="100" value="0" aria-label="Pull the parts apart"></label>
+</div>
+<nav class="rail" aria-label="Product tour"><a href="#top"><span>Fit</span></a><a href="#holder"><span>Holder</span></a><a href="#tbox"><span>Tbox</span></a><a href="#plate"><span>Plate</span></a><a href="#vent"><span>Vents</span></a><a href="#incar"><span>In the car</span></a></nav>
+</div>
+<div class="chapters">
+<section class="chapter" id="top" data-ch="hero"><div class="card"><h1>Your Tbox, built into the Buzz</h1>
+<p class="lead">A holder and aluminium cooling plate that seat the Carlinkit adapter in your VW&nbsp;ID.&nbsp;Buzz. Made in the Czech Republic.</p>
+<p class="actions"><a class="btn" href="https://www.fox.cz/" target="_blank" rel="noopener">Buy adapter</a><a class="btn ghost" href="#holder">See how it fits</a></p>
+<p class="note"><strong>The Carlinkit Tbox is sold separately.</strong></p></div></section>
+<section class="chapter" id="holder" data-ch="holder"><div class="card"><h2>A holder shaped for the phone pocket</h2>
+<p>Printed from PETG Carbon. It takes the place of a phone in the inductive charging pocket by the steering wheel.</p>
+<p>A finger cut-out makes it easy to lift out, and a groove on each side keeps the cable from getting pinched.</p></div></section>
+<section class="chapter" id="tbox" data-ch="tbox"><div class="card"><h2>Your Carlinkit slides in and stays put</h2>
+<p>The fit is tight, so the box no longer knocks around or flies across the cabin. It comes out easily when you need it in another car.</p>
+<p class="note"><strong>Not included.</strong> <a href="#carlinkit">Where to get the Tbox</a></p></div></section>
+<section class="chapter" id="plate" data-ch="plate"><div class="card"><h2>The plate draws the heat out</h2>
+<p>A black lacquered aluminium sheet, CNC engraved with the ID. Buzz, sits against the box. Cooling is passive and works even without the air conditioning running.</p></div></section>
+<section class="chapter" id="vent" data-ch="vent"><div class="card"><h2>Vents cut like the Buzz</h2>
+<p>This is the part you see once it is in. Its openings follow the front of the car, so it looks as if it came with the interior.</p></div></section>
+<section class="chapter" id="incar" data-ch="car"><div class="card"><h2>Then it just belongs there</h2>
+<p>Plug the USB-C cable into the car. In the pocket with the GSM and GPS booster, the box keeps its signal.</p>
+<p class="actions"><a class="btn" href="https://www.fox.cz/" target="_blank" rel="noopener">Buy adapter</a><a class="btn ghost" href="https://www.youtube.com/watch?v=Nw7EGkVrrJA" target="_blank" rel="noopener">Watch the installation</a></p></div></section>
+</div>
+</div>
+
+<section class="band benefits">
+<h2>Made to live in your Buzz</h2>
+<ul>
+<li><h3>Moves between cars</h3><p>The company Buzz in the morning, your own in the afternoon.</p></li>
+<li><h3>No tools</h3><p>Quick installation, with a finger cut-out for easy handling. Easy to take out for service.</p></li>
+<li><h3>Cooling</h3><p>Excellent passive cooling even without active air conditioning.</p></li>
+<li><h3>Signal</h3><p>100% signal stability due to the location in the pocket with GSM and GPS signal booster.</p></li>
+<li><h3>Stays where it is</h3><p>Seamlessly integrated into the car, so there is no need to disconnect and hide it every time.</p></li>
+<li><h3>Looks the part</h3><p>Styled in the same way as the ID. Buzz and refined to the last detail, with a tight fit for the Carlinkit.</p></li>
+</ul>
+</section>
+<img class="wide" src="../shared/photos/5-3xbuzz.webp" alt="Three Volkswagen ID. Buzz vans parked side by side" loading="lazy">
+
+<section class="band steps" id="install">
+<h2>Together in seconds, without tools</h2>
+<ol>
+<li><img src="../shared/photos/9-product.webp" alt="Engraved plate lying on the holder" loading="lazy"><h3>Assemble</h3><p>Fit your Carlinkit and the aluminium plate into the holder.</p></li>
+<li><img src="../shared/photos/33-_KRZ8841.webp" alt="Assembled holder with plate and USB-C cable" loading="lazy"><h3>Plug in</h3><p>Lead the cable through a side groove and into the car’s USB-C port.</p></li>
+<li><img src="../shared/photos/34-_KRZ8801.webp" alt="Holder seated in the dashboard pocket with its vent face up" loading="lazy"><h3>Connect</h3><p>Set it in the pocket. In the car, click Apple CarPlay, select AI BOX and connect.</p></li>
+</ol>
+<p class="actions"><a class="btn" href="https://www.youtube.com/watch?v=Nw7EGkVrrJA" target="_blank" rel="noopener">Watch the installation video</a></p>
+</section>
+
+<section class="band tbox" id="carlinkit">
+<div class="split">
+<div>
+<h2>The Carlinkit Tbox is a separate purchase</h2>
+<p class="big">We recommend getting it from Amazon. You can also get it from AliExpress or by consulting your local dealer. We suggest the 8/128GB model for smoother operation.</p>
+<div class="pack"><img src="../shared/photos/11-carlinkit-tbox.webp" alt="Carlinkit Android box in its retail packaging" loading="lazy"><img src="../shared/photos/12-carlinkitTbox.webp" alt="Carlinkit Tbox seen from above" loading="lazy"></div>
+</div>
+<div>
+<h3>Why this box</h3>
+<ul>
+<li>It had the newest Android 13 during the adapter’s development.</li>
+<li>Very powerful and compact: 8GB RAM, unmatched in its category given its size, with 128GB storage.</li>
+<li>SIM and microSD card slot.</li>
+<li>YouTube, Netflix and more, for example while charging or for the crew on a long trip.</li>
+<li>Google Maps with voice control, and fun for the kids while travelling.</li>
+<li>Car Scanner shows car data through diagnostics: accurate capacity, temperatures, faults, cell voltage fluctuations. You must buy an OBD adapter, for example OBD Link CX.</li>
+<li>A smoother system than the original infotainment.</li>
+<li>A hotspot for the crew (SIM with data required), and a lot more.</li>
+</ul>
+<p class="warn">Watching videos while driving is dangerous and at your own risk.</p>
+<h3>For hassle-free use</h3>
+<ul>
+<li>If you use a hotspot for internet, disable automatic hotspot shutdown in the hotspot settings.</li>
+<li>If you charge from the second USB port, the car will see two Android devices. Turn off data transfer on the phone and use charging only, or use a power-only cable.</li>
+</ul>
+</div>
+</div>
+<div class="split screen">
+<img src="../shared/photos/10-infotainment.webp" alt="ID. Buzz screen showing apps running on the Carlinkit" loading="lazy">
+<div><h2>Your apps, on the car’s screen</h2><p class="big">Download and use any app from the Play Store, just like on your phone. Tap an icon and it opens in the car’s infotainment.</p><ul class="apps"><li><img src="../shared/photos/13-youtube.webp" alt="" loading="lazy" width="56" height="56"><span>YouTube</span></li><li><img src="../shared/photos/14-netflix.webp" alt="" loading="lazy" width="56" height="56"><span>Netflix</span></li><li><img src="../shared/photos/17-googleMaps.webp" alt="" loading="lazy" width="56" height="56"><span>Google Maps</span></li><li><img src="../shared/photos/19-waze.webp" alt="" loading="lazy" width="56" height="56"><span>Waze</span></li><li><img src="../shared/photos/18-spotify.webp" alt="" loading="lazy" width="56" height="56"><span>Spotify</span></li><li><img src="../shared/photos/15-abrp.webp" alt="" loading="lazy" width="56" height="56"><span>ABRP</span></li><li><img src="../shared/photos/23-carScanner.webp" alt="" loading="lazy" width="56" height="56"><span>Car Scanner</span></li><li><img src="../shared/photos/16-chatgpt.webp" alt="" loading="lazy" width="56" height="56"><span>ChatGPT</span></li><li><img src="../shared/photos/21-chrome.webp" alt="" loading="lazy" width="56" height="56"><span>Chrome</span></li><li><img src="../shared/photos/25-vlc.webp" alt="" loading="lazy" width="56" height="56"><span>VLC</span></li><li><img src="../shared/photos/26-camp4night.webp" alt="" loading="lazy" width="56" height="56"><span>park4night</span></li><li><img src="../shared/photos/24-ionity.png" alt="" loading="lazy" width="56" height="56"><span>IONITY</span></li></ul></div>
+</div>
+</section>
+
+<section class="band story">
+<h2>Why we made it</h2>
+<div class="split">
+<ol>
+<li><h3>A great car, a slow screen</h3><p>The ID. Buzz then had infotainment version 3.2: no third-party apps and quite slow. A Carlinkit Ai Box turned it into a multimedia centre, but there was nowhere to put the box. It was in the way, and its signal dropped almost everywhere else.</p></li>
+<li><h3>A shape like a phone case</h3><p>The inductive charging pocket by the steering wheel is easy to take out and has a GSM and GPS signal booster. The first 3D model copied a phone case and held the box in place. Signal and placement were solved.</p></li>
+<li><h3>Then it got hot</h3><p>With prolonged use the box overheated and slowed down. An aluminium plate and vents in the top ended that. The vents were matched to the car’s cut-outs, and a cable groove was added on each side.</p></li>
+<li><h3>Finished properly</h3><p>PLA gave way to carbon material for resistance to the elements and accidental drops. The plain sheet became black lacquered aluminium with the ID. Buzz CNC cut on it, after months of testing and dozens of hours of 3D printing.</p></li>
+</ol>
+<img src="../shared/photos/32-_KRZ8809.webp" alt="Two ID. Buzz vans, orange and green, in low sun" loading="lazy">
+</div>
+</section>
+
+<section class="band faq" id="faq">
+<div><h2>Questions</h2><p>Still have one? Email us at <a href="mailto:support@fox.cz?subject=Question%20Regarding%20ID.%20Buzz%20Carlink%20Adapter">support@fox.cz</a></p></div>
+<div><details><summary>Does it fit the new 2025 Buzz?</summary><p>Yes. It fits all versions of the Buzz: long, short and GTX, both 2022–2024 and 2025 to now.</p></details><details><summary>Can I use it in cars that aren’t an ID. Buzz?</summary><p>No. The adapter is only designed to fit the ID. Buzz.</p></details><details><summary>Can I use any Android Auto box?</summary><p>No. The Carlinkit CarPlay AI Box is the only one tested to be compatible with our adapter.</p></details><details><summary>Why aren’t you selling the Carlinkit too?</summary><p>Many customers already have a Carlinkit at home. Otherwise, you can buy it where you are, with the default warranty and the option of a refund if needed.</p></details><details><summary>How difficult is it to install? Can I do it alone?</summary><p>Yes, everyone can do it. The installation is really simple and only takes a few seconds.</p></details><details><summary>How do you install and set it up?</summary><p>Assembly of the holder and box is shown in our <a href="https://www.youtube.com/watch?v=Nw7EGkVrrJA" target="_blank" rel="noopener">installation video</a>. Then plug into the USB-C connector and, after a little while in the car, click Apple CarPlay, select AI BOX and connect. On every later start, Carlinkit activates and opens itself within about a minute of plugging in or turning on the car.</p></details><details><summary>How does the Apple CarPlay connection work?</summary><p>When you first click the Apple CarPlay connection, the box turns itself on and jumps to the home screen without any setup when plugged into the USB-C port.</p></details><details><summary>Do I need to pair it with my phone?</summary><p>No. Carlinkit only connects to the car through Apple CarPlay via USB-C. No pairing with a mobile phone is required.</p></details><details><summary>Can I have my phone and the box connected at the same time?</summary><p>Both can be connected, but you have to switch between them; you can’t use both at once. In our experience Carlinkit replaces the need for Android Auto, so you just connect your mobile by Bluetooth for calls and Carlinkit does the rest.</p></details><details><summary>Does it come with internet?</summary><p>No, the device itself has no internet. For streaming, create a hotspot on your mobile or put a SIM card in the device.</p></details><details><summary>Will I lose my car warranty?</summary><p>No, the Carlinkit adapter does not interfere with your car’s warranty. It is a plug-and-play device that connects using USB-C.</p></details><details><summary>Why should I buy your adapter when I can just buy the Carlinkit?</summary><p>With our holder, Carlinkit gets better cooling for long-term use and is neatly hidden in the interior instead of flying everywhere. It goes easily into the phone pocket and you can remove it anytime. The vent design is inspired by the ID. Buzz, so it matches the interior.</p></details></div>
+</section>
+
+<section class="band buy" id="buy">
+<h2>Give your Carlinkit a place in the Buzz</h2>
+<div class="order">
+<div class="yes"><h3>The FOX.CZ adapter</h3><img src="../shared/photos/9-product.webp" alt="FOX.CZ holder and aluminium plate" loading="lazy"><ul><li>Holder from PETG Carbon</li><li>Aluminium sheet for cooling</li></ul><a class="btn" href="https://www.fox.cz/" target="_blank" rel="noopener">Buy adapter</a></div>
+<div class="no"><h3>Sold separately: the Carlinkit Tbox</h3><img src="../shared/photos/12-carlinkitTbox.webp" alt="Carlinkit Tbox" loading="lazy"><p>The adapter does not include it. Order one too unless you already own it.</p><a class="btn ghost" href="#carlinkit">Where to get the Tbox</a></div>
+</div>
+</section>
+</main>
+<footer>
+<a class="wordmark" href="#top">FOX.CZ</a>
+<ul><li><a href="https://www.fox.cz/#About" target="_blank" rel="noopener">About</a></li><li><a href="https://www.fox.cz/tips" target="_blank" rel="noopener">Tips</a></li><li><a href="https://www.fox.cz/videos" target="_blank" rel="noopener">Videos</a></li><li><a href="https://www.fox.cz/models" target="_blank" rel="noopener">3D models</a></li><li><a href="https://www.fox.cz/modular-frame" target="_blank" rel="noopener">Modular frame</a></li><li><a href="https://www.fox.cz/weight-on-seat" target="_blank" rel="noopener">Camping: weight on seat</a></li><li><a href="https://www.fox.cz/key-chain" target="_blank" rel="noopener">Camping: key chain</a></li><li><a href="https://www.fox.cz/camping-ha" target="_blank" rel="noopener">Home Assistant, coming soon</a></li><li><a href="https://www.fox.cz/camping" target="_blank" rel="noopener">Special, coming soon</a></li><li><a href="mailto:support@fox.cz?subject=Question%20Regarding%20ID.%20Buzz%20Carlink%20Adapter">support@fox.cz</a></li></ul>
+<p class="legal">Not affiliated with Volkswagen Group or any of its subsidiaries.</p>
+</footer>
+<script src="lib/three.bundle.js"></script>
+<script src="textures.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

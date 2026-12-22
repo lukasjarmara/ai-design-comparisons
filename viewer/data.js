@@ -33,7 +33,7 @@ const BRIEFS = [
   },
   {
     id: 'fox', name: 'FOX.CZ',
-    about: 'Redesigning a real shop that sells a Carlinkit holder for the VW ID. Buzz. Unofficial, and shown as scroll-through screenshots because the pages use the shop’s own photos and logo.',
+    about: 'Redesigning a real shop that sells a Carlinkit holder for the VW ID. Buzz. Unofficial concepts using the shop’s photos and logo. Buy buttons lead to fox.cz.',
     rounds: [
       { name: 'Opus 5.6 and Sonnet 5.6', date: '21 Dec 2026', setup: 'Medium effort, both design skills, 3D required',
         with: ['3d-opus55'],

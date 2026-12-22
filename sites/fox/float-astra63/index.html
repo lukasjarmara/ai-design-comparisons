@@ -2,7 +2,103 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOX.CZ — Carlinkit adapter for VW ID. Buzz</title>
+<style>
+@font-face{font-family:Barlow;src:url(barlow.ttf);font-weight:800}
+*{box-sizing:border-box}
+:root{--ink:#171916;--sun:#ffda46;--paper:#fffdf4;scroll-behavior:smooth;scrollbar-color:var(--ink) var(--sun)}
+body{margin:0;color:var(--ink);background:var(--sun);font:16px Arial,sans-serif}
+::selection{background:var(--ink);color:var(--sun)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #1261ab;outline-offset:4px}
+header,.base,footer{display:flex;align-items:center;justify-content:space-between}
+header,.base{position:absolute;left:5%;right:5%;z-index:3}
+header{top:0;height:clamp(72px,12vh,115px)}
+.brand{display:flex;align-items:center;gap:8px;font:800 34px Barlow;letter-spacing:-.03em}
+.brand svg{width:39px}
+nav{display:flex;gap:3vw;font-weight:bold;font-size:15px}
+nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
+.buy,button{display:inline-flex;align-items:center;justify-content:center;gap:24px;border:1.6px solid var(--ink);border-radius:40px;padding:0 24px;height:53px;font:bold 16px Arial;background:var(--ink);color:white;cursor:pointer;transition:background .2s,color .2s}
+header .buy,button{color:var(--ink);background:transparent;height:45px;font-size:14px;gap:15px}
+.buy:hover{background:white;color:var(--ink)}
+header .buy:hover,button:hover{background:var(--ink);color:white}
+.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2}
+section{position:relative;display:flex;align-items:center;min-height:max(100svh,650px);padding:7vh 6%}
+.copy{position:relative;width:45%;z-index:2;pointer-events:none}
+.copy a,.copy button{pointer-events:auto}
+h1,h2{font:800 min(11.45vw,18vh)/.84 Barlow;letter-spacing:-.028em;margin:0;text-transform:uppercase}
+h2{font-size:min(7.7vw,12vh);line-height:.91}
+p{font-size:clamp(17px,1.42vw,23px);line-height:1.45;max-width:35ch;margin:26px 0}
+.fit,.base span,.base a,.hint{display:flex;align-items:center;gap:12px;font-weight:bold}
+.fit{font-size:clamp(17px,1.6vw,28px);margin:0 0 2.4vh}
+.fit svg{width:3.1em}
+.base{bottom:4.7vh;font-size:14px}
+.base span:before{content:'';width:25px;height:16px;background:linear-gradient(white 50%,#d82735 50%)}
+.base span:after{content:'';position:absolute;border:8px solid transparent;border-left:12px solid #14437a}
+.base a svg{height:24px;width:24px}
+#parts{background:var(--paper);justify-content:flex-end}
+#parts .copy{width:40%}
+#fit{background:#d7e8f4}
+#fit img{display:block;width:min(28vw,360px);aspect-ratio:2;object-fit:cover;border-radius:14px}
+#order{background:var(--ink);color:var(--paper);display:block;padding:0;min-height:0}
+#order img{display:block;width:100%;height:52vh;object-fit:cover;object-position:50% 65%}
+.end{padding:6vw;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.end h2{font-size:6vw}
+.end p{margin:14px 0 0;max-width:none}
+.end .buy{background:var(--sun);color:var(--ink);flex:none}
+.end .buy:hover{background:white}
+footer{padding:24px 6%;background:var(--ink);color:white;border-top:1px solid #555}
+footer a+a{margin-left:24px}
+#stage{position:fixed;z-index:1;pointer-events:none;transform:translate(-50%,-50%);width:54vw;left:71%;top:50%;aspect-ratio:1}
+canvas,#photo{width:100%;height:100%;position:absolute;inset:0}
+canvas{pointer-events:auto;cursor:grab;touch-action:pan-y;clip-path:inset(1%)}
+canvas:active{cursor:grabbing}
+#photo{object-fit:contain;scale:.76;border-radius:14px}
+#stage:before{content:'';position:absolute;inset:78% 16% 12%;background:radial-gradient(ellipse,#572c0066,transparent 70%);filter:blur(11px)}
+.hint{position:absolute;top:91%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;gap:8px}
+.hint svg{width:30px}
+.live #photo,body:not(.live) .hint,body:not(.live) button,body:not(.live) canvas{display:none}
+@media(max-width:740px) and (orientation:portrait), (max-width:550px){
+header{height:70px}nav{display:none}.brand{font-size:27px}.brand svg{width:31px}
+header .buy{padding:0 15px;height:39px;gap:9px}
+section{min-height:max(100svh,720px);align-items:flex-start;padding:95px 6% 0}
+.copy,#parts .copy{width:100%}
+h1{font-size:min(19vw,12svh);line-height:.86}
+h2{font-size:14vw}
+p{font-size:16px;margin:17px 0;max-width:39ch}
+.fit{margin-bottom:13px;font-size:16px}
+#home .copy .buy{display:none}
+.base{font-size:12px;bottom:22px}.base a,.base span{gap:7px}
+#fit img{width:39vw;aspect-ratio:2.2}
+#parts,#fit{padding-top:55px}
+.end{display:block;padding:42px 6%}.end h2{font-size:13vw}.end .buy{margin-top:24px}
+#order img{height:35vh}
+footer{font-size:14px}.hint{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+</style>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13"/></symbol></svg>
+<header>
 <meta name="robots" content="noindex">
-<title>FOX.CZ concept, screenshots</title>
-<style>body{margin:0;background:#8d908e}img{display:block;width:100%;height:auto;margin-bottom:6px}.m{display:none}@media(max-width:700px){.d{display:none}.m{display:block}}</style>
-<div class="d"><img src="desktop-01.webp" width="1440" height="900" alt="Screen 1 of 4"><img src="desktop-02.webp" width="1440" height="900" alt="Screen 2 of 4"><img src="desktop-03.webp" width="1440" height="900" alt="Screen 3 of 4" loading=lazy><img src="desktop-04.webp" width="1440" height="900" alt="Screen 4 of 4" loading=lazy></div><div class="m"><img src="mobile-01.webp" width="390" height="844" alt="Screen 1 of 4"><img src="mobile-02.webp" width="390" height="844" alt="Screen 2 of 4"><img src="mobile-03.webp" width="390" height="844" alt="Screen 3 of 4" loading=lazy><img src="mobile-04.webp" width="390" height="844" alt="Screen 4 of 4" loading=lazy></div>
+<script src="../shared/notice.js"></script>
+<a class="brand" href="#home"><svg viewBox="0 0 44 38" aria-hidden="true"><path fill="currentColor" d="M0 0l16 9h12L44 0l-5 20-17 18L5 20zm6 16 13 13-4-10zm32 0-9 3-4 10z" fill-rule="evenodd"/></svg>FOX.CZ</a>
+<nav><a href="#parts">What’s included</a><a href="#fit">Installation</a><a href="https://www.fox.cz/tips" target="_blank" rel="noopener">Tips</a></nav>
+<a class="buy" target="_blank" rel="noopener" href="https://www.fox.cz/">Buy adapter<svg class="icon"><use href="#arrow"/></svg></a>
+</header>
+<div id="stage"><img id="photo" src="../shared/photos/9-product.webp" alt="Carbon holder and engraved aluminium plate"><canvas aria-label="Rotate adapter with left and right arrow keys" tabindex="0" ></canvas>
+<div class="hint"><svg viewBox="0 0 36 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 16C6 17 1 13 1 10S8 4 18 4s17 3 17 6q0 3-7 5M16 11l5 5-6 3"/></svg>Drag to rotate</div></div>
+<main>
+<section id="home"><div class="copy">
+<div class="fit"><svg viewBox="0 0 78 34" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M10 28H4Q1 27 3 19L13 5Q15 2 24 2H68Q74 2 74 9L75 28H69M21 28H57M4 17H74M15 5H26V17M32 5V17M50 5V17M66 5V17M3 22H8"/><circle cx="16" cy="27" r="5.6"/><circle cx="63" cy="27" r="5.6"/></svg>For Volkswagen ID. Buzz</div>
+<h1>Carlinkit<br>Adapter</h1>
+<p>A snug fit and passive cooling for your Carlinkit Tbox in the dashboard pocket.</p>
+<a class="buy" target="_blank" rel="noopener" href="https://www.fox.cz/">Buy adapter<svg class="icon"><use href="#arrow"/></svg></a></div>
+<div class="base"><a href="#parts"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></svg>Explore the parts</a><span>Made in Czechia</span></div></section>
+<section id="parts"><div class="copy"><h2>Inside the<br>adapter</h2><p>The vented PETG Carbon holder keeps your Tbox in place. A CNC-engraved aluminium plate draws heat away from the box.</p><p>Both parts are included. The Carlinkit Tbox is sold separately.</p><button>Show assembled</button></div></section>
+<section id="fit"><div class="copy"><h2>Slide it in.</h2><p>Slide the Tbox into the holder, connect the USB-C cable and slip the adapter into the dashboard pocket. The finger cut-out lets you lift it back out without tools.</p><img src="../shared/photos/34-_KRZ8801.webp" alt="Vented end of the adapter installed in the ID. Buzz dashboard pocket"></div></section>
+<section id="order"><img src="../shared/photos/5-3xbuzz.webp" alt="Three Volkswagen ID. Buzz vans"><div class="end"><div><h2>For ID. Buzz only</h2><p>Holder and cooling plate included. Tbox sold separately.</p></div><a class="buy" target="_blank" rel="noopener" href="https://www.fox.cz/">Buy adapter<svg class="icon"><use href="#arrow"/></svg></a></div></section>
+</main>
+<footer><a href="#home">Back to top</a><div><a href="https://www.fox.cz/tips" target="_blank" rel="noopener">Tips</a><a href="https://www.fox.cz/videos" target="_blank" rel="noopener">Videos</a></div></footer>
+<script src="../shared/adapter/fox-adapter.js"></script>
+<script src="motion.js"></script>
+</html>

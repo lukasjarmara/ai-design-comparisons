@@ -1,8 +1,252 @@
 <!doctype html>
 <html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<script src="../shared/notice.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>FOX.CZ concept, screenshots</title>
-<style>body{margin:0;background:#8d908e}img{display:block;width:100%;height:auto;margin-bottom:6px}.m{display:none}@media(max-width:700px){.d{display:none}.m{display:block}}</style>
-<div class="d"><img src="desktop-01.webp" width="1440" height="900" alt="Screen 1 of 4"><img src="desktop-02.webp" width="1440" height="900" alt="Screen 2 of 4"><img src="desktop-03.webp" width="1440" height="900" alt="Screen 3 of 4" loading=lazy><img src="desktop-04.webp" width="1440" height="900" alt="Screen 4 of 4" loading=lazy></div><div class="m"><img src="mobile-01.webp" width="390" height="844" alt="Screen 1 of 5"><img src="mobile-02.webp" width="390" height="844" alt="Screen 2 of 5"><img src="mobile-03.webp" width="390" height="844" alt="Screen 3 of 5" loading=lazy><img src="mobile-04.webp" width="390" height="844" alt="Screen 4 of 5" loading=lazy><img src="mobile-05.webp" width="390" height="844" alt="Screen 5 of 5" loading=lazy></div>
+<title>Carlinkit adapter for VW ID. Buzz | FOX.CZ</title>
+<style>
+@font-face{font-family:DM;src:url(dm.woff2);font-weight:100 1000;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#171919;--sun:#ffda46;--paper:#f9f9f5;--line:#d6d7ce;scroll-behavior:smooth;scroll-padding-top:32px;scrollbar-color:#94958e var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.5 DM,sans-serif}
+::selection{background:#ffdf75;color:#111}
+a,button,summary{color:inherit;text-decoration:none;cursor:pointer;text-underline-offset:5px}
+button{border:none;background:none;padding:0;font:inherit}
+:focus-visible{outline:3px solid #1977d7;outline-offset:4px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(90%,1500px);margin:auto}
+header,nav,.btn,.brand,.actions,.feature,.tools,.watch,.close,.round{display:flex;align-items:center}
+header{height:100px;justify-content:space-between;position:relative;z-index:2}
+.brand{font-size:29px;font-weight:1000;letter-spacing:-.04em;gap:8px;line-height:1}
+.brand svg{height:38px;width:42px}
+nav{gap:clamp(22px,3vw,54px);font-size:15px;font-weight:650}
+nav a:hover,footer a:hover,.link:hover{text-decoration:underline}
+.btn,.round{justify-content:center;border-radius:50px;background:var(--ink);color:white;gap:12px;padding:14px 23px;font-weight:700;width:fit-content;transition:background .18s,transform .18s}
+.btn:hover,.round:hover{background:#393b3b;transform:translateY(-2px)}
+header .btn{font-size:15px;padding:12px 21px}
+header .btn svg{width:18px}
+#toggle{display:none}
+.hero{display:grid;grid-template-columns:46% 54%;margin-top:16px;margin-bottom:clamp(50px,5vw,85px)}
+.intro{align-self:center;padding:35px 5% 35px 0}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:750;line-height:.99;letter-spacing:-.04em}
+h1{font-size:clamp(60px,6.45vw,96px)}
+.lead{font-size:clamp(18px,1.46vw,23px);line-height:1.45;max-width:22em;margin:28px 0 34px;color:#434640;letter-spacing:-.015em}
+.actions{gap:clamp(20px,2.2vw,40px);flex-wrap:wrap}
+.yellow{background:var(--sun);color:var(--ink);padding:17px 26px;font-size:17px}
+.yellow:hover{background:#ffca0b}
+.watch{gap:9px;font-weight:700}
+.watch svg{width:26px;height:26px}
+.watch:hover{text-decoration:underline}
+.note{font-size:14px;color:#565951;margin-top:16px}
+.gallery{position:relative;border-radius:24px;overflow:hidden;background:white;min-height:min(45vw,750px);isolation:isolate}
+.gallery>img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:48% center;z-index:-1}
+.tools{position:absolute;bottom:25px;left:25px;right:25px;justify-content:space-between}
+.round{padding:0;width:46px;height:46px;background:var(--paper);color:var(--ink);box-shadow:0 2px 8px #0001}
+.round:hover{background:var(--sun)}
+#expand,.close{position:absolute;right:22px;top:22px}
+.thumbs{display:flex;gap:9px}
+.thumbs button{height:60px;width:64px;border-radius:12px;overflow:hidden;border:2px solid #fff9;box-shadow:0 2px 9px #0002;transition:transform .2s}
+.thumbs button:hover{transform:translateY(-4px)}
+.thumbs [aria-pressed=true]{border:3px solid var(--sun)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.band{background:var(--sun)}
+.features{display:flex;justify-content:space-between;gap:20px;padding:38px 0}
+.feature{gap:15px;font-size:clamp(16px,1.4vw,23px);font-weight:700;letter-spacing:-.025em}
+.feature svg{height:38px;width:38px;stroke-width:1.3}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding:clamp(70px,8vw,130px) 0}
+.panel+.panel{border-top:1px solid var(--line)}
+.panel>img{display:block;width:100%;border-radius:20px;max-height:620px;object-fit:cover}
+.panel .kit{object-fit:contain;mix-blend-mode:multiply}
+h2{font-size:clamp(42px,4.6vw,76px);margin-bottom:30px;text-wrap:balance}
+h3{font-size:23px;margin:26px 0 5px;letter-spacing:-.025em}
+.panel p,li,dialog p{font-size:18px;color:#484c44;max-width:58ch}
+ol{padding-left:22px;margin:28px 0}
+li{padding-left:7px;margin-bottom:12px}
+li::marker{font-weight:750;color:var(--ink)}
+#faq{align-items:start;grid-template-columns:35% 1fr}
+.link{text-decoration:underline;text-decoration-color:#9c9e94}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;font-size:20px;gap:16px;list-style:none;padding:20px 0;font-weight:650;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:28px;font-weight:400}
+details[open] summary:after{content:'−'}
+details p{padding-bottom:26px}
+footer{background:var(--ink);color:var(--paper);padding:55px 0 32px}
+footer .wrap{display:flex;gap:22px 35px;align-items:center;flex-wrap:wrap}
+footer .brand{margin-right:auto}
+small{display:block;width:100%;padding-top:25px;border-top:1px solid #fff3;color:#cccfc6}
+dialog{background:var(--paper);color:inherit;border:none;border-radius:22px;width:min(92%,460px);padding:36px}
+dialog::backdrop{background:#080b0cd9}
+dialog .close{background:white}
+dialog img{width:100%;display:block}
+#order img{height:200px;object-fit:contain;mix-blend-mode:multiply}
+#order h2{font-size:34px;margin:20px 0}
+#order .btn{margin-top:25px;width:100%}
+#viewer{width:fit-content;padding:0;background:transparent;overflow:visible}
+#viewer img{width:auto;max-width:93vw;max-height:90dvh;border-radius:14px}
+@media(max-width:1050px){
+.hero{grid-template-columns:48% 52%}.intro{padding-right:20px}.actions{gap:15px}.watch{font-size:14px}.yellow{font-size:15px;padding:15px 19px}
+.thumbs button{width:46px;height:48px}.tools{left:16px;right:16px;bottom:16px}.feature{gap:8px;font-size:15px}.feature svg{width:30px}.features{gap:10px}
+}
+@media(max-width:850px){
+header{height:76px;gap:16px}.brand{font-size:23px}.brand svg{width:32px}
+header .btn{margin-left:auto;padding:10px 16px;font-size:14px;gap:7px}
+#toggle{display:grid;place-items:center;height:44px;width:32px}
+nav{display:none;position:absolute;top:100%;width:100%;background:var(--paper);padding:20px 25px;border-radius:16px;box-shadow:0 12px 35px #18191626}
+nav.open{display:grid;gap:0}nav a{padding:13px 0}
+.hero{grid-template-columns:1fr;margin-top:0;margin-bottom:32px}
+.intro{padding:25px 0 28px}
+h1{font-size:clamp(41px,9vw,74px);max-width:12em}h1 br{display:none}
+.lead{max-width:27em;margin:18px 0 22px}
+.gallery{min-height:0;aspect-ratio:1.3;border-radius:17px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:28px 0}
+.panel,#faq{grid-template-columns:1fr;gap:32px;padding:54px 0}
+.panel>img{max-height:440px}.panel .kit{max-height:340px}
+h2{margin-bottom:22px}.panel p,li{font-size:17px}
+footer .brand{width:100%}
+}
+@media(max-width:550px){
+header{gap:10px}.brand{gap:5px}header .btn{font-size:13px;padding:9px 13px}
+h1{font-size:10.55vw}.lead{font-size:17px}.note{font-size:13px;margin-top:11px}
+.actions{gap:17px}.watch{gap:6px}.watch svg{width:22px}
+.gallery{aspect-ratio:1.05}.thumbs{gap:6px}.thumbs button{width:43px;height:44px;border-radius:9px}.round{width:39px;height:39px}
+#expand,.close{right:14px;top:14px}
+.feature{font-size:14px;line-height:1.25}.features{gap:18px 12px}
+summary{font-size:18px}dialog{padding:24px}
+}
+@media(max-width:370px){.actions{gap:10px}.yellow{padding:13px;font-size:14px}.watch{font-size:13px}.features{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="fox" viewBox="0 0 44 40"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 1 16 11H28L43 1 39 23 22 39 5 23ZM6 16 17 20 21 29ZM38 16 27 20 23 29Z"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7ZM8 10V6a4 4 0 1 1 8 0v4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5Z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<header class="wrap" id="top">
+<a class="brand" href="#top"><svg><use href="#fox"/></svg>FOX.CZ</a>
+<nav id="menu"><a href="#adapter">The adapter</a><a href="#installation">Installation</a><a href="#faq">FAQ</a><a href="#support">Support</a></nav>
+<button class="btn buy"><svg><use href="#bag"/></svg>Buy adapter</button>
+<button id="toggle" aria-expanded="false" aria-label="Menu" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+</header>
+<main>
+<section class="hero wrap">
+<div class="intro">
+<h1>Carlinkit <br>adapter for <br>ID.&nbsp;Buzz</h1>
+<p class="lead">A custom-fit holder and aluminium cooling plate that keep your Carlinkit Tbox secure and cool in the VW ID. Buzz phone pocket.</p>
+<div class="actions"><button class="btn yellow buy"><svg><use href="#bag"/></svg>Buy adapter</button>
+<a class="watch" href="#installation"><svg><use href="#play"/></svg>See installation</a></div>
+<p class="note">Carlinkit Tbox sold separately.</p>
+</div>
+<div class="gallery" aria-label="Product photos">
+<img id="photo" src="../shared/photos/31-ads.webp" alt="Adapter fitted beside the steering wheel in a yellow ID. Buzz">
+<button class="round" id="expand" aria-label="Enlarge photo"><svg viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></button>
+<div class="tools">
+<button class="round" id="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+<div class="thumbs">
+<button aria-pressed="true"><img src="../shared/photos/31-ads.webp" alt="Adapter fitted beside the steering wheel in a yellow ID. Buzz"></button>
+<button aria-pressed="false"><img src="../shared/photos/9-product.webp" alt="Holder and engraved aluminium plate"></button>
+<button aria-pressed="false"><img src="../shared/photos/33-_KRZ8841.webp" alt="Assembled adapter with USB cable"></button>
+<button aria-pressed="false"><img src="../shared/photos/34-_KRZ8801.webp" alt="Vent detail in an orange ID. Buzz"></button>
+</div>
+<button class="round" id="next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</div></div>
+</section>
+<div class="band"><div class="wrap features">
+<div class="feature"><svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="22" rx="6"/><path d="M4 17h24M9 10h14l1 7M1 14v4m30-4v4M6 27v2h4v-2m12 0v2h4v-2M8 21h3m10 0h3m-10 2h4"/></svg>Fits all ID. Buzz models</div>
+<div class="feature"><svg viewBox="0 0 32 32"><path d="M4 13v13h24V13M10 17l6 6 6-6M16 23V3M7 6v3m18-3v3"/></svg>Tool-free installation</div>
+<div class="feature"><svg viewBox="0 0 32 32"><path d="M3 11h13a4 4 0 1 0-4-4M2 16h24a4 4 0 1 0-4-4M5 21h13a4 4 0 1 1-4 4"/></svg>Passive cooling</div>
+<div class="feature"><svg viewBox="0 0 32 32"><path d="M5 29V4c8-5 14 5 23 0v15c-9 5-15-5-23 0M5 4l9 7-9 8m9-8c4 1 9 3 14 0"/></svg>Made in Czechia</div>
+</div></div>
+<div class="wrap">
+<section id="adapter" class="panel">
+<img class="kit" src="../shared/photos/9-product.webp" alt="Both included parts, with an ID. Buzz silhouette on the black cooling plate">
+<div><h2>Inside the adapter</h2>
+<h3>PETG Carbon holder</h3><p>The holder follows the shape of the phone pocket, keeping your Tbox still and close to the built-in GSM and GPS signal booster. A finger cut-out lets you lift it out for service or move it to another Buzz.</p>
+<h3>Aluminium cooling plate</h3><p>The black plate draws heat away from the Tbox. Air flows through vents shaped like the openings in the bonnet of your Buzz.</p>
+</div></section>
+<section class="panel" id="installation"><div>
+<h2>From pocket to dashboard</h2>
+<ol><li>Fit your Tbox and the cooling plate into the holder. Route the cable through a side groove so it won’t get pinched.</li><li>Slide the assembly into the phone pocket beside the steering wheel and plug it into USB-C.</li><li>Open Apple CarPlay on the dashboard, select AI BOX and connect. The Tbox starts automatically on future drives.</li></ol>
+<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Nw7EGkVrrJA"><svg><use href="#play"/></svg>Watch installation on YouTube</a></div>
+<img loading="lazy" src="../shared/photos/34-_KRZ8801.webp" alt="Installed adapter sitting flush below the USB-C ports"></section>
+<section class="panel" id="faq"><div><h2>Questions</h2><p>Need help with your setup?<br><a class="link" target="_blank" href="mailto:support@fox.cz">support@fox.cz</a></p></div>
+<div>
+<details open><summary>Will it fit my ID. Buzz?</summary><p>Yes. The holder fits short and long wheelbase models, including GTX, from 2022 onwards.</p></details>
+<details><summary>Which Android box should I buy?</summary><p>Only the Carlinkit CarPlay AI Box (Tbox) has been tested with this holder. We recommend the 8 GB RAM and 128 GB storage version. Buy it separately through Amazon, AliExpress or a local dealer.</p></details>
+<details><summary>What does the Tbox add?</summary><p>The Tbox runs Android apps on the infotainment screen. Use voice navigation, listen to Spotify or watch videos while parked. The holder and plate alone don’t add apps.</p></details>
+<details><summary>Do I need to pair my phone?</summary><p>No. The Tbox connects directly via USB-C. For internet access, use your phone’s hotspot or insert a SIM with a data plan into the Tbox.</p></details>
+<details><summary>Can I charge my phone at the same time?</summary><p>Yes. Use a power-only cable or select charging only on your phone so the second USB port doesn’t start another data connection.</p></details>
+<details><summary>Does installation change the car?</summary><p>No permanent changes are needed. Unplug the USB-C cable and lift out the holder to use the pocket for your phone again.</p></details>
+</div></section>
+</div></main>
+<footer id="support"><div class="wrap"><a class="brand" href="#top"><svg><use href="#fox"/></svg>FOX.CZ</a>
+<a href="mailto:support@fox.cz" target="_blank">support@fox.cz</a>
+<a target="_blank" href="https://www.fox.cz/tips">Tips</a>
+<a target="_blank" href="https://www.fox.cz/videos">Videos</a>
+<a target="_blank" href="https://www.fox.cz/models">3D models</a>
+<a target="_blank" href="https://www.fox.cz/modular-frame">Modular frame</a>
+<a target="_blank" href="https://www.fox.cz/weight-on-seat">Weight on seat</a>
+<a target="_blank" href="https://www.fox.cz/key-chain">Key chain</a>
+<a target="_blank" href="https://www.fox.cz/camping-ha">Camping HA</a>
+<a target="_blank" href="https://www.fox.cz/camping">Camping modes</a>
+<small>Not affiliated with Volkswagen Group or any of its subsidiaries.</small></div></footer>
+<dialog id="order" aria-labelledby="orderTitle">
+<img src="../shared/photos/9-product.webp" alt="">
+<button class="round close" aria-label="Close"><svg><use href="#x"/></svg></button>
+<h2 id="orderTitle">Carlinkit adapter for ID. Buzz</h2>
+<p>Includes one PETG Carbon holder and one aluminium cooling plate.<br><strong>Carlinkit Tbox sold separately.</strong></p>
+<a class="btn yellow" href="https://www.fox.cz/" target="_blank" rel="noopener">Continue to Stripe <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</dialog>
+<dialog id="viewer" aria-label="Enlarged product photo"><img alt=""><button class="round close" aria-label="Close"><svg><use href="#x"/></svg></button></dialog>
+<script>
+const find = selector => document.querySelector(selector);
+const thumbnails = [...document.querySelectorAll('.thumbs button')];
+const photo = find('#photo'), viewer = find('#viewer');
+let current = 0;
+function select(index) {
+  current = (index + thumbnails.length) % thumbnails.length;
+  const image = thumbnails[current].firstElementChild;
+  for (const target of [photo,viewer.querySelector('img')]) {
+    target.src = image.src;
+    target.alt = image.alt;
+  }
+  photo.style.objectFit = current === 1 ? 'contain' : 'cover';
+  thumbnails.forEach((button,i) => button.setAttribute('aria-pressed',i === current));
+}
+thumbnails.forEach((button,i) => button.onclick = () => select(i));
+find('#prev').onclick = () => select(current-1);
+find('#next').onclick = () => select(current+1);
+find('#expand').onclick = () => {select(current);viewer.showModal()};
+for (const area of [viewer,find('.gallery')]) {
+  area.onkeydown = event => {
+    if (event.key === 'ArrowRight') select(current+1);
+    if (event.key === 'ArrowLeft') select(current-1);
+  };
+  let start;
+  area.ontouchstart = event => start = event.touches[0].clientX;
+  area.ontouchend = event => {
+    const delta = start - event.changedTouches[0].clientX;
+    if(Math.abs(delta)>55) select(current+Math.sign(delta));
+  };
+}
+document.querySelectorAll('.buy').forEach(button => button.onclick = () => find('#order').showModal());
+document.querySelectorAll('dialog').forEach(dialog => {
+  dialog.querySelector('.close').onclick = () => dialog.close();
+  dialog.onclick = event => {if(event.target === dialog) dialog.close()};
+});
+const toggle = find('#toggle'), menu = find('#menu');
+function setMenu(open) {
+  menu.classList.toggle('open',open);
+  toggle.setAttribute('aria-expanded',open);
+}
+toggle.onclick = () => setMenu(!menu.classList.contains('open'));
+document.addEventListener('click',event => {if(!toggle.contains(event.target)) setMenu(false)});
+document.addEventListener('keydown',event => {if(event.key === 'Escape') setMenu(false)});
+</script>
+</body></html>
