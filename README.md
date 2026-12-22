@@ -16,6 +16,8 @@ The same design briefs given to different AI models, and to the same model with 
 
 Results are one person's judgement of one run per model, so treat them as opinions, not a benchmark.
 
+Costs are the tokens each run used at the provider's API list price in December 2026. The runs themselves were on subscriptions, so nobody paid these amounts. Two Marea House designs ran in Kiro, which only reports credits. The Marea House cost for Sonnet 5.6 is an estimate, because that session also drafted two other pages.
+
 ## Add a design
 
 1. Put the page in `sites/<brief>/<design>/index.html`, using relative paths only.
