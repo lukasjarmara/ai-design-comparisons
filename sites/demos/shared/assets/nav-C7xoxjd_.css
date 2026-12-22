@@ -1,0 +1,1 @@
+@media (prefers-reduced-motion:no-preference){body>main{animation:.62s cubic-bezier(.16,1,.3,1) scene-entry}@keyframes scene-entry{0%{opacity:.4;transform:translateY(6px)scale(.99)}to{opacity:1;transform:none}}}

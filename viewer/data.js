@@ -1,6 +1,7 @@
 // One entry per brief. Variant files live in sites/<brief id>/<variant id>/index.html
 // and thumbnails in thumbs/<brief id>/<variant id>.webp.
 // `with` adds designs from an earlier round to a round's comparison.
+// `open` limits which designs Compare starts with.
 const BRIEFS = [
   {
     id: 'nachtlinie', name: 'Nachtlinie',
@@ -129,6 +130,28 @@ const BRIEFS = [
         variants: [
           { id: 'none', model: 'Claude Opus 5.5', tag: 'No skills', time: 9.0, cost: '$2.40', pick: true },
           { id: 'taste', model: 'Claude Opus 5.5', tag: 'Taste skill', time: 57.8, cost: '$10.61' },
+        ] },
+    ],
+  },
+  {
+    id: 'demos', name: 'Tech demos',
+    about: '“You have 30 minutes to show what you can do.” Each model chose its own ideas. In Czech.',
+    rounds: [
+      { name: 'Three demos each', date: '12 Dec 2026', setup: 'Music and final review are counted under Sonora',
+        open: ['aeria', 'hlubina'],
+        variants: [
+          { id: 'sonora', model: 'GPT-6.3 Astra', tag: 'Sonora', time: 26.0, cost: '$10.78' },
+          { id: 'aeria', model: 'GPT-6.3 Astra', tag: 'Aeria', time: 14.6, cost: '$3.76' },
+          { id: 'vlna', model: 'GPT-6.3 Astra', tag: 'Vlna', time: 17.4, cost: '$2.52' },
+          { id: 'proud', model: 'Claude Opus 5.5', tag: 'Proud', time: 5.3, cost: '$1.24' },
+          { id: 'roj', model: 'Claude Opus 5.5', tag: 'Roj', time: 7.1, cost: '$1.18' },
+          { id: 'hlubina', model: 'Claude Opus 5.5', tag: 'Hlubina', time: 11.9, cost: '$1.63' },
+        ] },
+      { name: 'Product pages', date: '12 Dec 2026', setup: 'Medium effort',
+        variants: [
+          { id: 'orbita', model: 'Claude Opus 5.5', tag: 'Orbita', time: 47.0, cost: '$5.54' },
+          { id: 'ticha', model: 'Claude Opus 5.5', tag: 'Tichá', time: 13.5, cost: '$2.48' },
+          { id: 'strmy', model: 'Claude Opus 5.5', tag: 'Strmý', time: 13.4, cost: '$2.74' },
         ] },
     ],
   },

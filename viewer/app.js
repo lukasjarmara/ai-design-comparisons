@@ -4,11 +4,13 @@ const SIZES = { desktop: [1440, 900], mobile: [390, 844] };
 const RING = '<svg class="ring" viewBox="0 0 256 166" aria-hidden="true"><path d="M150 4C62-2 5 8 4 76c-1 70 48 86 128 86 84 0 121-18 120-84C251 14 196 1 92 9"/></svg>';
 const ICON = {
   open: '<svg class="i" viewBox="0 0 24 24"><path d="M14 5h5v5m0-5-8 8M10 6H6a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4"/></svg>',
+  left: '<svg class="i" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>',
+  right: '<svg class="i" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>',
   close: '<svg class="i" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>',
 };
 const allOf = (brief) => brief.rounds.flatMap((r) => r.variants);
 const facts = (v) => [v.tag, v.time && `${v.time.toFixed(1)} min`, v.cost].filter(Boolean).join(', ');
-const idsOf = (round) => [...round.variants.map((v) => v.id), ...(round.with || [])];
+const idsOf = (round) => round.open || [...round.variants.map((v) => v.id), ...(round.with || [])];
 const narrow = matchMedia('(max-width: 760px)');
 const startSize = () => (narrow.matches ? 'mobile' : 'desktop');
 const link = (brief, ids, size = startSize()) => `#${brief.id}/${size}/${ids.join('+')}`;
@@ -53,7 +55,7 @@ filter.addEventListener('change', (e) => {
 /* Compare */
 const form = $('form.bar'), stage = $('.stage'), picker = $('.picker');
 form.brief.innerHTML = BRIEFS.map((b) => `<option value="${b.id}">${esc(b.name)}</option>`).join('');
-let brief, chosen = [], blindOrder = null, leader = null, indexScroll = 0;
+let started = false, brief, chosen = [], blindOrder = null, leader = null, indexScroll = 0;
 
 const nameOf = (v) => (blindOrder ? `Design ${String.fromCharCode(65 + blindOrder.indexOf(v.id))}` : v.model);
 const shuffle = (list) => {
@@ -87,11 +89,13 @@ function drawPanes() {
     if (!pane) {
       pane = document.createElement('section');
       pane.className = 'pane'; pane.dataset.id = id; pane.dataset.brief = brief.id;
-      pane.innerHTML = `<header><h2></h2><p></p><div class="tools"><a href="${src}" target="_blank">${ICON.open}</a><button type="button">${ICON.close}</button></div></header><div class="frame"><iframe src="${src}"></iframe></div>`;
+      pane.innerHTML = `<header><h2></h2><p></p><div class="tools"><a href="${src}" target="_blank">${ICON.open}</a><button type="button">${ICON.close}</button><button type="button" class="step" data-step="-1" aria-label="Previous design">${ICON.left}</button><button type="button" class="step" data-step="1" aria-label="Next design">${ICON.right}</button></div></header><div class="frame"><iframe data-src="${src}"></iframe></div>`;
+      for (const b of pane.querySelectorAll('.step')) b.onclick = () => step(pane, +b.dataset.step);
       $('button', pane).onclick = () => go(chosen.filter((x) => x !== id));
       const frame = $('iframe', pane);
       frame.addEventListener('load', () => watch(frame));
       stage.append(pane);
+      near.observe(pane);
     }
     const name = nameOf(v);
     $('h2', pane).textContent = name;
@@ -101,26 +105,59 @@ function drawPanes() {
     $('.tools a', pane).hidden = !!blindOrder;
     $('.tools button', pane).ariaLabel = `Remove ${name}`;
     $('.tools button', pane).hidden = chosen.length < 2;
-    pane.style.order = order.indexOf(id);
+    const at = order.indexOf(id);
+    pane.style.order = at;
+    $('[data-step="-1"]', pane).disabled = !at;
+    $('[data-step="1"]', pane).disabled = at === order.length - 1;
   }
 }
 
+/* Phones cannot run many 3D pages at once, so a design runs only while it is on screen or next to it. */
+const near = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    const frame = $('iframe', target);
+    if (isIntersecting || !narrow.matches) { if (!frame.hasAttribute('src')) frame.src = frame.dataset.src; }
+    else frame.removeAttribute('src');
+  }
+}, { rootMargin: '50%' });
+
+/* Designs with drag controls swallow swipes, so phones also get arrows. */
+function step(pane, by) {
+  const next = [...stage.children].find((p) => +p.style.order === +pane.style.order + by);
+  next?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest', inline: 'center' });
+}
+
 /* The pane under the pointer leads; the others follow by proportion, since page lengths differ. */
+let progress = 0;
+function follow(frame) {
+  const el = frame.contentDocument?.scrollingElement;
+  el?.scrollTo({ top: progress * (el.scrollHeight - frame.contentWindow.innerHeight), behavior: 'instant' });
+}
 function watch(frame) {
   const w = frame.contentWindow;
+  if (!frame.hasAttribute('src')) return;
+  if (form.sync.checked && progress && leader !== frame) follow(frame);
   try {
     for (const type of ['wheel', 'pointerdown', 'pointermove', 'touchstart', 'keydown'])
       w.addEventListener(type, () => { leader = frame; }, { passive: true, capture: true });
     w.addEventListener('scroll', () => {
       if (!form.sync.checked || leader !== frame) return;
-      const el = w.document.scrollingElement, at = el.scrollTop / Math.max(1, el.scrollHeight - w.innerHeight);
-      for (const other of stage.querySelectorAll('iframe')) if (other !== frame) {
-        const o = other.contentDocument?.scrollingElement;
-        o?.scrollTo({ top: at * (o.scrollHeight - other.contentWindow.innerHeight), behavior: 'instant' });
-      }
+      const el = w.document.scrollingElement;
+      progress = el.scrollTop / Math.max(1, el.scrollHeight - w.innerHeight);
+      for (const other of stage.querySelectorAll('iframe')) if (other !== frame) follow(other);
     }, { passive: true });
   } catch { /* Opened from disk, where frames cannot see each other. */ }
 }
+
+/* Safari before 26.2 makes a select as wide as its longest option. */
+function sizeSelect() {
+  if (CSS.supports('field-sizing', 'content') || !brief) return;
+  const pen = document.createElement('canvas').getContext('2d');
+  pen.font = "700 18px 'Familjen Grotesk', sans-serif";
+  form.brief.style.width = narrow.matches ? `${Math.ceil(pen.measureText(brief.name).width) + 30}px` : '';
+}
+document.fonts?.ready.then(sizeSelect);
+narrow.addEventListener('change', sizeSelect);
 
 function fit() {
   if (!brief) return;
@@ -131,7 +168,12 @@ function fit() {
   const width = document.documentElement.clientWidth - pad;
   const height = innerHeight - $('.bar').offsetHeight - 24;
   let best = { scale: 0, cols: 1 };
-  if (swipe) best.scale = Math.min((width - (n > 1 ? 30 : 0)) / w, Math.max(320, height - HEAD) / h, 1);
+  let tall = h;
+  // Fill the phone's width and show as much of the page as fits below, like the browser itself would.
+  if (swipe) {
+    best.scale = Math.min((width - (n > 1 ? 30 : 0)) / w, 1);
+    tall = Math.min(h, Math.max(320, height - HEAD) / best.scale);
+  }
   else for (let cols = 1; cols <= n; cols++) {
     const rows = Math.ceil(n / cols);
     const byWidth = (width - GAP * (cols - 1)) / cols / w;
@@ -147,22 +189,31 @@ function fit() {
   }
   stage.style.gridTemplateColumns = `repeat(${best.cols}, auto)`;
   for (const box of stage.querySelectorAll('.frame')) {
-    box.style.width = `${Math.floor(w * best.scale)}px`; box.style.height = `${Math.floor(h * best.scale)}px`;
+    box.style.width = `${Math.floor(w * best.scale)}px`; box.style.height = `${Math.floor(tall * best.scale)}px`;
     box.parentElement.style.width = box.style.width;
-    Object.assign(box.firstElementChild.style, { width: `${w}px`, height: `${h}px`, transform: `scale(${best.scale})` });
+    Object.assign(box.firstElementChild.style, { width: `${w}px`, height: `${Math.round(tall)}px`, transform: `scale(${best.scale})` });
   }
 }
 
-function go(ids, id = brief.id, replace = true) {
-  const hash = `#${id}/${form.size.value}/${ids.join('+')}`;
-  if (replace) { history.replaceState(null, '', hash); route(); } else location.hash = hash;
+function go(ids, id = brief.id) {
+  history.replaceState(null, '', `#${id}/${form.size.value}/${ids.join('+')}`);
+  route();
 }
+
+/* Back returns to the index already in the history instead of adding another. */
+let cameFromIndex = false;
+$('.back').addEventListener('click', (e) => {
+  e.preventDefault();
+  if (cameFromIndex) history.back();
+  else { history.replaceState(null, '', location.pathname); route(); }
+});
 
 function route() {
   const [id, size, list = ''] = decodeURIComponent(location.hash.slice(1)).split('/');
   const next = BRIEFS.find((b) => b.id === id);
   const was = !!brief;
-  if (!was && next) indexScroll = scrollY;
+  if (!was && next) { indexScroll = scrollY; cameFromIndex = started; }
+  started = true;
   $('#index').hidden = !!next; $('#compare').hidden = !next;
   document.body.classList.toggle('comparing', !!next);
   $('meta[name=theme-color]').content = next ? '#e4e5e4' : '#c4122f';
@@ -172,12 +223,13 @@ function route() {
     if (was) scrollTo(0, indexScroll);
     return;
   }
-  if (brief !== next) { blindOrder = null; form.blind.checked = false; }
-  brief = next; form.brief.value = id;
+  if (brief !== next) { progress = 0; blindOrder = null; form.blind.checked = false; }
+  brief = next; form.brief.value = id; sizeSelect();
   form.size.value = SIZES[size] ? size : startSize();
   const known = allOf(next).map((v) => v.id);
   chosen = [...new Set(list.split('+').filter((x) => known.includes(x)))];
   if (!chosen.length) chosen = idsOf(next.rounds[0]);
+  if (chosen.length < 2) { blindOrder = null; form.blind.checked = false; }
   $('#brieflink').href = `briefs/${id}.txt`;
   drawPicker(); drawPanes(); fit();
   if (!was) scrollTo(0, 0);
@@ -185,11 +237,12 @@ function route() {
 
 form.addEventListener('change', (e) => {
   const t = e.target;
-  if (t.name === 'brief') go(idsOf(BRIEFS.find((b) => b.id === t.value).rounds[0]), t.value, false);
+  if (t.name === 'brief') go(idsOf(BRIEFS.find((b) => b.id === t.value).rounds[0]), t.value);
   if (t.name === 'size') go(chosen);
   if (t.name === 'blind') {
     blindOrder = t.checked ? shuffle(chosen) : null;
     drawPicker(); drawPanes(); fit();
+    stage.scrollTo({ left: 0, behavior: 'instant' });
   }
   if (t.name === 'design') {
     const ids = [...form.querySelectorAll('[name=design]:checked')].map((i) => i.value);

@@ -16,7 +16,7 @@ button, select, .button { font: inherit; font-weight: 500; color: inherit; backg
 /* iOS ignores the height of a select that keeps its native look. */
 select { appearance: none; padding-right: 34px; background: var(--raise) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1c1b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center / 18px; }
 .button { display: inline-flex; align-items: center; text-decoration: none; white-space: nowrap; }
-button:hover, select:hover, .button:hover { background-color: #c3c5c3; }
+@media (hover: hover) { button:hover, select:hover, .button:hover { background-color: #c3c5c3; } }
 svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .ring { fill: none; stroke: var(--pencil); stroke-width: 3.5; stroke-linecap: round; }
 
@@ -95,7 +95,8 @@ body.comparing { display: flex; flex-direction: column; min-height: 100dvh; }
 .pane p { color: var(--soft); font-size: 15px; overflow: hidden; text-overflow: ellipsis; }
 .pane .tools { margin-left: auto; display: flex; }
 .pane .tools > * { display: grid; place-items: center; width: 34px; min-height: 34px; padding: 0; background: none; border-radius: 6px; }
-.pane .tools > :hover { background: var(--bar); }
+@media (hover: hover) { .pane .tools > :hover { background: var(--bar); } }
+.pane .step { display: none; }
 .frame { overflow: hidden; background: #fff; outline: 1px solid var(--edge); }
 iframe { display: block; border: 0; transform-origin: 0 0; background: #fff; }
 
@@ -136,5 +137,10 @@ iframe { display: block; border: 0; transform-origin: 0 0; background: #fff; }
   .stage.swipe { display: flex; justify-content: flex-start; align-content: normal; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .stage.swipe .pane { flex: none; scroll-snap-align: center; }
   .stage.swipe .pane:only-child { margin: auto; }
-  .panel { position: fixed; left: 12px; right: 12px; top: auto; width: auto; margin-top: 6px; }
+  .stage.swipe .pane:not(:only-child) .step { display: grid; }
+  .stage.swipe .step:disabled { opacity: .3; }
+  .stage.swipe .tools > button:not(.step) { display: none; }
+  .stage.swipe .tools > * { width: 40px; }
+  .picker { position: static; }
+  .panel { left: 12px; right: 12px; width: auto; }
 }

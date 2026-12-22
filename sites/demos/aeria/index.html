@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#263746">
+  <title>Údolí mlh · Aeria</title>
+  <script type="module" crossorigin src="../shared/assets/index-Ck7pPnHz.js"></script>
+  <link rel="modulepreload" crossorigin href="../shared/assets/three.module-MFWtKeAY.js">
+  <link rel="modulepreload" crossorigin href="../shared/assets/nav-B3fwUXBg.js">
+  <link rel="stylesheet" crossorigin href="../shared/assets/nav-C7xoxjd_.css">
+  <link rel="stylesheet" crossorigin href="../shared/assets/manrope-CtYDkDwv.css">
+  <link rel="stylesheet" crossorigin href="../shared/assets/index-CEM8hvhV.css">
+</head>
+<body class="loading">
+  <main>
+    <canvas id="vista" aria-label="Let balónem nad horským jezerem. Pohled změníte tažením nebo šipkami na klávesnici." tabindex="0"></canvas>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 42 39" class="mark" aria-hidden="true">
+          <path d="M2 32 19 4Q21 1 23 4L40 32H33L21 12 9 32ZM13 32 21 18 29 32H23L21 28 19 32Z" fill="currentColor" stroke="none"/>
+          <path d="M1 34Q14 39 40 22" stroke-width="2.4"/>
+        </svg>
+        Aeria
+      </div>
+      <div class="tools">
+        <button class="tool" id="sound" aria-label="Zapnout zvuk" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9h3l5-4v14l-5-4H3Z"/>
+            <path class="off" d="m16 10 5 5m0-5-5 5"/>
+            <path class="on" d="M15.5 9q3 3 0 6M18 5.5q6 6.5 0 13"/>
+          </svg>
+        </button>
+        <button class="tool" id="fullscreen" aria-label="Celá obrazovka" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="off" d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>
+            <path class="on" d="M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <footer>
+      <div class="place">
+        <h1>Údolí mlh</h1>
+        <div class="height">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 19 7-13 7 13Zm11-6 3.5-6L23 19H16M6.5 11l2.2 1.6 2.8-1.6"/></svg>
+          <span id="altitude">260 m</span> nad hladinou
+        </div>
+      </div>
+      <div class="transport">
+        <button id="play" aria-label="Pozastavit let" aria-pressed="true" aria-keyshortcuts="Space">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none">
+            <path class="on" d="M5 5q0-1 1-1h3q1 0 1 1v14q0 1-1 1H6q-1 0-1-1Zm9 0q0-1 1-1h3q1 0 1 1v14q0 1-1 1h-3q-1 0-1-1Z"/>
+            <path class="off" d="M6 4q0-1.6 1.5-.8L21 11.1q1.5.9 0 1.8L7.5 20.8Q6 21.6 6 20Z"/>
+          </svg>
+        </button>
+        <span id="elapsed">0:00</span>
+        <div class="track">
+          <svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 300 44">
+            <path id="profile"/>
+            <path id="covered"/>
+          </svg>
+          <i></i>
+          <input type="range" min="0" max="90" value="0" step="0.1" aria-label="Poloha na trase" id="flight">
+        </div>
+        <span>1:30</span>
+      </div>
+      <div class="times" role="group" aria-label="Denní doba">
+        <button data-time="dawn" aria-label="Svítání" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 17h20M6 21h12M7 17a5 5 0 1 1 10 0M12 8V3M5.5 10 3 7.5M18.5 10 21 7.5"/>
+          </svg>
+          <span>Svítání</span>
+        </button>
+        <button data-time="noon" aria-label="Poledne" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.6"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>
+          </svg>
+          <span>Poledne</span>
+        </button>
+        <button data-time="night" aria-label="Noc" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 15a9.1 9.1 0 1 1-11-11.5A8.6 8.6 0 0 0 20.5 15ZM17 3v6m-3-3h6"/>
+          </svg>
+          <span>Noc</span>
+        </button>
+      </div>
+    </footer>
+    <p id="unavailable" hidden>Pro let v 3D zapněte WebGL a obnovte stránku.</p>
+    <div id="status" role="status"></div>
+  </main>
+</body>
+</html>

@@ -12,6 +12,7 @@ The same design briefs given to different AI models, and to the same model with 
 | [Bogen](briefs/bogen.txt), risograph poster studio | 4 | Opus 5.6, Sonnet 5.6, Opus 5.5, GPT-6.3 Astra |
 | [Alpinum 2140m](briefs/alpinum.txt), alpine seed bank | 2 | Opus 5.5 with and without review skills |
 | [Schnitt & Raum](briefs/schnitt-raum.txt), vinyl-cutting studio | 2 | Opus 5.5 with and without the taste skill |
+| [Tech demos](briefs/demos.txt), interactive 3D | 9 | Opus 5.5, GPT-6.3 Astra |
 | [Marea House](briefs/marea.txt), small hotel | 9 | Opus 5.6, Sonnet 5.6, Opus 5.5, Sonnet 4.6, GPT-6.1 Sol |
 
 Results are one person's judgement of one run per model, so treat them as opinions, not a benchmark.

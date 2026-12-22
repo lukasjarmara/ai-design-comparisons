@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05060d">
+  <title>Roj</title>
+  <script type="module" crossorigin src="../shared/assets/index-DuZdlBWE.js"></script>
+  <link rel="modulepreload" crossorigin href="../shared/assets/three.module-MFWtKeAY.js">
+  <link rel="modulepreload" crossorigin href="../shared/assets/nav-B3fwUXBg.js">
+  <link rel="stylesheet" crossorigin href="../shared/assets/nav-C7xoxjd_.css">
+  <link rel="stylesheet" crossorigin href="../shared/assets/manrope-CtYDkDwv.css">
+  <link rel="stylesheet" crossorigin href="../shared/assets/index-BLT_O6sN.css">
+</head>
+<body>
+  <main>
+    <canvas id="swarm" tabindex="0" aria-label="Roj částic. Tažením otočíte pohled, ukazatel částice přitahuje a stisknutím je odpuzuje. Klávesy 1 až 4 mění tvar, mezerník vyšle rázovou vlnu."></canvas>
+    <footer>
+      <h1>Roj</h1>
+      <div class="shapes" role="group" aria-label="Tvar roje">
+        <button data-shape="0" aria-pressed="true" aria-keyshortcuts="1">Koule</button>
+        <button data-shape="1" aria-pressed="false" aria-keyshortcuts="2">Uzel</button>
+        <button data-shape="2" aria-pressed="false" aria-keyshortcuts="3">Galaxie</button>
+        <button data-shape="3" aria-pressed="false" aria-keyshortcuts="4">Text</button>
+      </div>
+    </footer>
+    <p id="unavailable" hidden>Roj potřebuje WebGL 2. Zapněte ho v prohlížeči a stránku obnovte.</p>
+  </main>
+</body>
+</html>

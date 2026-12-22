@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06050c">
+  <title>Hlubina</title>
+  <script type="module" crossorigin src="../shared/assets/index-xQNkwaOO.js"></script>
+  <link rel="modulepreload" crossorigin href="../shared/assets/three.module-MFWtKeAY.js">
+  <link rel="modulepreload" crossorigin href="../shared/assets/nav-B3fwUXBg.js">
+  <link rel="stylesheet" crossorigin href="../shared/assets/nav-C7xoxjd_.css">
+  <link rel="stylesheet" crossorigin href="../shared/assets/manrope-CtYDkDwv.css">
+  <link rel="stylesheet" crossorigin href="../shared/assets/index-DVmMeHfH.css">
+</head>
+<body class="loading">
+  <main>
+    <canvas id="abyss" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown + - Home M" aria-label="Trojrozměrný fraktál. Otáčíte jím tažením nebo šipkami, noříte se kolečkem myši, sevřením prstů nebo klávesami plus a minus. Home vrátí výchozí pohled, M přepne fraktál."></canvas>
+    <footer>
+      <div class="title">
+        <h1>Hlubina</h1>
+        <output id="depth" aria-label="Přiblížení">×1,0</output>
+      </div>
+      <div class="controls">
+        <div class="modes" role="group" aria-label="Fraktál">
+          <button data-mode="0" aria-pressed="true" aria-keyshortcuts="M">Mandelbulb</button>
+          <button data-mode="1" aria-pressed="false" aria-keyshortcuts="M">Mandelbox</button>
+        </div>
+        <label class="power">
+          <span id="power-label">Mocnina</span>
+          <input type="range" id="power" min="3" max="12" step="0.1" value="8">
+          <output id="power-value" for="power">8,0</output>
+        </label>
+        <button id="morph" class="icon" aria-pressed="true" aria-label="Zastavit proměnu">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="on" d="M8 5v14M16 5v14"/>
+            <path class="off" d="M7 4.5v15L19 12Z"/>
+          </svg>
+        </button>
+        <div class="palettes" role="group" aria-label="Barvy">
+          <button data-palette="perlet" aria-pressed="true" aria-label="Perleť"><i></i></button>
+          <button data-palette="zar" aria-pressed="false" aria-label="Žár"><i></i></button>
+          <button data-palette="led" aria-pressed="false" aria-label="Led"><i></i></button>
+        </div>
+      </div>
+    </footer>
+    <p id="unavailable" hidden>Fraktál potřebuje WebGL 2. Zapněte ho v prohlížeči a obnovte stránku.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e2e5e0">
+  <meta name="description" content="Tichá: bezdrátová sluchátka s aktivním potlačením hluku o 42 dB, výdrží 60 hodin a vyměnitelnou baterií. Od 8 990 Kč.">
+  <title>Tichá – bezdrátová sluchátka s potlačením hluku</title>
+  <script type="module" crossorigin src="../shared/assets/index-D7YVdIZS.js"></script>
+  <link rel="modulepreload" crossorigin href="../shared/assets/three.module-MFWtKeAY.js">
+  <link rel="modulepreload" crossorigin href="../shared/assets/RoomEnvironment-NnvnesVu.js">
+  <link rel="modulepreload" crossorigin href="../shared/assets/RoundedBoxGeometry-DiKjP9D4.js">
+  <link rel="stylesheet" crossorigin href="../shared/assets/index-eF-9p0Oz.css">
+  <link rel="stylesheet" crossorigin href="../shared/assets/manrope-CtYDkDwv.css">
+</head>
+<body>
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+  <header class="top">
+    <a class="wordmark" href="#" aria-label="Tichá, na začátek stránky">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 17a9 9 0 0 1 18 0"/><rect x="2.5" y="15" width="5" height="9" rx="2.5"/><rect x="20.5" y="15" width="5" height="9" rx="2.5"/></svg>
+      tichá
+    </a>
+    <nav aria-label="Hlavní">
+      <a href="#konstrukce">Konstrukce</a>
+      <a href="#ticho">Poslech</a>
+      <a href="#barvy">Barvy</a>
+      <a href="#parametry">Parametry</a>
+    </nav>
+    <div class="top-actions">
+      <button class="cart-btn" type="button" data-open-cart aria-label="Košík, 0 položek">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="cart-count" data-cart-count hidden>0</span>
+      </button>
+      <a class="btn btn-ink btn-sm" href="#barvy">Koupit <span data-header-price>8 990 Kč</span></a>
+    </div>
+  </header>
+
+  <main id="obsah">
+    <div class="stage">
+      <div class="stage-canvas" aria-hidden="true">
+        <canvas id="scene"></canvas>
+        <ul class="callouts" id="callouts"></ul>
+        <div class="shadow-fallback"></div>
+      </div>
+      <div class="webgl-fallback" role="note" hidden>
+        <svg viewBox="0 0 240 200" aria-hidden="true"><path d="M48 128V96a72 72 0 0 1 144 0v32" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><rect x="26" y="108" width="50" height="78" rx="24" fill="currentColor"/><rect x="164" y="108" width="50" height="78" rx="24" fill="currentColor"/></svg>
+        <p>Váš prohlížeč nedokáže zobrazit 3D model. Rozměry, materiály i všechny parametry najdete v tabulce níže.</p>
+      </div>
+
+      <div class="stage-content">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <h1 id="hero-title">Svět ztiší o&nbsp;42&nbsp;dB. Hudbu nechá být.</h1>
+            <p class="lede">Bezdrátová sluchátka přes uši s aktivním potlačením hluku, 60 hodinami výdrže a díly, které si vyměníte sami. Navržená a skládaná v Brně.</p>
+            <div class="hero-actions">
+              <a class="btn btn-ink" href="#barvy">Koupit za 8 990 Kč</a>
+              <a class="btn btn-line" href="#ticho">Poslechnout si ticho</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="story" id="konstrukce" aria-label="Konstrukce sluchátek">
+          <article class="beat">
+            <h2>Pět dílů, žádné lepidlo.</h2>
+            <p>Mušle drží pohromadě čtyři šroubky Torx. Náušníky, baterii i kabeláž vyměníte sami, nebo je za vás vymění náš servis v Brně do druhého pracovního dne.</p>
+          </article>
+          <article class="beat">
+            <h2>Měnič, který basy nepřifukuje.</h2>
+            <p>Membrána 40 mm z bio-celulózy hraje neutrálně od 4 Hz do 40 kHz. Pokud chcete víc basů, přidáte si je v aplikaci pětipásmovým ekvalizérem.</p>
+          </article>
+          <article class="beat">
+            <h2>Na týden dojíždění jedno nabití.</h2>
+            <p>60 hodin poslechu se zapnutým potlačením hluku. Když zapomenete, deset minut na USB-C vydrží na šest hodin.</p>
+          </article>
+        </section>
+
+        <section class="anc" id="ticho" aria-labelledby="anc-title">
+          <div class="anc-copy">
+            <h2 id="anc-title">Poslechněte si rozdíl.</h2>
+            <p>Pusťte si ukázku, vyberte prostředí a posuňte jezdec. Šest mikrofonů měří okolní hluk 48 000× za sekundu a protifází ho odečítá dřív, než k uchu dorazí. Nejlépe s vlastními sluchátky.</p>
+          </div>
+          <div class="anc-panel">
+            <canvas class="anc-viz" id="anc-viz" role="img" aria-label="Spektrum zvuku: šedá plocha je okolní hluk, světlá čára hudba"></canvas>
+            <div class="anc-legend" aria-hidden="true"><span class="lg-noise">Okolní hluk</span><span class="lg-music">Hudba</span></div>
+            <div class="anc-controls">
+              <button class="btn btn-paper" type="button" id="anc-play" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5-11-6.5Z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+                <span>Přehrát ukázku</span>
+              </button>
+              <fieldset class="seg">
+                <legend class="sr-only">Prostředí</legend>
+                <label><input type="radio" name="scene" value="tram" checked><span>Tramvaj</span></label>
+                <label><input type="radio" name="scene" value="plane"><span>Letadlo</span></label>
+                <label><input type="radio" name="scene" value="cafe"><span>Kavárna</span></label>
+              </fieldset>
+              <label class="check"><input type="checkbox" id="anc-music" checked><span>Hudba</span></label>
+            </div>
+            <div class="anc-slider">
+              <label for="anc-amount">Potlačení hluku</label>
+              <output id="anc-out" for="anc-amount">vypnuto</output>
+              <input type="range" id="anc-amount" min="0" max="100" value="0" step="1">
+            </div>
+          </div>
+        </section>
+
+        <section class="config" id="barvy" aria-labelledby="config-title">
+          <div class="config-panel">
+            <h2 id="config-title">Tichá <span data-finish-name>Grafit</span></h2>
+            <p class="price" data-price>8 990 Kč</p>
+            <fieldset class="swatches">
+              <legend>Povrch</legend>
+              <div class="swatch-list" id="swatches"></div>
+            </fieldset>
+            <button class="btn btn-ink btn-wide" type="button" id="add-to-cart">Přidat do košíku</button>
+            <ul class="assurances">
+              <li>Doručení zdarma do 2 pracovních dnů</li>
+              <li>30 dní na vrácení, 3 roky záruka</li>
+              <li>V balení: pouzdro, kabel USB-C, kabel 3,5 mm</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="specs" id="parametry" aria-labelledby="specs-title">
+      <h2 id="specs-title">Parametry</h2>
+      <table>
+        <tbody>
+          <tr><th scope="row">Měniče</th><td>40 mm, dynamické, membrána z bio-celulózy, neodymové magnety</td></tr>
+          <tr><th scope="row">Frekvenční rozsah</th><td>4 Hz – 40 kHz (kabelem), 20 Hz – 20 kHz (Bluetooth)</td></tr>
+          <tr><th scope="row">Potlačení hluku</th><td>Hybridní ANC, 6 mikrofonů, až 42 dB; režim propustnosti v 5 úrovních</td></tr>
+          <tr><th scope="row">Výdrž</th><td>60 h s ANC, 80 h bez ANC; 10 min nabíjení = 6 h poslechu</td></tr>
+          <tr><th scope="row">Nabíjení</th><td>USB-C, plné nabití za 1 h 50 min</td></tr>
+          <tr><th scope="row">Připojení</th><td>Bluetooth 5.4, LE Audio, dvě zařízení současně; kabel 3,5 mm</td></tr>
+          <tr><th scope="row">Kodeky</th><td>LC3, AAC, SBC, LDAC</td></tr>
+          <tr><th scope="row">Hovory</th><td>4 mikrofony pro hlas s potlačením větru</td></tr>
+          <tr><th scope="row">Hmotnost</th><td>268 g</td></tr>
+          <tr><th scope="row">Materiály</th><td>Recyklovaný hliník, ocelový most, náušníky z paměťové pěny s potahem z bílkovinné kůže</td></tr>
+          <tr><th scope="row">Náhradní díly</th><td>Náušníky 690 Kč, baterie 890 Kč, potah mostu 390 Kč</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Než objednáte</h2>
+      <details>
+        <summary>Fungují s iPhonem i Androidem?</summary>
+        <p>Ano. Připojíte je k libovolnému zařízení s Bluetooth. Aplikace Tichá pro ekvalizér a aktualizace je pro iOS 16 a Android 10 a novější, sluchátka ale fungují i bez ní.</p>
+      </details>
+      <details>
+        <summary>Co když baterie po letech zeslábne?</summary>
+        <p>Vyměníte ji. Náhradní baterie stojí 890 Kč a výměna zabere pět minut se šroubovákem Torx T5, který je v balení. Díly držíme skladem nejméně sedm let od uvedení.</p>
+      </details>
+      <details>
+        <summary>Tlačí na hlavu při dlouhém nošení?</summary>
+        <p>Přítlak 4,1 N je nižší než u většiny sluchátek přes uši a náušníky mají hloubku 22 mm, takže se ucho nedotýká měniče. Pokud vám nesednou, do 30 dní je vrátíte bez udání důvodu.</p>
+      </details>
+      <details>
+        <summary>Můžu v nich telefonovat venku?</summary>
+        <p>Ano. Čtyři mikrofony z šesti se při hovoru zaměří na váš hlas a vítr do 6 m/s odfiltrují.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a class="wordmark" href="#" aria-label="Tichá, na začátek stránky">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 17a9 9 0 0 1 18 0"/><rect x="2.5" y="15" width="5" height="9" rx="2.5"/><rect x="20.5" y="15" width="5" height="9" rx="2.5"/></svg>
+      tichá
+    </a>
+    <ul>
+      <li><a href="#parametry">Parametry</a></li>
+      <li><a href="mailto:servis@ticha.example">Servis a náhradní díly</a></li>
+      <li><a href="mailto:ahoj@ticha.example">Kontakt</a></li>
+    </ul>
+    <p>Tichá audio s.r.o., Křenová 61, 602 00 Brno. Ceny včetně DPH.</p>
+  </footer>
+
+  <dialog class="drawer" id="cart" aria-labelledby="cart-title">
+    <div class="drawer-head">
+      <h2 id="cart-title">Košík</h2>
+      <button class="icon-btn" type="button" data-close-cart aria-label="Zavřít košík">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <ul class="cart-items" id="cart-items"></ul>
+    <p class="cart-empty" id="cart-empty">Košík je prázdný. Vyberte si povrch a přidejte sluchátka.</p>
+    <div class="drawer-foot" id="cart-foot">
+      <p class="cart-total"><span>Celkem</span><strong id="cart-total">0 Kč</strong></p>
+      <p class="cart-note">Doprava zdarma. Platba kartou nebo převodem.</p>
+      <button class="btn btn-ink btn-wide" type="button" id="checkout">Pokračovat k pokladně</button>
+    </div>
+  </dialog>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+</body>
+</html>

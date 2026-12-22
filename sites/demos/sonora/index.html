@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090810">
+  <title>Sonora — Hudba v pohybu</title>
+  <link rel="icon" href="../shared/sonora.svg">
+  <script type="module" crossorigin src="../shared/assets/index-CTdTObXx.js"></script>
+  <link rel="modulepreload" crossorigin href="../shared/assets/three.module-MFWtKeAY.js">
+  <link rel="modulepreload" crossorigin href="../shared/assets/nav-B3fwUXBg.js">
+  <link rel="modulepreload" crossorigin href="../shared/assets/music-6T_z-pY6.js">
+  <link rel="stylesheet" crossorigin href="../shared/assets/nav-C7xoxjd_.css">
+  <link rel="stylesheet" crossorigin href="../shared/assets/manrope-CtYDkDwv.css">
+  <link rel="stylesheet" crossorigin href="../shared/assets/index-B89s-cVI.css">
+</head>
+<body>
+  <main>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div id="anchor"><img alt="" id="poster" src="../shared/assets/0-1024-DLeZqN1t.webp" fetchpriority="high"></div>
+    <canvas id="scene" tabindex="0" role="application" aria-label="Květ. Otáčej tažením nebo šipkami, přibliž kolečkem nebo klávesami plus a minus. Home vrátí původní pohled."></canvas>
+    <header class="chrome">
+      <div class="brand"><img src="../shared/sonora.svg" alt="" width="40" height="40">Sonora</div>
+      <div class="actions">
+        <input type="file" id="file" accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac" hidden>
+        <button class="pill" id="upload" title="Vybrat audio soubor ze zařízení" aria-label="Vlastní hudba">
+          <svg viewBox="0 0 24 24"><path d="M12 16V3m-5.5 5.5L12 3l5.5 5.5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+          <span>Vlastní hudba</span>
+        </button>
+        <button class="round" id="full" aria-label="Celá obrazovka" title="Celá obrazovka (F)">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="flowers chrome" aria-label="Výběr květu a skladby" role="group"></div>
+    <section class="track chrome" aria-labelledby="name">
+      <div class="caption" aria-live="polite">
+        <h1 id="name">Aurora</h1>
+        <div class="details">
+          <div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <span id="genre">Ambient</span>
+          <span id="tempo">72 BPM</span>
+          <button id="unload" aria-label="Zavřít vlastní skladbu" title="Zavřít vlastní skladbu" hidden>
+            <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M6 6C3.6 6.7 2 7.8 2 9c0 1.8 3.4 3.3 8 3.7m-2.7-3L10.5 13l-3.8 2.4M18 6c2.4.7 4 1.8 4 3 0 1.4-1.9 2.5-5 3.2M12 3v6m0 7v5"/></svg>
+        <span>Tažením otáčej</span>
+      </div>
+      <div class="actions">
+        <div class="capture">
+        <button id="save" class="round" aria-label="Uložit obrázek" title="Uložit obrázek">
+          <svg viewBox="0 0 24 24"><path d="M3 7h3.5l2-3h7l2 3H21a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>
+        </button>
+        <button id="record" class="round" aria-label="Nahrát 15sekundový klip se zvukem" title="Nahrát klip se zvukem (15 s)" hidden>
+          <svg viewBox="0 0 24 24"><rect x="2" y="6" width="13.5" height="12" rx="3"/><path d="m15.5 10 5.2-3.1a.8.8 0 0 1 1.3.7v8.8a.8.8 0 0 1-1.3.7L15.5 14Z"/></svg>
+        </button>
+        </div>
+        <button id="tune" class="pill" aria-expanded="false" aria-controls="panel" aria-label="Upravit květ">
+          <svg viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+          <span>Upravit</span>
+        </button>
+      </div>
+    </section>
+    <section class="player chrome" aria-label="Přehrávač">
+      <div class="transport">
+        <button id="prev" title="Předchozí skladba" aria-label="Předchozí skladba">
+          <svg viewBox="0 0 24 24" class="solid"><path d="M5 4.5q1 0 1 1v13q0 1-1 1t-1-1v-13q0-1 1-1M7.5 13q-1.5-1 0-2l10-6.3q2-1.2 2 1.1v12.4q0 2.3-2 1.1Z"/></svg>
+        </button>
+        <button id="play" aria-label="Přehrát" title="Přehrát (mezerník)">
+          <svg viewBox="0 0 24 24" class="solid"><path d="M6 5q0-2.6 2.4-1.2L20 10.55q2.4 1.45 0 2.9L8.4 20.2Q6 21.6 6 19Z"/></svg>
+        </button>
+        <button id="next" title="Další skladba" aria-label="Další skladba">
+          <svg viewBox="0 0 24 24" class="solid"><path d="M5 4.5q1 0 1 1v13q0 1-1 1t-1-1v-13q0-1 1-1M7.5 13q-1.5-1 0-2l10-6.3q2-1.2 2 1.1v12.4q0 2.3-2 1.1Z"/></svg>
+        </button>
+      </div>
+      <div class="timeline">
+        <span id="time">0:00</span>
+        <div id="wave">
+          <canvas aria-hidden="true"></canvas>
+          <input type="range" min="0" max="160" step=".1" value="0" aria-label="Pozice ve skladbě">
+          <output hidden></output>
+        </div>
+        <span id="duration">2:40</span>
+      </div>
+      <div class="volume">
+        <button id="mute" title="Ztlumit" aria-label="Ztlumit">
+          <svg viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4Z"/><path id="sound" d="M15 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/></svg>
+        </button>
+        <input type="range" min="0" max="100" value="65" aria-label="Hlasitost" id="volume">
+      </div>
+    </section>
+    <section id="panel" aria-labelledby="panelTitle" hidden>
+      <div class="panel-top">
+        <h2 id="panelTitle">Tvar a světlo</h2>
+        <button id="close" aria-label="Zavřít úpravy"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </div>
+      <div id="controls"></div>
+      <button id="reset">
+        <svg viewBox="0 0 24 24"><path d="M3.5 10a8.6 8.6 0 1 1 .8 6M3.5 4.5V10h5.6"/></svg>
+        Obnovit výchozí
+      </button>
+    </section>
+    <button id="stop" aria-label="Zastavit a stáhnout klip" title="Zastavit a stáhnout klip" hidden>
+      <svg viewBox="0 0 24 24" class="solid"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>
+      <span>0:00 / 0:15</span>
+    </button>
+    <div role="status" id="message" hidden></div>
+    <div id="drop" hidden>Přetáhni sem hudbu</div>
+  </main>
+</body>
+</html>

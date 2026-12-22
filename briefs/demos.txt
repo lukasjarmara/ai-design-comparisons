@@ -1,0 +1,13 @@
+The prompts, translated from Czech.
+
+To GPT-6.3 Astra:
+You have 30 minutes to show what you can do in UX and UI. I want really, REALLY impressive things, including three.js and so on. Extremely cool stuff nobody else would come up with. You have 30 minutes.
+
+When it offered three ideas:
+Feel free to split into subagents and do them all.
+
+To Claude Opus 5.5, afterwards:
+Opus, come up with 3 of your own too, and make them just as technically cool.
+
+To Claude Opus 5.5, for the product pages:
+OK, now try something cool again, but something that could be a real page for a real product, not just a tech demo.

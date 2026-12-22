@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e3e4e0">
+  <meta name="description" content="Orbita od Hvozdu: automatické hodinky s fází Měsíce, kalibr HV-28, 72 hodin rezervy chodu, edice 88 kusů.">
+  <title>Orbita — automatické hodinky s fází Měsíce | Hvozd</title>
+  <script type="module" crossorigin src="../shared/assets/index-DsBfpjea.js"></script>
+  <link rel="modulepreload" crossorigin href="../shared/assets/three.module-MFWtKeAY.js">
+  <link rel="modulepreload" crossorigin href="../shared/assets/RoomEnvironment-NnvnesVu.js">
+  <link rel="stylesheet" crossorigin href="../shared/assets/index-DSjjxjRF.css">
+</head>
+<body>
+  <a class="skip" href="#obsah">Přejít na obsah</a>
+  <header class="top">
+    <a class="wordmark" href="#obsah" aria-label="Hvozd, úvod">Hvozd</a>
+    <nav aria-label="Hlavní">
+      <a href="#kalibr">Kalibr</a>
+      <a href="#konfigurace">Konfigurace</a>
+      <a href="#parametry">Parametry</a>
+      <a href="#servis">Servis</a>
+    </nav>
+    <button class="btn btn-primary btn-small" type="button" data-reserve>Rezervovat</button>
+  </header>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <main id="obsah">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Orbita</h1>
+        <p class="lede">Automatické hodinky s fází Měsíce, ručně smontované v Novém Městě nad Metují. Model ukazuje váš místní čas a dnešní Měsíc.</p>
+        <p class="moon-today" id="moon-today"></p>
+        <div class="hero-buy">
+          <p class="price"><span>od</span> <strong>168 000 Kč</strong></p>
+          <p class="edition">Číslovaná edice 88 kusů, volných <span data-free>27</span></p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-reserve>Rezervovat</button>
+          <a class="btn btn-ghost" href="#konfigurace">Sestavit konfiguraci</a>
+        </div>
+      </div>
+      <svg class="fallback-dial" viewBox="-50 -50 100 100" aria-hidden="true">
+        <circle r="48" class="fb-case"/>
+        <circle r="41" class="fb-dial"/>
+        <g class="fb-idx"></g>
+        <path d="M-12 22 A12 12 0 0 1 12 22 Z" class="fb-moon"/>
+        <line class="fb-h" x1="0" y1="4" x2="0" y2="-22"/>
+        <line class="fb-m" x1="0" y1="6" x2="0" y2="-34"/>
+        <line class="fb-s" x1="0" y1="9" x2="0" y2="-38"/>
+      </svg>
+    </section>
+
+    <section class="story" id="kalibr" aria-label="Kalibr HV-28">
+      <div class="story-pin">
+        <div class="story-steps">
+          <article class="step is-active" data-step="0">
+            <h2>Kalibr HV-28 za safírovým dnem</h2>
+            <p>Vlastní automatický strojek s 31 kameny. Rotor z 18karátového zlata natahuje pero při každém pohybu zápěstí a plně natažené vydrží 72 hodin.</p>
+          </article>
+          <article class="step" data-step="1">
+            <h2>28 800 kmitů za hodinu</h2>
+            <p>Setrvačka kmitá čtyřikrát za vteřinu, takže vteřinová ručka jde plynule osmi krůčky. Převody jsou spočítané tak, aby centrální kolo oběhlo přesně jednou za hodinu.</p>
+          </article>
+        </div>
+        <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+        <ol class="parts" id="parts">
+          <li data-part="rotor"><strong>Rotor</strong> 18k růžové zlato, oboustranné natahování</li>
+          <li data-part="bridges"><strong>Můstky</strong> ženevské vroubkování, ručně zkosené hrany</li>
+          <li data-part="balance"><strong>Setrvačka</strong> 4 Hz, vlásek Nivarox</li>
+          <li data-part="escape"><strong>Krokové kolo</strong> 20 zubů, kotva se dvěma rubíny</li>
+          <li data-part="train"><strong>Převod</strong> centrální, třetí a vteřinové kolo</li>
+          <li data-part="barrel"><strong>Pérovník</strong> rezerva chodu 72 hodin</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="config" id="konfigurace" aria-labelledby="config-title">
+      <div class="config-panel">
+        <h2 id="config-title">Sestavte si svou Orbitu</h2>
+        <form id="config-form">
+          <fieldset>
+            <legend>Pouzdro</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="metal" value="steel" checked><span class="swatch sw-steel"></span><span class="c-name">Ocel</span><span class="c-price">168 000 Kč</span></label>
+              <label class="choice"><input type="radio" name="metal" value="titanium"><span class="swatch sw-titanium"></span><span class="c-name">Titan</span><span class="c-price">186 000 Kč</span></label>
+              <label class="choice"><input type="radio" name="metal" value="gold"><span class="swatch sw-gold"></span><span class="c-name">Růžové zlato 18k</span><span class="c-price">412 000 Kč</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Číselník</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="dial" value="opal" checked><span class="swatch sw-opal"></span><span class="c-name">Opálově stříbrný</span></label>
+              <label class="choice"><input type="radio" name="dial" value="midnight"><span class="swatch sw-midnight"></span><span class="c-name">Půlnoční modř</span></label>
+              <label class="choice"><input type="radio" name="dial" value="salmon"><span class="swatch sw-salmon"></span><span class="c-name">Lososový</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Řemínek</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="strap" value="leather" checked><span class="swatch sw-leather"></span><span class="c-name">Teletína</span><span class="c-price">v ceně</span></label>
+              <label class="choice"><input type="radio" name="strap" value="bracelet"><span class="swatch sw-bracelet"></span><span class="c-name" id="bracelet-name">Ocelový tah</span><span class="c-price" id="bracelet-price">+ 24 000 Kč</span></label>
+              <label class="choice"><input type="radio" name="strap" value="rubber"><span class="swatch sw-rubber"></span><span class="c-name">Pryž FKM</span><span class="c-price">v ceně</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Obvod zápěstí</legend>
+            <div class="sizes">
+              <label><input type="radio" name="wrist" value="15–16 cm"><span>15–16</span></label>
+              <label><input type="radio" name="wrist" value="16–17 cm"><span>16–17</span></label>
+              <label><input type="radio" name="wrist" value="17–18 cm" checked><span>17–18</span></label>
+              <label><input type="radio" name="wrist" value="18–19 cm"><span>18–19</span></label>
+              <label><input type="radio" name="wrist" value="19–20 cm"><span>19–20</span></label>
+            </div>
+            <p class="hint">V centimetrech. Řemínek nebo tah zkrátíme na míru před předáním.</p>
+          </fieldset>
+          <div class="total">
+            <p><span class="total-label">Cena konfigurace</span> <output id="total" for="config-form" aria-live="polite">168 000 Kč</output></p>
+            <button class="btn btn-primary" type="button" data-reserve>Rezervovat tuto konfiguraci</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="specs" id="parametry" aria-labelledby="specs-title">
+      <h2 id="specs-title">Parametry</h2>
+      <dl class="spec-list">
+        <div><dt>Kalibr</dt><dd>HV-28, automatický, vlastní konstrukce</dd></div>
+        <div><dt>Frekvence</dt><dd>28 800 A/h (4 Hz)</dd></div>
+        <div><dt>Rezerva chodu</dt><dd>72 hodin</dd></div>
+        <div><dt>Kameny</dt><dd>31</dd></div>
+        <div><dt>Funkce</dt><dd>hodiny, minuty, centrální vteřiny, fáze Měsíce</dd></div>
+        <div><dt>Fáze Měsíce</dt><dd>odchylka 1 den za 122 let</dd></div>
+        <div><dt>Pouzdro</dt><dd>⌀ 39 mm, výška 10,8 mm, úchyty 20 mm</dd></div>
+        <div><dt>Sklo</dt><dd>klenutý safír s antireflexní vrstvou, safírové dno</dd></div>
+        <div><dt>Vodotěsnost</dt><dd>5 bar</dd></div>
+        <div><dt>Edice</dt><dd>88 kusů, číslo vyryté na dně</dd></div>
+      </dl>
+    </section>
+
+    <section class="faq" id="servis" aria-labelledby="faq-title">
+      <h2 id="faq-title">Péče, servis a záruka</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Jak dlouhá je záruka?</summary>
+          <p>Pět let na strojek i pouzdro od data předání. Záruka se vztahuje na výrobní vady; nepokrývá opotřebení řemínku a poškození nárazem.</p>
+        </details>
+        <details>
+          <summary>Jak často hodinky potřebují servis?</summary>
+          <p>Doporučujeme kompletní servis každých 5 až 7 let. Strojek rozebereme, vyčistíme, namažeme a seřídíme v naší dílně; trvá to zhruba šest týdnů a u ocelového pouzdra stojí 14 900 Kč.</p>
+        </details>
+        <details>
+          <summary>Jak nastavím fázi Měsíce?</summary>
+          <p>Korektor na boku pouzdra u 8 hodin stiskněte dodaným kolíčkem; každé stisknutí posune Měsíc o jeden den. Mezi 21. a 3. hodinou nekorigujte, v tu dobu probíhá přeskok.</p>
+        </details>
+        <details>
+          <summary>Co když hodinky několik dní nenosím?</summary>
+          <p>Plně natažené jdou 72 hodin. Pak se zastaví; natáhněte je korunkou přibližně 30 otáčkami a nastavte čas.</p>
+        </details>
+        <details>
+          <summary>Můžu s nimi do vody?</summary>
+          <p>Vydrží déšť i mytí rukou. Na plavání zvolte pryžový řemínek; kůže vodu nesnáší a těsnění doporučujeme ověřit při každém servisu.</p>
+        </details>
+        <details>
+          <summary>Je rezervace závazná?</summary>
+          <p>Ne. Rezervací si podržíte vybrané číslo edice na 14 dní a nic při ní neplatíte. Hodinky si vyzkoušíte v butiku a o koupi rozhodnete až tam.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="wordmark">Hvozd</p>
+    <address>
+      Hodinářská dílna Hvozd<br>
+      Komenského 214, 549 01 Nové Město nad Metují<br>
+      <a href="tel:+420000000000">+420 000 000 000</a>
+    </address>
+    <ul class="boutiques">
+      <li>Praha, Haštalská 9</li>
+      <li>Brno, Panská 4</li>
+      <li>Nové Město nad Metují, dílna</li>
+    </ul>
+    <p class="legal">© 2026 Hvozd s.r.o.</p>
+  </footer>
+
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+    <form class="drawer-inner" id="reserve-form" method="dialog" novalidate>
+      <div class="drawer-head">
+        <h2 id="drawer-title">Rezervace</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Zavřít rezervaci">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="drawer-body">
+        <dl class="summary" id="summary"></dl>
+        <p class="summary-price"><span>Cena</span> <strong id="summary-price"></strong></p>
+
+        <label class="field">
+          <span>Číslo edice</span>
+          <select name="number" id="edition-number" required></select>
+          <small id="edition-note"></small>
+        </label>
+
+        <fieldset class="field">
+          <legend>Butik</legend>
+          <label class="radio-row"><input type="radio" name="boutique" value="Praha, Haštalská 9" checked> Praha, Haštalská 9</label>
+          <label class="radio-row"><input type="radio" name="boutique" value="Brno, Panská 4"> Brno, Panská 4</label>
+          <label class="radio-row"><input type="radio" name="boutique" value="Nové Město nad Metují, dílna"> Nové Město nad Metují, dílna</label>
+        </fieldset>
+
+        <label class="field">
+          <span>Den návštěvy</span>
+          <input type="date" name="date" id="visit-date" required>
+          <small>Butiky jsou otevřené úterý až sobota.</small>
+        </label>
+        <label class="field">
+          <span>Jméno a příjmení</span>
+          <input type="text" name="name" autocomplete="name" required>
+        </label>
+        <label class="field">
+          <span>E-mail</span>
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <p class="no-pay">Nic teď neplatíte. Číslo vám podržíme 14 dní a o koupi se rozhodnete v butiku.</p>
+        <button class="btn btn-primary btn-wide" type="submit" id="reserve-submit">Rezervovat číslo</button>
+      </div>
+      <div class="drawer-done" id="drawer-done" hidden tabindex="-1">
+        <p class="done-title" id="done-title"></p>
+        <p id="done-text"></p>
+        <button class="btn btn-ghost btn-wide" type="button" data-close>Zavřít</button>
+      </div>
+    </form>
+  </dialog>
+
+</body>
+</html>

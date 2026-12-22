@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07080f">
+  <title>Proud</title>
+  <script type="module" crossorigin src="../shared/assets/index-CQjCNKq1.js"></script>
+  <link rel="modulepreload" crossorigin href="../shared/assets/three.module-MFWtKeAY.js">
+  <link rel="modulepreload" crossorigin href="../shared/assets/nav-B3fwUXBg.js">
+  <link rel="stylesheet" crossorigin href="../shared/assets/nav-C7xoxjd_.css">
+  <link rel="stylesheet" crossorigin href="../shared/assets/manrope-CtYDkDwv.css">
+  <link rel="stylesheet" crossorigin href="../shared/assets/index-B8yFbWoU.css">
+</head>
+<body>
+  <main>
+    <canvas id="fluid" tabindex="0" aria-label="Tekutý inkoust. Tažením barvu rozmícháte, mezerníkem ji vystříknete, klávesou C plochu vyčistíte."></canvas>
+    <footer>
+      <h1>Proud</h1>
+      <div class="controls">
+        <div class="swatches" role="radiogroup" aria-label="Barvy">
+          <button role="radio" aria-checked="true" data-palette="0" aria-label="Inkoust" style="--a:#3b5bff;--b:#d62bd0;--c:#17d6e6"></button>
+          <button role="radio" aria-checked="false" data-palette="1" aria-label="Láva" style="--a:#ff3d1f;--b:#ffb21e;--c:#b8124a"></button>
+          <button role="radio" aria-checked="false" data-palette="2" aria-label="Laguna" style="--a:#0fbf9a;--b:#3fa3ff;--c:#c6f25a"></button>
+        </div>
+        <label class="viscosity">
+          <span>Viskozita</span>
+          <input type="range" id="viscosity" min="0" max="100" value="30">
+        </label>
+        <button id="clear" aria-label="Vyčistit" aria-keyshortcuts="C">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>
+        </button>
+      </div>
+    </footer>
+    <p id="unavailable" hidden>Proud potřebuje WebGL 2. Zapněte ho v prohlížeči a obnovte stránku.</p>
+  </main>
+</body>
+</html>

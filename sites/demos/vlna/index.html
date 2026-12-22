@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeede9">
+  <title>Vlna V1 — Studio</title>
+  <script type="module" crossorigin src="../shared/assets/index-BXp_59U9.js"></script>
+  <link rel="modulepreload" crossorigin href="../shared/assets/three.module-MFWtKeAY.js">
+  <link rel="modulepreload" crossorigin href="../shared/assets/nav-B3fwUXBg.js">
+  <link rel="modulepreload" crossorigin href="../shared/assets/music-6T_z-pY6.js">
+  <link rel="modulepreload" crossorigin href="../shared/assets/RoundedBoxGeometry-DiKjP9D4.js">
+  <link rel="stylesheet" crossorigin href="../shared/assets/nav-C7xoxjd_.css">
+  <link rel="stylesheet" crossorigin href="../shared/assets/manrope-CtYDkDwv.css">
+  <link rel="stylesheet" crossorigin href="../shared/assets/index-BwWwuzI8.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 42 32" aria-hidden="true"><path d="M3 16v0m6-7v14M15 4v24m6-18v12m6-18v24m6-19v14m6-7v0" stroke-width="4.3"/></svg>
+      vlna
+    </div>
+    <button id="save" disabled>
+      <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+      Uložit PNG
+    </button>
+  </header>
+  <main>
+    <section id="viewer" aria-label="Náhled rádia">
+      <div id="stage" tabindex="0" role="application" aria-label="Otáčení rádia tažením nebo šipkami, přiblížení klávesami plus a minus"></div>
+      <div id="camera">
+        <button id="home" aria-label="Výchozí pohled" title="Výchozí pohled">
+          <svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.5 6M4 5v6h6"/></svg>
+        </button>
+        <button id="smaller" aria-label="Oddálit" title="Oddálit">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+        </button>
+        <button id="bigger" aria-label="Přiblížit" title="Přiblížit">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg>
+        </button>
+      </div>
+      <span class="hint">
+        <svg viewBox="0 0 30 24"><path d="M19 18c6-.6 10-3 10-6 0-3.5-6-6.5-14-6.5S1 8.5 1 12c0 3 4 5.4 11 6m-3-4 4 4-4 3"/></svg>
+        <span>Otočit tažením</span>
+      </span>
+    </section>
+    <section class="config" aria-label="Konfigurátor">
+      <div class="heading">
+        <h1>Rádio V1</h1>
+        <button id="shuffle" aria-label="Náhodná kombinace" title="Náhodná kombinace">
+          <svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q2.6 0 4.5-3m5-6Q16 6 18 6h3m-3-3 3 3-3 3"/></svg>
+        </button>
+      </div>
+      <div id="materials"></div>
+    </section>
+    <section class="tuner" aria-label="Přehrávač">
+      <button id="play" aria-label="Přehrát">
+        <svg viewBox="0 0 24 24"><path class="play" d="M7 4 20 12 7 20Z"/><path class="pause" d="M8 5v14m8-14v14"/></svg>
+      </button>
+      <div class="station" aria-live="polite">
+        <strong id="track">Aurora</strong>
+        <span id="frequency">88,6 MHz</span>
+      </div>
+      <button id="prev" aria-label="Předchozí skladba">
+        <svg viewBox="0 0 24 24"><path d="M18 5 7 12l11 7zM5 5v14"/></svg>
+      </button>
+      <button id="next" aria-label="Další skladba">
+        <svg viewBox="0 0 24 24"><path d="m6 5 11 7-11 7zM19 5v14"/></svg>
+      </button>
+      <div id="scale" role="group" aria-label="Ladění"></div>
+      <div class="volume">
+        <button id="mute" aria-label="Ztlumit">
+          <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/><path class="silent" d="m16 10 5 5m0-5-5 5"/></svg>
+        </button>
+        <input aria-label="Hlasitost" type="range" min="0" max="100" value="60">
+      </div>
+    </section>
+  </main>
+  <output id="message" aria-live="polite"></output>
+</body>
+</html>

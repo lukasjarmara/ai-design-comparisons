@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6e8e3">
+  <meta name="description" content="Strmý: elektrokolo do města i do lesa. Středový motor 85&nbsp;Nm, baterie 500 nebo 750 Wh v rámu, 23,4 kg. Od 74 990 Kč.">
+  <title>Strmý — elektrokolo do města i do kopců</title>
+  <script type="module" crossorigin src="../shared/assets/index-Ccyrk7qy.js"></script>
+  <link rel="modulepreload" crossorigin href="../shared/assets/three.module-MFWtKeAY.js">
+  <link rel="modulepreload" crossorigin href="../shared/assets/RoomEnvironment-NnvnesVu.js">
+  <link rel="stylesheet" crossorigin href="../shared/assets/index-B0wxcqY9.css">
+</head>
+<body>
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
+  <header class="site">
+    <a class="wordmark" href="#" aria-label="Strmý, na začátek stránky">
+      <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 21 L14 5 L22 14 L27 9 L38 21"/></svg>
+      strmý
+    </a>
+    <nav aria-label="Hlavní">
+      <a href="#motor">Motor</a>
+      <a href="#dojezd">Dojezd</a>
+      <a href="#sestavit">Sestavit</a>
+      <a href="#parametry">Parametry</a>
+    </nav>
+    <button class="btn btn-primary order-open" type="button">Objednat <span class="nowrap" data-total-short>za 74 990 Kč</span></button>
+  </header>
+
+  <main id="obsah">
+    <section class="story" aria-label="Kolo Strmý">
+      <div class="stage" id="stage-host">
+        <div class="pins" aria-hidden="true">
+          <div class="pin" data-pin="motor"><span>Motor 85 Nm, 600 W špičkově</span></div>
+          <div class="pin" data-pin="battery"><span>Baterie 500 / 750 Wh, vyjímatelná</span></div>
+          <div class="pin" data-pin="drivetrain"><span>12 rychlostí, kazeta 10–51 z.</span></div>
+        </div>
+        <svg class="fallback-bike" viewBox="0 0 600 360" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="140" cy="240" r="100"/><circle cx="470" cy="240" r="100"/>
+            <path d="M140 240 L292 250 L238 108 L415 92 L432 50 M292 250 L410 120 M238 108 L140 240 M415 92 L470 240 M222 68 L240 110 M196 66 h52 M410 50 h52"/>
+          </g>
+        </svg>
+        <p class="drag-hint" id="drag-hint">Tažením kolo otočíte</p>
+      </div>
+
+      <div class="steps">
+        <article class="step step-hero" data-step="0">
+          <h1>Do kopce jako po rovině.</h1>
+          <p class="lede">Středový motor 85&nbsp;Nm, baterie až 750&nbsp;Wh schovaná v rámu a 23,4&nbsp;kg i s ní. Jedno kolo na dojíždění po městě i na lesní cesty o víkendu.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#sestavit">Sestavit kolo</a>
+            <a class="btn btn-quiet" href="#dojezd">Spočítat dojezd</a>
+          </div>
+          <p class="hero-price">od <strong>74 990 Kč</strong> nebo 3 125 Kč měsíčně</p>
+        </article>
+        <article class="step" data-step="1" id="motor">
+          <h2>85 Nm tam, kde je potřebujete</h2>
+          <p>Motor v ose šlapání měří sílu v pedálech tisíckrát za sekundu a přidá až 340 % vašeho výkonu. Na 12% stoupání jedete v sedle kolem 14 km/h. Nad 25 km/h se odpojí bez odporu a kolo jede jako obyčejné.</p>
+        </article>
+        <article class="step" data-step="2">
+          <h2>Baterie, kterou není vidět</h2>
+          <p>500 nebo 750 Wh ve spodní trubce. Vyjmete ji jedním klíčem a nabijete doma nebo v kanceláři: z nuly na 80 % za 3&nbsp;h&nbsp;10&nbsp;min. Pět diod na rámu ukazuje stav i při vypnutém kole.</p>
+        </article>
+        <article class="step" data-step="3">
+          <h2>Řadíte i pod plným záběrem</h2>
+          <p>Dvanáct převodů s rozsahem 510 %. Při každém přeřazení motor na čtvrt sekundy povolí, takže řetěz ani kazeta netrpí ani v prudkém kopci.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="calc" id="dojezd" aria-labelledby="dojezd-h">
+      <div class="wrap">
+        <h2 id="dojezd-h">Kam dojedete</h2>
+        <p class="section-lede">Vyberte trasu a nastavení. Výpočet počítá se sklonem, odporem valení a vzduchu, hmotností a omezením podpory na 25 km/h.</p>
+        <div class="calc-grid">
+          <form class="calc-controls" id="calc-form">
+            <fieldset>
+              <legend>Trasa</legend>
+              <div class="routes" id="route-list"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Úroveň podpory</legend>
+              <div class="seg" id="assist-seg">
+                <label><input type="radio" name="assist" value="eco"><span>Eco</span></label>
+                <label><input type="radio" name="assist" value="tour" checked><span>Tour</span></label>
+                <label><input type="radio" name="assist" value="turbo"><span>Turbo</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="rider">Vaše hmotnost s výbavou <output id="rider-out" for="rider">80 kg</output></label>
+              <input type="range" id="rider" min="45" max="130" step="1" value="80">
+            </div>
+            <fieldset>
+              <legend>Baterie</legend>
+              <div class="seg">
+                <label><input type="radio" name="calc-battery" value="500"><span>500 Wh</span></label>
+                <label><input type="radio" name="calc-battery" value="750" checked><span>750 Wh</span></label>
+              </div>
+            </fieldset>
+          </form>
+
+          <div class="calc-result">
+            <div class="readouts" aria-live="polite">
+              <div><span class="big" id="r-left">–</span><span class="unit">zbude v baterii na konci trasy</span></div>
+              <div><span class="big" id="r-range">–</span><span class="unit">dojezd v podobném terénu</span></div>
+              <div><span class="big" id="r-used">–</span><span class="unit" id="r-used-sub">spotřeba na trasu</span></div>
+            </div>
+            <figure class="profile">
+              <svg id="profile-svg" viewBox="0 0 800 300" preserveAspectRatio="none" role="img" aria-labelledby="profile-desc">
+                <desc id="profile-desc">Výškový profil trasy a průběh stavu baterie</desc>
+              </svg>
+              <div class="scrub" id="scrub" hidden></div>
+              <figcaption id="profile-cap"></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="config" id="sestavit" aria-labelledby="sestavit-h">
+      <div class="wrap config-grid">
+        <div class="config-view" id="cfg-host">
+          <svg class="fallback-bike" viewBox="0 0 600 360" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="140" cy="240" r="100"/><circle cx="470" cy="240" r="100"/>
+              <path d="M140 240 L292 250 L238 108 L415 92 L432 50 M292 250 L410 120 M238 108 L140 240 M415 92 L470 240 M222 68 L240 110 M196 66 h52 M410 50 h52"/>
+            </g>
+          </svg>
+        </div>
+        <form class="config-panel" id="config-form">
+          <h2 id="sestavit-h">Sestavte si svůj Strmý</h2>
+
+          <fieldset>
+            <legend>Barva <span class="legend-value" id="color-name">Smrk</span></legend>
+            <div class="swatches">
+              <label class="swatch" style="--c:#2f4a3a"><input type="radio" name="color" value="smrk" checked><span class="sr">Smrk</span></label>
+              <label class="swatch" style="--c:#c9c5ba"><input type="radio" name="color" value="vapenec"><span class="sr">Vápenec</span></label>
+              <label class="swatch" style="--c:#8c3a22"><input type="radio" name="color" value="rez"><span class="sr">Rez</span></label>
+              <label class="swatch" style="--c:#2a2d33"><input type="radio" name="color" value="grafit"><span class="sr">Grafit</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Velikost rámu</legend>
+            <div class="field inline-field">
+              <label for="height">Vaše výška</label>
+              <input type="number" id="height" min="145" max="205" value="178" inputmode="numeric" aria-describedby="height-hint">
+              <span class="suffix">cm</span>
+              <span class="hint" id="height-hint">doporučujeme <strong id="size-rec">M</strong></span>
+            </div>
+            <div class="sizes">
+              <label><input type="radio" name="size" value="S"><span><b>S</b> 155–170 cm</span></label>
+              <label><input type="radio" name="size" value="M" checked><span><b>M</b> 168–183 cm</span></label>
+              <label><input type="radio" name="size" value="L"><span><b>L</b> 181–196 cm</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Baterie</legend>
+            <div class="batteries">
+              <label><input type="radio" name="battery" value="500"><span><b>500 Wh</b> <em>až 95 km v Tour po rovině</em> <i>74 990 Kč</i></span></label>
+              <label><input type="radio" name="battery" value="750" checked><span><b>750 Wh</b> <em>až 140 km, o 1,2 kg víc</em> <i>+ 8 000 Kč</i></span></label>
+            </div>
+          </fieldset>
+
+          <div class="summary">
+            <dl id="summary-list"></dl>
+            <div class="total">
+              <span>Celkem</span>
+              <strong id="total">82 990 Kč</strong>
+            </div>
+            <p class="instalment" id="instalment">nebo 3 458 Kč měsíčně, 24 splátek bez navýšení</p>
+            <button class="btn btn-primary btn-wide order-open" type="button">Objednat</button>
+            <p class="ship" id="ship">Skladem, u vás do 3 pracovních dnů</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="specs" id="parametry" aria-labelledby="parametry-h">
+      <div class="wrap">
+        <h2 id="parametry-h">Parametry</h2>
+        <div class="spec-cols">
+          <dl>
+            <div><dt>Motor</dt><dd>Středový, 250 W jmenovitě, 600 W špičkově, 85 Nm</dd></div>
+            <div><dt>Baterie</dt><dd>500 Wh (2,7 kg) nebo 750 Wh (3,9 kg), integrovaná, vyjímatelná</dd></div>
+            <div><dt>Nabíjení</dt><dd>Nabíječka 4 A, 0–80 % za 2 h 10 min (500 Wh), 3&nbsp;h&nbsp;10&nbsp;min (750 Wh)</dd></div>
+            <div><dt>Podpora</dt><dd>Eco, Tour, Turbo; do 25 km/h</dd></div>
+            <div><dt>Hmotnost</dt><dd>23,4 kg (M, 500 Wh), 24,6 kg (M, 750 Wh)</dd></div>
+            <div><dt>Nosnost</dt><dd>150 kg celkem včetně kola a nákladu</dd></div>
+          </dl>
+          <dl>
+            <div><dt>Rám</dt><dd>Hliník 6061, hydroformované trubky, vnitřní vedení kabelů</dd></div>
+            <div><dt>Vidlice</dt><dd>Vzduchová, zdvih 120 mm, zámek na řídítkách</dd></div>
+            <div><dt>Převody</dt><dd>1 × 12, kazeta 10–51 z., převodník 34 z.</dd></div>
+            <div><dt>Brzdy</dt><dd>Hydraulické čtyřpístkové, kotouče 203 / 180 mm</dd></div>
+            <div><dt>Kola</dt><dd>29", pláště 2,4" s výplní proti defektu</dd></div>
+            <div><dt>Světla</dt><dd>Přední 120 lux, zadní s brzdovým světlem, napájení z baterie</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <div class="wrap faq-grid">
+        <h2 id="faq-h">Časté otázky</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Kdy kolo dostanu a jak?</summary>
+            <p>Velikosti M a L v barvě Smrk máme skladem a posíláme do 3 pracovních dnů. Ostatní kombinace sestavujeme do 3 týdnů. Kolo přijde seřízené v krabici, stačí otočit řídítka a nasadit pedály. Doprava po Česku je zdarma, vyzvednout si ho můžete i v Brně nebo v Praze.</p>
+          </details>
+          <details>
+            <summary>Kde se o kolo postarají?</summary>
+            <p>V Brně a v Praze máme vlastní dílnu, dalších 14 partnerských servisů je po celé republice. První prohlídka po 300 km je zdarma. Motor a baterii diagnostikujeme přes aplikaci i na dálku.</p>
+          </details>
+          <details>
+            <summary>Jaká je záruka?</summary>
+            <p>Na rám 5 let, na motor, baterii a elektroniku 2 roky. Baterii garantujeme 70 % kapacity po 800 nabíjecích cyklech; pokud klesne pod tuto hranici dřív, vyměníme ji.</p>
+          </details>
+          <details>
+            <summary>Můžu kolo vrátit?</summary>
+            <p>Do 30 dnů od převzetí a do 100 ujetých kilometrů ano, bez udání důvodu. Kolo vyzvedneme u vás zdarma a peníze vrátíme do 5 pracovních dnů.</p>
+          </details>
+          <details>
+            <summary>Jak funguje nákup na splátky?</summary>
+            <p>24 měsíčních splátek bez navýšení a bez akontace. Žádost vyřídíte při objednávce online, schválení trvá obvykle pár minut.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="foot-mark">strmý</p>
+        <p>Strmý kola s.r.o.<br>Cejl 42, 602 00 Brno</p>
+      </div>
+      <div>
+        <p><a href="tel:+420000000000">+420 000 000 000</a><br><a href="mailto:jezdime@strmy.example">jezdime@strmy.example</a></p>
+        <p>Po–Pá 9–18, So 9–13</p>
+      </div>
+      <nav aria-label="Patička">
+        <a href="#parametry">Parametry</a>
+        <a href="#dojezd">Kalkulačka dojezdu</a>
+        <a href="#">Obchodní podmínky</a>
+        <a href="#">Ochrana osobních údajů</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="drawer" id="order" aria-labelledby="order-h">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <h2 id="order-h">Vaše objednávka</h2>
+        <button class="icon-btn" type="button" id="order-close" aria-label="Zavřít">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="order-body">
+        <dl class="order-sum" id="order-sum"></dl>
+        <div class="order-total"><span>Celkem</span><strong id="order-total"></strong></div>
+        <p class="instalment" id="order-instalment"></p>
+        <div class="field order-mail">
+          <label for="order-mail">E-mail pro potvrzení</label>
+          <input type="email" id="order-mail" autocomplete="email" required aria-describedby="order-mail-err">
+        </div>
+        <p class="err" id="order-mail-err" hidden></p>
+        <button class="btn btn-primary btn-wide" type="button" id="order-confirm">Závazně objednat, platba při převzetí</button>
+        <p class="order-done" id="order-done" role="status" hidden></p>
+
+        <form class="ride" id="ride-form" novalidate>
+          <h3>Nejdřív se svézt?</h3>
+          <p>Kolo vám přichystáme v naší prodejně ve vaší velikosti. Jízda trvá 45 minut a je zdarma.</p>
+          <div class="field">
+            <label for="ride-city">Prodejna</label>
+            <select id="ride-city" required>
+              <option value="Brno, Cejl 42">Brno, Cejl 42</option>
+              <option value="Praha, Holešovice, Komunardů 18">Praha, Holešovice, Komunardů 18</option>
+              <option value="Ostrava, Stodolní 9">Ostrava, Stodolní 9</option>
+              <option value="Olomouc, Dolní náměstí 3">Olomouc, Dolní náměstí 3</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="ride-date">Den</label>
+              <input type="date" id="ride-date" required aria-describedby="ride-date-err">
+            </div>
+            <div class="field">
+              <label for="ride-time">Čas</label>
+              <select id="ride-time">
+                <option>9:00</option><option>11:00</option><option>14:00</option><option selected>16:30</option>
+              </select>
+            </div>
+          </div>
+          <p class="err" id="ride-date-err" hidden></p>
+          <button class="btn btn-quiet btn-wide" type="submit">Rezervovat zkušební jízdu</button>
+          <p class="ride-done" id="ride-done" role="status" hidden></p>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+</body>
+</html>
