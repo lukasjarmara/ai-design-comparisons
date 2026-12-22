@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c4122f">
+<title>AI design comparisons</title>
+<meta name="description" content="The same design briefs built by Claude, GPT and Gemini models, side by side and usable.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c9cac9'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='8' fill='none' stroke='%23c4122f' stroke-width='3.5' transform='rotate(-8 16 16)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="viewer/style.css">
+</head>
+<body>
+<div id="index">
+  <header class="top">
+    <h1>Same brief, <br>different models</h1>
+    <a class="github" href="https://github.com/lukasjarmara/ai-design-comparisons" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+    <div id="filter" role="radiogroup" aria-label="Model"></div>
+  </header>
+  <main id="briefs"></main>
+</div>
+
+<div id="compare" hidden>
+  <form class="bar" autocomplete="off">
+    <a class="button back" href="#" aria-label="All briefs"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+    <select name="brief" aria-label="Brief"></select>
+    <details class="picker">
+      <summary><span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="panel"></div>
+    </details>
+    <a class="grow button" id="brieflink" target="_blank">Read the brief</a>
+    <label class="check"><input type="checkbox" name="blind">Hide names</label>
+    <label class="check"><input type="checkbox" name="sync" checked>Scroll together</label>
+    <div class="seg" role="radiogroup" aria-label="Screen size">
+      <label><input type="radio" name="size" value="desktop" checked>Desktop</label>
+      <label><input type="radio" name="size" value="mobile">Mobile</label>
+    </div>
+  </form>
+  <main class="stage"></main>
+</div>
+<script src="viewer/data.js"></script>
+<script src="viewer/app.js"></script>
+</body>
+</html>

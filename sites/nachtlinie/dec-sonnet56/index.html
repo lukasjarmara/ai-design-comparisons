@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachtlinie: overnight sleeper trains from the Alps to the Adriatic</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111d4f'/%3E%3Cpath d='M21 6a10 10 0 1 0 5 16A11 11 0 0 1 21 6Z' fill='%23ffd43a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#111d4f; --night-2:#1c2c6e; --ink:#111a3a; --muted:#4d577a;
+  --linen:#eef1f8; --sheet:#fff; --line:#cdd4e8; --cobalt:#2a45b5; --cobalt-soft:#e2e7fb;
+  --yellow:#ffd43a; --yellow-deep:#e9b800; --alert:#a5271b;
+  --font:'Archivo','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding:16px 0 110px}
+body{font-family:var(--font);color:var(--ink);background:var(--linen);font-size:16px;line-height:1.45;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+::selection{background:var(--yellow);color:var(--ink)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.sky :focus-visible,header :focus-visible{outline-color:var(--yellow)}
+input,select{accent-color:var(--cobalt);caret-color:var(--cobalt)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:32px}
+h1,h2,h3{font-stretch:112%;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:1.75rem;font-weight:750;margin-bottom:16px}
+
+/* night band */
+.sky{background:var(--night);color:#fff;padding-bottom:88px}
+header.wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:125%;font-size:1.15rem}
+.brand svg{width:28px;height:28px}
+.lines{display:flex;gap:4px;background:#ffffff14;border-radius:999px;padding:4px}
+.lines button{border:0;background:none;color:#fff;border-radius:999px;padding:8px 18px;font-weight:600;white-space:nowrap}
+.lines button:hover{background:#ffffff1c}
+.lines button[aria-checked="true"]{background:#fff;color:var(--night)}
+.lines b{font-weight:800;margin-right:8px}
+.titlerow{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:8px;flex-wrap:wrap}
+h1{font-size:clamp(2rem,4.6vw,3.75rem);font-weight:800;font-stretch:118%}
+.swap{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #ffffff66;background:none;color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;margin-top:12px}
+.swap:hover{border-color:var(--yellow);color:var(--yellow)}
+.swap svg{width:18px;height:18px}
+.times{display:flex;gap:32px;align-items:flex-end}
+.times div{display:flex;flex-direction:column}
+.times strong{font-size:2.25rem;font-weight:700;font-stretch:88%;line-height:1}
+.times span{color:#c6cdf0;font-size:.875rem;margin-top:6px}
+.chart{position:relative;margin-top:8px}
+.chart svg{display:block;width:100%;overflow:visible}
+.scrub{display:flex;align-items:center;gap:20px}
+.scrub input{flex:1;accent-color:var(--yellow);min-width:0;height:28px}
+.scrub output{width:370px;flex:none;font-size:.95rem;color:#dfe4ff}
+.scrub output b{color:var(--yellow);font-size:1.1rem;margin-right:8px}
+
+/* date + travelers */
+.picker{background:var(--sheet);border-radius:16px;margin-top:-68px;position:relative;box-shadow:0 14px 36px -18px #0b12364d;display:grid;grid-template-columns:minmax(0,1fr) auto}
+.dates{display:flex;overflow-x:auto;padding:10px;gap:4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.date{flex:1 0 88px;border:1.5px solid transparent;border-radius:10px;background:none;padding:8px 6px;text-align:center;line-height:1.3}
+.date:hover{background:var(--linen)}
+.date span{display:block;font-size:.8rem;color:var(--muted)}
+.date b{display:block;font-size:1rem}
+.date em{display:block;font-style:normal;font-weight:700;font-size:1.15rem;margin:2px 0}
+.date small{display:block;font-size:.72rem;font-weight:600}
+.s0 small{color:#14684a}.s1 small{color:var(--cobalt)}.s2 small{color:#8a5300}.s3 small{color:var(--alert)}
+.date[aria-checked="true"]{background:var(--night);color:#fff}
+.date[aria-checked="true"] *{color:#fff}
+.date[aria-checked="true"] em{color:var(--yellow)}
+.pax{border-left:1px solid var(--line);padding:14px 20px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.step{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.step>span{font-weight:600;font-size:.9rem;line-height:1.2}
+.step small{display:block;font-weight:400;color:var(--muted)}
+.stepper{display:flex;align-items:center;gap:4px}
+.stepper button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:1.15rem;line-height:1}
+.stepper button:hover:not(:disabled){border-color:var(--cobalt);color:var(--cobalt)}
+.stepper button:disabled{opacity:.35;cursor:not-allowed}
+.stepper output{width:26px;text-align:center;font-weight:700}
+
+/* booking */
+.booking{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;padding-top:48px;padding-bottom:64px;align-items:start}
+.booking>form{min-width:0}
+section+section{margin-top:56px}
+.tiers{border-top:1px solid var(--line)}
+.tier{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:18px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 12px}
+.tier:hover{background:#ffffff99}
+.tier .car{border:2px solid var(--ink);border-radius:8px;text-align:center;font-weight:800;font-size:1.35rem;padding:6px 0;line-height:1;font-stretch:90%}
+.tier h3{font-size:1.05rem;font-weight:750}
+.tier p{font-size:.875rem;color:var(--muted);max-width:62ch}
+.tier .price{text-align:right;line-height:1.2}
+.tier .price b{display:block;font-size:1.35rem}
+.tier .price span{font-size:.8rem;color:var(--muted)}
+.tier[aria-checked="true"]{background:#fff;box-shadow:inset 0 0 0 2px var(--cobalt);border-radius:10px}
+.tier[aria-checked="true"] .car{background:var(--yellow);border-color:var(--yellow)}
+.coach{background:var(--sheet);border-radius:16px;padding:20px;margin-top:20px}
+.coachhead{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;align-items:baseline;margin-bottom:12px}
+.coachhead h3{font-size:1.15rem}
+.need{font-weight:650;color:var(--cobalt)}
+.need.done{color:#14684a}.need.short{color:var(--alert)}
+.ladies{display:flex;gap:10px;align-items:center;font-size:.9rem;margin-bottom:12px}
+.ladies input{width:18px;height:18px}
+#plan svg{display:block;width:100%;height:auto;margin:0 auto}
+.unit{cursor:pointer;outline:none}
+.unit .box{fill:#fff;stroke:var(--cobalt);stroke-width:1.5}
+.unit:hover .box{fill:var(--cobalt-soft)}
+.unit:focus-visible .box{stroke:var(--ink);stroke-width:4}
+.unit text{fill:var(--ink);font-size:13px;font-weight:700;text-anchor:middle;pointer-events:none}
+.unit text.sub{font-size:11px;font-weight:500}
+.unit .detail{fill:none;stroke:#8d99c4;stroke-width:1.2;pointer-events:none}
+.unit.upper .inner{fill:none;stroke:var(--cobalt);stroke-dasharray:3 3;opacity:.6;pointer-events:none}
+.unit.on .box{fill:var(--yellow);stroke:var(--ink);stroke-width:2.5}
+.unit.off{cursor:not-allowed}
+.unit.off .box{fill:url(#hatch);stroke:#a3abc6}
+.unit.off text{fill:#5a6280}
+.unit.locked{cursor:not-allowed}
+.unit.locked .box{stroke:#a3abc6;stroke-dasharray:5 4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:.82rem;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:7px}
+.key{width:18px;height:14px;border-radius:3px;border:1.5px solid var(--cobalt);background:#fff;flex:none}
+.key.sel{background:var(--yellow);border-color:var(--ink)}
+.key.occ{border-color:#a3abc6;background:repeating-linear-gradient(45deg,#dfe3ef 0 3px,#aab2cc 3px 5px)}
+.key.up{border-style:dashed}
+.key.acc{background:#17603f;border-color:#17603f}
+.key.quiet{background:#e6e0fa;border-color:#e6e0fa}
+.inspect{margin-top:14px;background:var(--linen);border-radius:10px;padding:12px 14px;font-size:.9rem;min-height:66px}
+.bed{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:.9rem;border:0}
+.bed legend{float:left;font-weight:650;margin-right:16px}
+
+.extras{border-top:1px solid var(--line)}
+.extra{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 12px;border-bottom:1px solid var(--line)}
+.extra b{display:block;font-weight:700}
+.extra p{font-size:.875rem;color:var(--muted)}
+.extra .why{color:var(--alert)}
+.extra .end{display:flex;gap:16px;align-items:center;flex:none;font-weight:700}
+.extra input[type=checkbox]{width:22px;height:22px}
+.extra.disabled b{color:var(--muted)}
+
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-weight:650;font-size:.9rem}
+.field input,.field select{border:1.5px solid #9aa4c6;border-radius:8px;background:#fff;padding:11px 12px;width:100%;min-height:46px}
+.field [aria-invalid="true"]{border-color:var(--alert);background:#fff6f5}
+.err{color:var(--alert);font-size:.85rem;font-weight:600}
+.sample{border:1.5px solid var(--cobalt);background:none;color:var(--cobalt);border-radius:999px;padding:8px 16px;font-weight:650}
+.sample:hover{background:var(--cobalt-soft)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head h2{margin:0}
+
+aside{position:sticky;top:20px;background:var(--night);color:#fff;border-radius:16px;padding:22px}
+aside h2{font-size:1.2rem;margin:0}
+aside .when{color:#c6cdf0;font-size:.9rem;margin:4px 0 14px}
+dl.cost>div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid #ffffff24;font-size:.9rem}
+dl.cost dd{font-weight:700;white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--yellow);padding-top:10px;margin:6px 0 14px}
+.total b{font-size:2rem;font-stretch:90%}
+.pay{width:100%;border:0;background:var(--yellow);color:var(--ink);border-radius:10px;padding:14px;font-weight:800;font-size:1.02rem}
+.pay:hover{background:var(--yellow-deep)}
+aside .pay:focus-visible{outline-color:#fff}
+.todo{font-size:.85rem;margin-top:10px;color:#dfe4ff}
+.bar{display:none}
+
+/* ticket */
+#ticket{padding-top:40px;padding-bottom:64px}
+#ticket h1{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:24px}
+.pass{display:grid;grid-template-columns:minmax(0,1fr) 300px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px -22px #0b123666}
+.pass .top{background:var(--yellow);grid-column:1/-1;padding:16px 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;font-weight:800}
+.pass .main{padding:28px}
+.journey{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+.journey strong{display:block;font-size:2.8rem;line-height:1;font-stretch:88%}
+.journey span{display:block;font-weight:650;margin-top:6px}
+.journey i{border-top:2px dashed var(--line);text-align:center;font-style:normal;font-size:.85rem;color:var(--muted);padding-top:6px}
+.journey>div:last-child{text-align:right}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+.facts dt{font-size:.82rem;color:var(--muted)}
+.facts dd{font-weight:750;overflow-wrap:anywhere}
+.stub{border-left:2px dashed var(--line);padding:28px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.stub svg{width:100%;height:110px}
+.stub b{font-size:1.5rem}
+.stub em{font-style:normal;color:var(--muted);font-size:.9rem}
+.actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.actions button{border-radius:10px;padding:13px 22px;font-weight:750;border:1.5px solid var(--night);background:none}
+.actions button.primary{background:var(--night);color:#fff}
+
+@media (max-width:1100px){
+  .booking{grid-template-columns:minmax(0,1fr)}
+  aside{position:static}
+  .picker{grid-template-columns:minmax(0,1fr)}
+  .pax{border-left:0;border-top:1px solid var(--line);flex-direction:row;gap:40px;justify-content:flex-start}
+  .bar{display:flex;position:fixed;inset:auto 0 0;z-index:5;background:var(--night);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -8px 24px -12px #0006}
+  .bar b{font-size:1.4rem;display:block;line-height:1.1}
+  .bar small{color:#c6cdf0}
+  .bar .pay{width:auto;padding:12px 18px;font-size:.95rem}
+  body.ticketed .bar{display:none}
+  body{padding-bottom:76px}
+}
+@media (max-width:760px){
+  .wrap{padding-inline:16px}
+  header.wrap{flex-wrap:wrap;padding-top:12px;padding-bottom:8px;gap:10px}
+  .lines{width:100%;border-radius:12px}
+  .lines button{flex:1;padding:6px 2px;border-radius:9px;font-size:.78rem;white-space:normal;line-height:1.25}
+  .lines b{display:block;margin:0;font-size:.95rem}
+  .titlerow{gap:12px;margin-top:4px}
+  h1{font-size:1.85rem}
+  .swap{margin-top:8px;padding:6px 14px;font-size:.9rem}
+  .times{gap:0;justify-content:space-between;width:100%}
+  .times strong{font-size:1.6rem}
+  .times span{font-size:.75rem}
+  .scrub{flex-direction:column-reverse;gap:4px;align-items:stretch}
+  .scrub input{flex:none}
+  .scrub output{width:auto;font-size:.85rem;min-height:40px}
+  .sky{padding-bottom:80px}
+  .picker{margin-top:-64px}
+  .pax{flex-direction:column;gap:10px}
+  .tier{grid-template-columns:48px minmax(0,1fr);gap:4px 12px;padding:14px 8px}
+  .tier .car{font-size:1.1rem}
+  .tier .price{grid-column:2;text-align:left;display:flex;gap:8px;align-items:baseline}
+  .coach{padding:14px 10px}
+  #plan svg{max-width:360px}
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .pass{grid-template-columns:minmax(0,1fr)}
+  .pass .main,.pass .top{padding-left:18px;padding-right:18px}
+  .stub{border-left:0;border-top:2px dashed var(--line)}
+  .journey{gap:10px}
+  .journey strong{font-size:2rem}
+  .journey span{font-size:.85rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.sky,.bar,.actions{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky">
+  <header class="wrap">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 4a12 12 0 1 0 8 19A13 13 0 0 1 20 4Z" fill="#ffd43a"/></svg>Nachtlinie</div>
+    <div class="lines" role="radiogroup" aria-label="Line" id="lines"></div>
+  </header>
+  <div class="wrap">
+    <div class="titlerow">
+      <div>
+        <h1 id="title"></h1>
+        <button class="swap" id="swap" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>Reverse direction</button>
+      </div>
+      <div class="times" id="times"></div>
+    </div>
+    <div class="chart" id="chart"></div>
+    <div class="scrub">
+      <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Time during the night">
+      <output id="where" for="scrub"></output>
+    </div>
+  </div>
+</div>
+
+<main>
+<div id="book">
+  <div class="wrap">
+    <div class="picker">
+      <div class="dates" role="radiogroup" aria-label="Departure date" id="dates"></div>
+      <div class="pax" role="group" aria-label="Travelers">
+        <div class="step"><span>Adults</span><div class="stepper"><button type="button" data-pax="adults" data-d="-1" aria-label="One adult fewer">−</button><output id="adults"></output><button type="button" data-pax="adults" data-d="1" aria-label="One adult more">+</button></div></div>
+        <div class="step"><span>Under 26<small>20% off the fare</small></span><div class="stepper"><button type="button" data-pax="youth" data-d="-1" aria-label="One under-26 fewer">−</button><output id="youth"></output><button type="button" data-pax="youth" data-d="1" aria-label="One under-26 more">+</button></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap booking">
+    <form id="form" novalidate>
+      <section aria-labelledby="h-sleep">
+        <h2 id="h-sleep">Where you sleep</h2>
+        <div class="tiers" role="radiogroup" aria-labelledby="h-sleep" id="tiers"></div>
+        <div class="coach" id="coach">
+          <div class="coachhead"><h3 id="coachname"></h3><p class="need" id="need" aria-live="polite"></p></div>
+          <label class="ladies" id="ladieswrap"><input type="checkbox" id="ladies">Ladies-only compartment (every traveler in this booking is a woman)</label>
+          <div id="plan"></div>
+          <div class="legend" id="legend"></div>
+          <p class="inspect" id="inspect"></p>
+          <fieldset class="bed" id="bed"><legend>Suite beds</legend><label><input type="radio" name="bed" value="Double bed" checked> Double</label><label><input type="radio" name="bed" value="Twin beds"> Twin</label></fieldset>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-extra">
+        <h2 id="h-extra">Extras</h2>
+        <div class="extras" id="extras">
+          <div class="extra"><div><b id="x-bf">Alpine breakfast tray</b><p id="bfnote">Croissant, alpine cheese, jam, espresso or tea, 45 minutes before arrival. €14 per traveler.</p></div><div class="end"><span id="bfprice"></span><input type="checkbox" id="breakfast" aria-labelledby="x-bf"></div></div>
+          <div class="extra"><div><b>Bicycle hook</b><p>Car 20 vestibule rack. €16 per bike, up to 2.</p></div><div class="end"><div class="stepper"><button type="button" data-bike="-1" aria-label="One bike fewer">−</button><output id="bikes" aria-label="Bikes"></output><button type="button" data-bike="1" aria-label="One bike more">+</button></div></div></div>
+          <div class="extra"><div><b id="x-flex">Flexible cancellation</b><p>Full refund up to 6 hours before departure. €12 per booking.</p></div><div class="end"><input type="checkbox" id="flex" aria-labelledby="x-flex"></div></div>
+          <div class="extra" id="petrow"><div><b id="x-pet">Pet cabin pass</b><p>Your pet rides in your cabin. €22 per booking.</p><p class="why" id="petwhy">Needs a private sleeper or suite; pets can’t share open cars or couchettes.</p></div><div class="end"><input type="checkbox" id="pet" aria-labelledby="x-pet" aria-describedby="petwhy"></div></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-who">
+        <div class="head"><h2 id="h-who">Travelers</h2><button type="button" class="sample" id="sample">Fill sample traveler</button></div>
+        <div class="fields">
+          <div class="fields" id="names" style="grid-column:1/-1"></div>
+          <div class="field" style="grid-column:1/-1"><label for="email">Email for your ticket</label><input id="email" type="email" autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email" hidden></span></div>
+          <div class="field"><label for="wake">Wake-up call</label><select id="wake" aria-describedby="e-wake"></select><span class="err" id="e-wake" hidden></span></div>
+          <div class="field"><label for="drink">Morning drink</label><select id="drink" aria-describedby="e-drink"><option value="">Choose a drink</option><option>Espresso</option><option>Black tea</option><option>Herbal tea</option><option>Hot chocolate</option></select><span class="err" id="e-drink" hidden></span></div>
+        </div>
+      </section>
+    </form>
+
+    <aside aria-labelledby="h-sum">
+      <h2 id="h-sum"></h2>
+      <p class="when" id="sumwhen"></p>
+      <dl class="cost" id="cost"></dl>
+      <div class="total"><span>Total</span><b id="total"></b></div>
+      <button class="pay" type="submit" form="form" id="pay"></button>
+      <p class="todo" id="todo"></p>
+    </aside>
+  </div>
+  <div class="bar"><div><b id="bartotal"></b><small id="barnote"></small></div><button class="pay" type="submit" form="form" id="barpay"></button></div>
+</div>
+
+<div class="wrap" id="ticket" hidden></div>
+</main>
+<div class="sr" role="status" aria-live="polite" id="live"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const hm = s => { const [h,m] = s.split(':').map(Number); return (h < 12 ? h + 24 : h) * 60 + m; };
+const clock = t => `${String(Math.floor(t/60)%24).padStart(2,'0')}:${String(Math.round(t)%60).padStart(2,'0')}`;
+const next = t => t >= 1440 ? ' +1' : '';
+const euro = n => (n < 0 ? '−€' : '€') + Math.abs(n).toFixed(Number.isInteger(n) ? 0 : 2);
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* [time, station, altitude m, note, label (0 = terrain only)] */
+const LINES = [
+  {id:'NL 14', from:'Munich', to:'Trieste', km:594, fares:[54,89,158,235], rdep:'21:06',
+   ends:[{plat:11,board:33},{plat:4,board:30}],
+   stops:[['21:18','Munich Hbf',520],['23:04','Innsbruck Hbf',574],['23:46','Brenner Pass',1371,'Alpine crest and border. No boarding.'],['01:12','Bolzano / Bozen',262,'Quiet hours'],['02:58','Verona Porta Nuova',59],['05:45','Karst plateau',330,'Sunrise over the Karst'],['06:42','Trieste Centrale',3]]},
+  {id:'NL 22', from:'Zurich', to:'Venice', km:468, fares:[59,96,172,255], rdep:'21:50',
+   ends:[{plat:8,board:30},{plat:2,board:30}],
+   stops:[['21:40','Zurich HB',408],['22:24','Arth-Goldau',510],['23:20','Gotthard Base Tunnel',550,'',0],['00:18','Lugano',335,'South of the Gotthard Base Tunnel'],['01:35','Milan Rogoredo',105],['05:10','Padua',14,'Dawn coffee service'],['06:05','Venice Santa Lucia',2]]},
+  {id:'NL 08', from:'Vienna', to:'Trieste', km:492, rdep:'21:02', fares:[49,82,146,220],
+   ends:[{plat:7,board:30},{plat:2,board:30}],
+   stops:[['20:55','Vienna Hbf',190],['22:18','Semmering',895,'895 m viaduct crossing'],['23:44','Graz Hbf',365],['00:52','Maribor',275,'Border crossing'],['03:15','Ljubljana',298],['04:50','Karst',520,'',0],['06:28','Trieste Centrale',3]]}
+];
+const TIERS = [
+  {car:20, name:'Reclining seat', short:'Seat', unit:'seat', per:'per person', desc:'125° recline, footrest, reading lamp, USB-C and power, shared luggage rack.'},
+  {car:21, name:'4-berth couchette', short:'Couchette', unit:'berth', per:'per person', desc:'Lockable compartment, fresh linen and blanket, fold-down table, an outlet at every berth.'},
+  {car:22, name:'Private sleeper', short:'Private sleeper', unit:'cabin', per:'per cabin, 1–2 people', desc:'Lockable cabin with a real mattress, washbasin, climate dial and wake-up espresso.'},
+  {car:23, name:'Panorama suite', short:'Panorama suite', unit:'suite', per:'per suite, 1–2 people', desc:'Own shower and WC, full-height window, double or twin beds, aperitif and full breakfast included.'}
+];
+const STATUS = [['Quiet night',.86,.18],['Available',1,.38],['Few berths',1.16,.64],['Almost full',1.32,.86]];
+
+const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822519); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
+
+const DAYS = (() => { const n = new Date(); return Array.from({length:10}, (_,i) => new Date(n.getFullYear(), n.getMonth(), n.getDate()+i)); })();
+const fmt = (d, o) => d.toLocaleDateString('en-GB', o);
+
+const fresh = () => ({line:0, rev:false, day:1, adults:1, youth:0, tier:1, picks:[[],[],[],[]], ladies:false, bikes:0, breakfast:false, flex:false, pet:false, ref:null});
+let S = fresh(), tried = false;
+
+function trip(line = S.line, rev = S.rev) {
+  const L = LINES[line];
+  let stops = L.stops.map(([t,name,alt,note='',label=1]) => ({t:hm(t),name,alt,note,label:!!label}));
+  if (rev) {
+    const end = stops.at(-1).t, dep = hm(L.rdep);
+    stops = stops.map(s => ({...s, t:dep + end - s.t, note:/Sunrise|coffee/.test(s.note) ? '' : s.note})).reverse();
+  }
+  const o = L.ends[rev?1:0], d = L.ends[rev?0:1];
+  return {L, stops, dep:stops[0].t, arr:stops.at(-1).t, from:rev?L.to:L.from, to:rev?L.from:L.to, plat:o.plat, board:stops[0].t - o.board, arrPlat:d.plat};
+}
+const key = () => `${LINES[S.line].id}|${S.rev}|${DAYS[S.day].toDateString()}`;
+function status(day) {
+  const d = DAYS[day], weekend = d.getDay() === 5 || d.getDay() === 6;
+  return Math.min(3, Math.floor(hash(`${S.line}|${S.rev}|${d.toDateString()}`) * 3.4 + (weekend ? 1 : 0)));
+}
+const fare = (tier = S.tier, day = S.day) => Math.round(LINES[S.line].fares[tier] * STATUS[status(day)][1]);
+const pax = () => S.adults + S.youth;
+const need = (tier = S.tier) => tier < 2 ? pax() : Math.ceil(pax()/2);
+
+/* units of the car for the chosen night */
+function units(tier = S.tier) {
+  const out = [], ratio = STATUS[status(S.day)][2];
+  if (tier === 0) for (let row = 0; row < 12; row++) for (let c = 0; c < 3; c++) {
+    const n = row*3 + c + 1, table = row === 3 || row === 4;
+    out.push({id:String(n).padStart(2,'0'), row, c, window:c !== 1, solo:c === 2, table, quiet:row >= 8});
+  }
+  if (tier === 1) for (let k = 1; k <= 6; k++) for (let b = 1; b <= 4; b++)
+    out.push({id:`${k}${b}`, comp:k, b, upper:b % 2 === 0, access:k === 1 && b === 1, ladies:k === 4 || k === 5, quiet:k >= 5});
+  if (tier === 2) for (let k = 1; k <= 6; k++) out.push({id:`S${k}`, i:k-1, access:k === 1, quiet:k >= 5});
+  if (tier === 3) for (let k = 1; k <= 3; k++) out.push({id:`P${k}`, i:k-1});
+  out.forEach(u => u.occ = hash(`${key()}|${tier}|${u.id}`) < ratio);
+  if (tier > 1 && out.every(u => u.occ)) out[1].occ = false;
+  return out;
+}
+const lockedReason = u => S.tier !== 1 ? '' : u.ladies && !S.ladies ? 'Ladies-only compartment. Tick the box above to book it.' : !u.ladies && S.ladies ? 'Not a ladies-only compartment. Untick the box above to book it.' : '';
+
+function describe(u) {
+  const t = TIERS[S.tier];
+  const bits = [];
+  if (S.tier === 0) bits.push(`Seat ${u.id}`, u.solo ? 'solo window seat' : u.window ? 'window' : 'aisle', u.table ? 'at a table' : '', u.quiet ? 'quiet zone' : '');
+  if (S.tier === 1) bits.push(`Berth ${u.id}, compartment C${u.comp}`, u.upper ? 'upper bunk (ladder)' : 'lower bunk', u.access ? 'step-free accessible' : '', u.ladies ? 'ladies only' : '', u.quiet ? 'quiet zone' : '');
+  if (S.tier === 2) bits.push(`Cabin ${u.id}`, 'window side, door to corridor', u.access ? 'step-free accessible' : '', u.quiet ? 'quiet zone' : '');
+  if (S.tier === 3) bits.push(`Suite ${u.id}`, 'full-height window, shower and WC');
+  const state = u.occ ? 'Occupied' : S.picks[S.tier].includes(u.id) ? 'Selected' : lockedReason(u) || `Available, ${euro(fare())} ${t.per.split(',')[0]}`;
+  return `${bits.filter(Boolean).join(', ')}. ${state}.`;
+}
+
+/* floorplan: u runs along the coach, v across it (window at v=0). Narrow screens swap the axes. */
+function drawPlan() {
+  const vert = matchMedia('(max-width:760px)').matches;
+  const U = [610, 660, 690, 660][S.tier], V = vert ? 300 : 250;
+  const P = 22;
+  const r = (u,v,du,dv) => vert ? {x:v*1.2+4,y:u+P,w:dv*1.2,h:du} : {x:u+P,y:v+4,w:du,h:dv};
+  const rect = (b, cls, rx = 6, extra = '') => `<rect class="${cls}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${rx}" ${extra}/>`;
+  const txt = (x,y,s,cls='',style='') => `<text class="${cls}" x="${x}" y="${y}" ${style}>${s}</text>`;
+  const note = (u,v,s) => { const b = r(u,v,0,0); return txt(b.x, b.y, s, '', 'text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#4d577a"' + (vert ? ` transform="rotate(-90 ${b.x} ${b.y})"` : '')); };
+  const quietZone = (u,du) => { const b = r(u,14,du,208); return rect(b,'',8,'fill="#e6e0fa"'); };
+  const list = units();
+  let bg = '', g = '';
+  const unit = (u, box, labels, extra = '') => {
+    const on = S.picks[S.tier].includes(u.id), locked = !u.occ && lockedReason(u);
+    const cx = box.x + box.w/2, cy = box.y + box.h/2;
+    const lines = on ? [labels[0], S.tier ? '✓ yours' : 'yours'] : u.occ ? [labels[0], 'taken'] : labels;
+    const t = lines.filter(Boolean);
+    g += `<g class="unit${on?' on':''}${u.occ?' off':''}${locked?' locked':''}${u.upper?' upper':''}" role="button" tabindex="0" data-id="${u.id}" aria-pressed="${on}" aria-disabled="${!!(u.occ||locked)}" aria-label="${describe(u)}">`
+      + rect(box,'box')
+      + (u.upper ? rect({x:box.x+4,y:box.y+4,w:box.w-8,h:box.h-8},'inner',4) : '')
+      + extra
+      + t.map((s,i) => txt(cx, cy + 4.5 + (i - (t.length-1)/2)*14, s, i ? 'sub' : '')).join('')
+      + (u.access ? `<circle cx="${box.x+box.w-8}" cy="${box.y+8}" r="6" fill="#17603f"/><path d="M${box.x+box.w-11} ${box.y+8}h6M${box.x+box.w-8} ${box.y+5}v6" stroke="#fff" stroke-width="1.5"/>` : '')
+      + `</g>`;
+  };
+
+  if (S.tier === 0) {
+    bg += quietZone(8*50+6, 4*50);
+    for (const u of list) {
+      const uu = 12 + u.row*50, v = [22, 72, 170][u.c];
+      unit(u, r(uu, v, 42, 46), [u.id, ''], '');
+    }
+    for (const row of [3]) { for (const v of [30,178]) bg += rect(r(12+row*50+42, v, 8, v === 30 ? 80 : 30),'',2,'fill="#8d99c4"'); }
+    bg += note(3*50+58, 143, 'Table') + note(10*50+6, 143, 'Quiet zone') + note(60, 143, 'Aisle');
+  }
+  if (S.tier === 1) {
+    bg += quietZone(4*108+6, 216);
+    for (let k = 0; k < 6; k++) {
+      const u0 = 8 + k*108;
+      bg += rect(r(u0, 14, 102, 180),'',8,'fill="none" stroke="#8d99c4" stroke-width="1.5"');
+      bg += note(u0+51, 207, `C${k+1}${k === 3 || k === 4 ? ', ladies' : ''}`);
+    }
+    for (const u of list) {
+      const u0 = 8 + (u.comp-1)*108;
+      unit(u, r(u0 + (u.b < 3 ? 4 : 53), u.upper ? 106 : 22, 45, 80), [u.id, u.upper ? 'upper' : 'lower']);
+    }
+  }
+  if (S.tier === 2) {
+    bg += quietZone(4*112+10, 224);
+    for (const u of list) {
+      const b = r(10 + u.i*112, 18, 104, 180);
+      const bed = r(15 + u.i*112, 28, 22, 104), basin = r(78 + u.i*112, 32, 24, 24);
+      unit(u, b, [u.id, u.access ? 'step-free' : u.quiet ? 'quiet' : ''], rect(bed,'detail',5) + rect(r(17+u.i*112,32,18,16),'detail',3) + rect(basin,'detail',12));
+    }
+  }
+  if (S.tier === 3) {
+    for (const u of list) {
+      const u0 = 10 + u.i*218;
+      unit(u, r(u0, 18, 208, 180), [u.id, 'suite'], rect(r(u0+10,28,62,106),'detail',5) + rect(r(u0+142,126,56,62),'detail',4) + rect(r(u0+158,142,20,20),'detail',10));
+      bg += note(u0+170, 115, 'Shower, WC');
+    }
+  }
+  const W = vert ? V*1.2+8 : U + P*2, H = vert ? U + P*2 : V + 8;
+  const shell = rect(r(0,4,U,240),'',26,'fill="none" stroke="#111a3a" stroke-width="2.5"');
+  const windows = Array.from({length:Math.floor((U-40)/54)}, (_,i) => rect(r(24+i*54,1,34,6),'',3,'fill="#2a45b5"')).join('');
+  const corridor = S.tier ? note(U/2, 228, 'Corridor side') : '';
+  const lab = note(-11, 12, 'W') ;
+  $('plan').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Car ${TIERS[S.tier].car} floor plan. Windows run along ${vert?'the left':'the top'} side."><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#e4e7f1"/><rect width="2.5" height="7" fill="#c3c9dd"/></pattern></defs>${bg}${shell}${windows}${g}${corridor}</svg>`;
+  const k = (c, s) => `<span><i class="key ${c}"></i>${s}</span>`;
+  $('legend').innerHTML = k('','Available') + k('sel','Your choice') + k('occ','Occupied')
+    + (S.tier === 1 ? k('','Lower: solid') + k('up','Upper: inner dashes') + k('acc','Step-free') : '')
+    + (S.tier === 2 ? k('acc','Step-free') : '') + (S.tier < 3 ? k('quiet','Quiet zone') : '')
+    + `<span><i class="key" style="background:#2a45b5;height:5px"></i>Windows ${vert?'(left side)':'(top side)'}</span>`;
+}
+
+/* drop selections that no longer fit */
+function reconcile() {
+  S.picks = S.picks.map((p, tier) => {
+    const ok = units(tier).filter(u => !u.occ && !(tier === 1 && u.ladies !== S.ladies)).map(u => u.id);
+    return p.filter(id => ok.includes(id)).slice(-need(tier));
+  });
+  if (S.tier < 2) S.pet = false;
+}
+
+function price() {
+  const t = TIERS[S.tier], n = need(), f = fare(), base = f * n, rows = [];
+  const list = S.picks[S.tier];
+  rows.push([`${n} × ${t.short.toLowerCase()}${list.length ? ' ' + [...list].sort().join(', ') : ''}`, base]);
+  if (S.youth) rows.push([`Under-26 discount (${S.youth})`, -Math.round(base * .2 * S.youth / pax() * 100)/100]);
+  if (S.tier === 3) rows.push(['Breakfast, included', 0]);
+  else if (S.breakfast) rows.push([`Breakfast × ${pax()}`, 14*pax()]);
+  if (S.bikes) rows.push([`Bicycle hook × ${S.bikes}`, 16*S.bikes]);
+  if (S.flex) rows.push(['Flexible cancellation', 12]);
+  if (S.pet) rows.push(['Pet cabin pass', 22]);
+  return {rows, total:Math.round(rows.reduce((a,r) => a + r[1], 0)*100)/100};
+}
+
+function shortage() {
+  const free = units().filter(u => !u.occ && !lockedReason(u)).length, n = need();
+  return free < n ? `Only ${free} ${TIERS[S.tier].unit}${free === 1 ? '' : 's'} free here tonight, you need ${n}. Pick another car or date.` : '';
+}
+
+/* ---------- night chart ---------- */
+let scrubT = null;
+function drawChart() {
+  const tr = trip(), box = $('chart'), W = box.clientWidth, narrow = W < 700;
+  if (!W) return;
+  const H = narrow ? 170 : Math.max(250, Math.min(330, innerHeight * .36));
+  const pad = narrow ? 8 : 20, base = H - 26, top = narrow ? 30 : 104;
+  const x = t => pad + (t - tr.dep) / (tr.arr - tr.dep) * (W - 2*pad);
+  const y = a => base - 8 - a / 1400 * (base - 8 - top);
+  const P = tr.stops.map(s => [x(s.t), y(s.alt)]);
+  /* smooth ridge, monotone between surveyed points */
+  let d = `M${P[0]}`;
+  for (let i = 1; i < P.length; i++) { const m = (P[i-1][0] + P[i][0]) / 2; d += `C${m},${P[i-1][1]} ${m},${P[i][1]} ${P[i]}`; }
+  /* sky follows the clock */
+  const sky = [['20:30','#55509a'],['22:00','#27357c'],['00:00','#111d4f'],['03:30','#14215a'],['05:10','#3b3f8c'],['06:00','#8a5f9e'],['06:35','#e9806f'],['07:00','#ffc15e']];
+  const span = tr.arr - tr.dep;
+  const stops = sky.map(([t,c]) => `<stop offset="${Math.max(0,Math.min(1,(hm(t)-tr.dep)/span))}" stop-color="${c}"/>`).join('');
+  let stars = '';
+  for (let i = 0; i < (narrow ? 50 : 150); i++) {
+    const sx = hash('x'+i) * W, t = tr.dep + sx/W*span;
+    if (t < hm('22:00') || t > hm('05:00')) continue;
+    stars += `<circle cx="${sx}" cy="${8 + hash('y'+i)*(H*.62)}" r="${.5 + hash('r'+i)}" fill="#fff" opacity="${.25 + hash('o'+i)*.55}"/>`;
+  }
+  let marks = '', lab = 0;
+  tr.stops.forEach((s,i) => {
+    if (!s.label) return;
+    const [px,py] = P[i], first = i === 0, last = i === tr.stops.length-1;
+    marks += `<circle cx="${px}" cy="${py}" r="4.5" fill="#fff" stroke="#111d4f" stroke-width="2"/>`;
+    if (narrow) return;
+    const ly = 22 + (lab++ % 2) * 40, anchor = first ? 'start' : last ? 'end' : 'middle';
+    marks += `<path d="M${px} ${ly+22}V${py-7}" stroke="#fff" stroke-opacity=".3"/>`
+      + `<text x="${px}" y="${ly}" text-anchor="${anchor}" fill="#fff" font-size="16" font-weight="750">${clock(s.t)}${next(s.t)}</text>`
+      + `<text x="${px}" y="${ly+16}" text-anchor="${anchor}" fill="#dfe4ff" font-size="12.5">${s.name}${s.alt > 800 ? `, ${s.alt.toLocaleString('en')} m` : ''}</text>`;
+  });
+  let ticks = '';
+  for (let t = Math.ceil(tr.dep/60)*60; t <= tr.arr; t += narrow ? 120 : 60)
+    ticks += `<text x="${x(t)}" y="${H-6}" text-anchor="middle" fill="#aeb8e6" font-size="11">${clock(t)}</text>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Overnight profile from ${tr.from} to ${tr.to}: ${tr.stops.filter(s=>s.label).map(s=>`${clock(s.t)} ${s.name}`).join(', ')}">
+    <defs><linearGradient id="clockSky" x1="0" x2="${W}" y1="0" y2="0" gradientUnits="userSpaceOnUse">${stops}</linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111d4f"/><stop offset=".3" stop-color="#111d4f" stop-opacity=".55"/><stop offset="1" stop-color="#111d4f" stop-opacity="0"/></linearGradient></defs>
+    <rect width="${W}" height="${base}" rx="14" fill="url(#clockSky)"/><rect width="${W}" height="${base}" rx="14" fill="url(#fade)"/>${stars}
+    <path d="M0,${P[0][1]}H${pad}${d.replace(/^M/,'L')}H${W}V${base}H0Z" fill="#080f30"/>
+    <path d="${d}" fill="none" stroke="#8f9be0" stroke-width="2"/>
+    ${marks}${ticks}<g id="train"></g></svg>`;
+  box.profile = {x, tr};
+  moveTrain();
+}
+function moveTrain() {
+  const box = $('chart'); if (!box.profile) return;
+  const {x, tr} = box.profile, path = box.querySelector('path[stroke="#8f9be0"]');
+  const px = x(scrubT);
+  let lo = 0, hi = path.getTotalLength();
+  for (let i = 0; i < 22; i++) { const m = (lo+hi)/2; path.getPointAtLength(m).x < px ? lo = m : hi = m; }
+  const py = path.getPointAtLength(lo).y;
+  $('train').innerHTML = `<g transform="translate(${px},${py})"><rect x="-19" y="-20" width="38" height="15" rx="6" fill="#ffd43a"/><g fill="#111d4f"><rect x="-13" y="-16" width="6" height="5" rx="1"/><rect x="-3" y="-16" width="6" height="5" rx="1"/><rect x="7" y="-16" width="6" height="5" rx="1"/></g><circle cx="-10" cy="-4" r="3" fill="#ffd43a"/><circle cx="10" cy="-4" r="3" fill="#ffd43a"/></g>`;
+  const near = tr.stops.find(s => s.label && Math.abs(s.t - scrubT) < 8);
+  let msg;
+  if (near) msg = `${near.name}${near.alt > 800 ? `, ${near.alt.toLocaleString('en')} m` : ''}${near.note ? '. ' + near.note : ''}`;
+  else { const l = tr.stops.filter(s => s.label), i = l.findIndex(s => s.t > scrubT); msg = `Between ${l[i-1].name} and ${l[i].name}`; }
+  $('where').innerHTML = `<b>${clock(scrubT)}${next(scrubT)}</b>${msg}`;
+  $('scrub').value = Math.round((scrubT - tr.dep) / (tr.arr - tr.dep) * 1000);
+  $('scrub').setAttribute('aria-valuetext', `${clock(scrubT)}, ${msg}`);
+}
+let anim = 0;
+function runTrain(target) {
+  cancelAnimationFrame(anim);
+  const from = trip().dep;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { scrubT = target; return moveTrain(); }
+  const t0 = performance.now();
+  const step = now => { const k = Math.min(1, Math.max(0, (now-t0)/1400)); scrubT = from + (target-from)*(1-Math.pow(1-k,4)); moveTrain(); if (k < 1) anim = requestAnimationFrame(step); };
+  anim = requestAnimationFrame(step);
+}
+const crest = () => { const t = trip(); return t.stops.reduce((a,s) => s.label && s.alt > a.alt ? s : a, t.stops[0]).t; };
+
+/* ---------- render ---------- */
+function render() {
+  const tr = trip(), L = tr.L, t = TIERS[S.tier], d = DAYS[S.day];
+  const active = document.activeElement, fid = active && (active.dataset.f || (active.dataset.id && 'u'+active.dataset.id));
+
+  $('lines').innerHTML = LINES.map((l,i) => `<button type="button" role="radio" aria-checked="${i===S.line}" data-f="l${i}" data-line="${i}"><b>${l.id}</b>${S.rev ? l.to : l.from} to ${S.rev ? l.from : l.to}</button>`).join('');
+  $('title').textContent = `${tr.from} to ${tr.to}`;
+  $('swap').setAttribute('aria-pressed', S.rev);
+  const dur = tr.arr - tr.dep;
+  $('times').innerHTML = `<div><strong>${clock(tr.dep)}</strong><span>Platform ${tr.plat}, board ${clock(tr.board)}</span></div><div><strong>${clock(tr.arr)} +1</strong><span>Arrives platform ${tr.arrPlat}</span></div><div><strong>${Math.floor(dur/60)}h ${String(dur%60).padStart(2,'0')}m</strong><span>${L.km} km</span></div>`;
+
+  $('dates').innerHTML = DAYS.map((day,i) => { const s = status(i); return `<button type="button" role="radio" aria-checked="${i===S.day}" data-f="d${i}" data-day="${i}" class="date s${s}"><span>${i === 0 ? 'Tonight' : fmt(day,{weekday:'short'})}</span><b>${fmt(day,{day:'numeric',month:'short'})}</b><em>${euro(fare(S.tier,i))}</em><small>${STATUS[s][0]}</small></button>`; }).join('');
+
+  $('adults').textContent = S.adults; $('youth').textContent = S.youth;
+  document.querySelectorAll('[data-pax]').forEach(b => { const d = +b.dataset.d; b.disabled = d < 0 ? (S[b.dataset.pax] === 0 || pax() === 1) : pax() === 4; });
+
+  $('tiers').innerHTML = TIERS.map((q,i) => `<button type="button" role="radio" aria-checked="${i===S.tier}" class="tier" data-f="t${i}" data-tier="${i}"><span class="car" aria-label="Car ${q.car}">${q.car}</span><span><h3>${q.name}</h3><p>${q.desc}</p></span><span class="price"><b>${euro(fare(i))}</b><span>${q.per}</span></span></button>`).join('');
+
+  $('coachname').textContent = `Car ${t.car}, ${t.name.toLowerCase()}`;
+  $('ladieswrap').hidden = S.tier !== 1;
+  $('ladies').checked = S.ladies;
+  $('bed').hidden = S.tier !== 3;
+  const n = need(), have = S.picks[S.tier].length, short = shortage();
+  const plural = c => `${c} ${t.unit}${c === 1 ? '' : 's'}`;
+  const needEl = $('need');
+  needEl.textContent = short || (have === n ? `${plural(n)} selected` : `Choose ${plural(n - have)}${have ? ' more' : ''}`);
+  needEl.className = 'need' + (short ? ' short' : have === n ? ' done' : '');
+  drawPlan();
+  $('inspect').textContent = `Point at or tab to a ${t.unit} to see its details.`;
+
+  const suite = S.tier === 3;
+  $('breakfast').checked = suite || S.breakfast; $('breakfast').disabled = suite;
+  $('bfprice').textContent = suite ? 'Included' : '';
+  $('bikes').textContent = S.bikes;
+  document.querySelectorAll('[data-bike]').forEach(b => b.disabled = +b.dataset.bike < 0 ? S.bikes === 0 : S.bikes === 2);
+  $('flex').checked = S.flex;
+  const noPet = S.tier < 2;
+  $('pet').checked = S.pet; $('pet').disabled = noPet; $('petwhy').hidden = !noPet; $('petrow').classList.toggle('disabled', noPet);
+
+  renderNames();
+  const wake = $('wake'), prev = wake.value;
+  wake.innerHTML = '<option value="">Choose a time</option>' + [75,60,45,30].map(m => `<option value="${m}">${clock(tr.arr-m)} (${m} min before arrival)</option>`).join('') + '<option value="0">No call</option>';
+  wake.value = prev;
+
+  const {rows, total} = price();
+  $('h-sum').textContent = `${L.id}, ${tr.from} to ${tr.to}`;
+  $('sumwhen').textContent = `${fmt(d,{weekday:'short',day:'numeric',month:'short'})}, ${clock(tr.dep)} to ${clock(tr.arr)} +1, ${pax()} traveler${pax()>1?'s':''}`;
+  $('cost').innerHTML = rows.map(([a,b]) => `<div><dt>${a}</dt><dd>${euro(b)}</dd></div>`).join('');
+  $('total').textContent = $('bartotal').textContent = euro(total);
+  const incomplete = have < n;
+  const label = short ? 'Not enough space' : incomplete ? `Choose ${plural(n-have)}` : S.ref ? `Save changes, ${euro(total)}` : `Pay ${euro(total)}`;
+  $('pay').textContent = $('barpay').textContent = label;
+  $('barnote').textContent = `${t.short}, ${pax()} traveler${pax()>1?'s':''}`;
+  $('todo').textContent = short || (incomplete ? `Pick your ${t.unit}${n>1?'s':''} on the car ${t.car} plan.` : '');
+
+  if (fid) { const el = fid[0] === 'u' ? document.querySelector(`#plan [data-id="${fid.slice(1)}"]`) : document.querySelector(`[data-f="${fid}"]`); el?.focus({preventScroll:true}); }
+}
+
+function renderNames() {
+  const box = $('names');
+  if (box.children.length === pax()) return;
+  const old = [...box.querySelectorAll('input')].map(i => i.value);
+  box.innerHTML = Array.from({length:pax()}, (_,i) => `<div class="field"${pax() === 1 ? ' style="grid-column:1/-1"' : ''}><label for="n${i}">${pax() > 1 ? `Traveler ${i+1} full name` : 'Full name'}</label><input id="n${i}" autocomplete="${i?'off':'name'}" aria-describedby="e-n${i}" value="${esc(old[i]||'')}"><span class="err" id="e-n${i}" hidden></span></div>`).join('');
+}
+
+function update(changes, {chart = false} = {}) {
+  const before = S.picks[S.tier].length;
+  Object.assign(S, changes);
+  reconcile();
+  if (chart) { scrubT = null; }
+  render();
+  if (chart) { scrubT = crest(); drawChart(); }
+  const lost = before - S.picks[S.tier].length;
+  if (lost > 0 && !('tier' in changes)) $('live').textContent = `${lost} selection${lost>1?'s were':' was'} released because it is no longer available. Choose again.`;
+}
+
+/* ---------- events ---------- */
+$('lines').onclick = e => { const b = e.target.closest('[data-line]'); if (b) { cancelAnimationFrame(anim); update({line:+b.dataset.line}, {chart:true}); } };
+$('swap').onclick = () => { cancelAnimationFrame(anim); update({rev:!S.rev}, {chart:true}); };
+$('dates').onclick = e => { const b = e.target.closest('[data-day]'); if (b) update({day:+b.dataset.day}); };
+$('tiers').onclick = e => { const b = e.target.closest('[data-tier]'); if (b) update({tier:+b.dataset.tier}); };
+document.querySelectorAll('[data-pax]').forEach(b => b.onclick = () => update({[b.dataset.pax]:S[b.dataset.pax] + +b.dataset.d}));
+document.querySelectorAll('[data-bike]').forEach(b => b.onclick = () => update({bikes:Math.max(0,Math.min(2,S.bikes + +b.dataset.bike))}));
+$('breakfast').onchange = e => update({breakfast:e.target.checked});
+$('flex').onchange = e => update({flex:e.target.checked});
+$('pet').onchange = e => update({pet:e.target.checked});
+$('ladies').onchange = e => update({ladies:e.target.checked});
+$('scrub').oninput = e => { cancelAnimationFrame(anim); const t = trip(); scrubT = Math.round(t.dep + e.target.value/1000*(t.arr-t.dep)); moveTrain(); };
+
+/* radio groups: arrows move and select */
+document.addEventListener('keydown', e => {
+  const r = e.target.closest?.('[role="radio"]'); if (!r) return;
+  const step = {ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if (!step) return;
+  e.preventDefault();
+  const all = [...r.parentElement.querySelectorAll('[role="radio"]')], i = (all.indexOf(r) + step + all.length) % all.length, f = all[i].dataset.f;
+  all[i].click();
+  document.querySelector(`[data-f="${f}"]`)?.focus();
+});
+
+function choose(id) {
+  const u = units().find(x => x.id === id);
+  if (u.occ || lockedReason(u)) { $('inspect').textContent = describe(u); return; }
+  let p = [...S.picks[S.tier]];
+  let moved = '';
+  if (p.includes(id)) p = p.filter(x => x !== id);
+  else { p.push(id); if (p.length > need()) moved = p.shift(); }
+  S.picks[S.tier] = p;
+  render();
+  const el = document.querySelector(`#plan [data-id="${id}"]`); el?.focus({preventScroll:true});
+  $('inspect').textContent = describe(u) + (moved ? ` Moved from ${moved}.` : '');
+}
+const plan = $('plan');
+plan.onclick = e => { const g = e.target.closest('.unit'); if (g) choose(g.dataset.id); };
+plan.onkeydown = e => { const g = e.target.closest('.unit'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choose(g.dataset.id); } };
+const peek = e => { const g = e.target.closest('.unit'); if (g) $('inspect').textContent = describe(units().find(u => u.id === g.dataset.id)); };
+plan.addEventListener('mouseover', peek);
+plan.addEventListener('focusin', peek);
+
+/* ---------- checkout ---------- */
+function invalid() {
+  const bad = [];
+  const set = (id, msg) => { const el = $(id), err = $('e-'+id); err.textContent = msg; err.hidden = !msg; el.setAttribute('aria-invalid', !!msg); if (msg) bad.push(el); };
+  for (let i = 0; i < pax(); i++) { const v = $('n'+i).value.trim(); set('n'+i, v.length < 2 ? 'Enter the name as it appears on the travel document.' : ''); }
+  set('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim()) ? '' : 'Enter an email address like name@example.com.');
+  set('wake', $('wake').value === '' ? 'Choose a wake-up time or “No call”.' : '');
+  set('drink', $('drink').value ? '' : 'Choose your morning drink.');
+  return bad;
+}
+$('form').addEventListener('input', e => { if (tried && e.target.matches('input:not([type=checkbox]):not([type=radio]),select')) invalid(); });
+$('sample').onclick = () => {
+  const names = ['Anna Gruber','Marco Bellini','Lena Hofer','Jonas Weber'];
+  for (let i = 0; i < pax(); i++) $('n'+i).value = names[i];
+  $('email').value = 'anna.gruber@example.com'; $('wake').value = '45'; $('drink').value = 'Espresso';
+  if (tried) invalid();
+  $('live').textContent = 'Sample traveler details filled in.';
+};
+$('form').onsubmit = e => {
+  e.preventDefault();
+  if (S.picks[S.tier].length < need()) {
+    $('coach').scrollIntoView({block:'start'});
+    (document.querySelector('#plan .unit[aria-disabled="false"]') || document.querySelector(`[data-tier="${S.tier}"]`)).focus({preventScroll:true});
+    $('live').textContent = shortage() || $('need').textContent;
+    return;
+  }
+  tried = true;
+  const bad = invalid();
+  if (bad.length) { bad[0].focus(); bad[0].scrollIntoView({block:'center'}); return; }
+  showTicket();
+};
+
+/* Code 39, so the barcode really encodes the reference */
+function barcode(text) {
+  const C = {'0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn','4':'nnnwwnnnw','5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw','8':'wnnwnnwnn','9':'nnwwnnwnn','N':'nnnnwnnww','L':'nnwnnnnww','-':'nwnnnnwnw','*':'nwnnwnwnn'};
+  let x = 10, bars = '';
+  for (const ch of `*${text}*`) { [...C[ch]].forEach((w,i) => { const width = w === 'w' ? 3 : 1.2; if (i % 2 === 0) bars += `<rect x="${x}" y="0" width="${width}" height="60"/>`; x += width; }); x += 1.2; }
+  return `<svg viewBox="0 0 ${x+10} 60" preserveAspectRatio="none" role="img" aria-label="Barcode for booking ${text}" fill="#111a3a">${bars}</svg>`;
+}
+
+function showTicket() {
+  const tr = trip(), t = TIERS[S.tier], d = DAYS[S.day], n = new Date(d); n.setDate(n.getDate()+1);
+  const modified = !!S.ref;
+  const num = S.ref ? S.ref.split('-')[2] : String(1000 + Math.floor(Math.random()*9000));
+  S.ref = `NL-${tr.L.id.slice(3)}-${num}`;
+  const names = Array.from({length:pax()}, (_,i) => $('n'+i).value.trim());
+  const day = x => fmt(x,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  const list = [...S.picks[S.tier]].sort();
+  const extras = [(S.tier === 3 ? 'Breakfast (included)' : S.breakfast && `Breakfast tray × ${pax()}`), S.bikes && `Bicycle hook × ${S.bikes}`, S.flex && 'Flexible cancellation', S.pet && 'Pet cabin pass'].filter(Boolean);
+  const wake = +$('wake').value;
+  const fact = (a,b) => `<div><dt>${a}</dt><dd>${b}</dd></div>`;
+  $('ticket').innerHTML = `<h1 tabindex="-1">${modified ? 'Changes saved' : 'You’re booked'}</h1>
+  <article class="pass" aria-label="Digital sleeper ticket">
+    <div class="top"><span>Nachtlinie ${tr.L.id}</span><span>${day(d)}</span><span>Booking ${S.ref}</span></div>
+    <div class="main">
+      <div class="journey"><div><strong>${clock(tr.dep)}</strong><span>${tr.stops[0].name}</span></div><i>overnight</i><div><strong>${clock(tr.arr)} +1</strong><span>${tr.stops.at(-1).name}</span></div></div>
+      <dl class="facts">
+        ${fact('Platform', tr.plat)}${fact('Boarding from', clock(tr.board))}${fact('Arrival', `${day(n)}, platform ${tr.arrPlat}`)}
+        ${fact('Car', `${t.car}, ${t.name.toLowerCase()}`)}${fact(t.unit[0].toUpperCase()+t.unit.slice(1)+(list.length>1?'s':''), list.join(', '))}
+        ${S.tier === 3 ? fact('Beds', document.querySelector('[name=bed]:checked').value) : ''}${S.ladies && S.tier === 1 ? fact('Compartment', 'Ladies only') : ''}
+        ${fact(pax()>1?'Travelers':'Traveler', names.map((nm,i) => esc(nm) + (i >= S.adults ? ' (under 26)' : '')).join('<br>'))}
+        ${fact('Wake-up call', wake ? clock(tr.arr-wake) : 'None')}${fact('Morning drink', esc($('drink').value))}
+        ${fact('Extras', extras.join('<br>') || 'None')}<div style="grid-column:span 2"><dt>Ticket sent to</dt><dd>${esc($('email').value.trim())}</dd></div>
+      </dl>
+    </div>
+    <div class="stub">${barcode(S.ref)}<b>${S.ref}</b><em>Total paid</em><b>${euro(price().total)}</b></div>
+  </article>
+  <div class="actions"><button type="button" class="primary" id="modify">Modify booking</button><button type="button" id="again">Start new booking</button></div>`;
+  $('book').hidden = true; $('sky').hidden = true; $('ticket').hidden = false; document.body.classList.add('ticketed');
+  scrollTo({top:0, behavior:'instant'});
+  $('ticket').querySelector('h1').focus({preventScroll:true});
+  $('modify').onclick = () => { back(); };
+  $('again').onclick = () => {
+    S = fresh(); tried = false; $('form').reset(); $('names').innerHTML = '';
+    document.querySelectorAll('.err').forEach(e => e.hidden = true);
+    document.querySelectorAll('[aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
+    scrubT = null; back(); $('dates').scrollLeft = 0;
+  };
+}
+function back() {
+  $('ticket').hidden = true; $('book').hidden = false; $('sky').hidden = false; document.body.classList.remove('ticketed');
+  scrollTo({top:0, behavior:'instant'});
+  render(); scrubT ??= crest(); drawChart();
+  $('lines').querySelector('[aria-checked="true"]').focus({preventScroll:true});
+}
+
+let lastW = 0;
+addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; if (!$('book').hidden) { drawChart(); drawPlan(); } });
+lastW = innerWidth;
+reconcile(); render();
+scrubT = trip().dep; drawChart(); runTrain(crest());
+document.fonts?.ready.then(() => drawChart());
+</script>
+</body>
+</html>

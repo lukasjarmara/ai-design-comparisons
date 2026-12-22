@@ -1,0 +1,61 @@
+Redesign the existing https://www.fox.cz/ homepage in English as a polished modern site a real client could ship. The homepage is the deliverable. The user explicitly welcomes you browsing the live page yourself. Use the shared ../../source.json (extracted original copy, URLs and asset map) and ../../assets/ (original homepage imagery, read-only). You can inspect other public fox.cz pages for context and matching assets. Do not copy their layout. Make your own creative decisions. Prioritize exceptional UI/UX at desktop and mobile, professional art direction, confident typography, purposeful interactions and a strong first impression. No filler, demo text or model names.
+Use real FOX.CZ imagery. Only use original site assets or edits for product/lifestyle imagery. Optional new visuals such as a 3D model must faithfully match the photos, including product details. No unrelated stock, substitute products or fabricated visuals. Fonts and UI icons are fine. Preserve factual accuracy. This is the Czech-made Carlinkit adapter/holder and aluminium cooling plate for VW ID. Buzz. The Tbox is sold separately. Make this obvious before checkout. Support understanding fit, benefits, assembly, FAQ, and buying, retaining access to related pages and support. Do not invent pricing, reviews or claims. Adapter checkout is the shop's checkout link (other Stripe link is a different product). Installation video https://www.youtube.com/watch?v=Nw7EGkVrrJA . Keep non-affiliation notice. Make controls work, use real outbound links opening in new tabs, never complete a transaction.
+Build standalone index.html with relative local assets working over file:// inside an iframe and alone without build or server. Keep initial rendering offline. Work only in your assigned directory, except reading shared resources above. No sibling inspection. Read and apply both ~/skills/frontend-design/SKILL.md and ~/skills/impeccable/SKILL.md. User delegates creative decisions. Proceed autonomously, verify desktop and phone, no subagents or publishing.
+
+
+----------
+
+The client found round one too conservative. Push the entire FOX.CZ homepage much further. Make it feel like an exceptional, bespoke automotive product launch a client would be excited to show. Rethink composition, visual identity, pacing, typography and art direction. Make an unmistakable interactive real-time 3D product experience central to the design, discoverable in the first viewport. Use Three.js or equivalent real WebGL geometry, with carefully crafted materials, lighting, shadows and interaction. Make it useful for understanding the product. If you already built a viewer, substantially improve its fidelity, staging and role in the page. A library import, a tilted flat photo or a minor addition to the old layout won't suffice.
+Match the original FOX.CZ photos closely, especially shape, scale, vents, cutouts, finishes and how parts fit. No invented hardware. Use the actual photos as references and in the page. Ensure a polished initial composition even before interaction. Give phone users a great experience too. Include photo fallback when WebGL is unavailable and respect reduced motion. Keep scrolling usable. Original factual and checkout constraints remain. Verify the actual rendered 3D and interaction, mobile and desktop. Must still work offline via file:// and in an iframe. Bundle any library locally with its license and avoid module fetches that break on file://. You may visit fox.cz directly. Apply both frontend-design and impeccable again. Work independently. No publishing or further delegation.
+
+
+----------
+
+Recreate a specific FOX.CZ English homepage from this written art direction. Aim for fidelity, premium visual polish and working interactions. This is a fresh independent implementation. You have no visual reference for the target. For product photos and facts only use ../../assets/ and ../../source.json (from the original public fox.cz site, not the target). No inspecting other project directories, other versions, screenshots, history or sibling work. Public libraries and fonts may be obtained independently. Work only in this entry folder. Read and apply ~/skills/frontend-design/SKILL.md and ~/skills/impeccable/SKILL.md. The following specific design overrides generic skill conventions. No interviews, additional agents or publishing.
+
+Make the experience feel like a continuous automotive product film that the visitor directs by scrolling. The black hardware is the protagonist. One sticky, transparent, full-viewport real-time Three.js/WebGL scene persists across the first five chapters. Background colour fields and very large type pass behind, legible interactive text and controls above. Preserve object continuity, reversibility and natural scrolling. Do not box the 3D in a viewer, put it on a pedestal or use separate demo cards. No decorative UI or extra labels.
+
+Visual system: painted orange #f0601f, ink #14110f, cool paper #e9eef1, night #0f1114, dash yellow #e9cb4b. Anybody variable display font, tightly set, very bold squared shapes echoing the engraved plate. Mona Sans body. Embed locally. Fixed floating white nav bar 14px from top, 5vw gutters, 60px tall, radius 16, soft shadow. Heavy FOX.CZ left, Assembly, The Tbox, FAQ, About, More for ID. Buzz dropdown, black Buy adapter button right. Collapse to logo, buy and hamburger on phone.
+
+Opening shot: solid edge-to-edge orange full screen. Gigantic white headline "Park your Tbox" stacked as three words on three lines flush left starting just below nav. Aim for 850 weight, 126% width, size min(14.2vw,21.4vh), .92 leading, -.05em tracking. Large floating photoreal adapter across centre/right, tilted three-quarter perspective revealing vent face and engraved plate, subtle contact shadow, slightly overlaps type. Bottom left short explanation of Czech-made holder and cooling plate fitting the VW ID. Buzz phone pocket. Black rounded Buy the adapter button and Tbox sold separately note. Bottom right Drag to turn hint and white rounded rectangular detail buttons Vents, Cable grooves, Finger cut-out, Engraved plate. Each animates to a distinct macro view, changes explanation and turns active button black. Toggle back. Allow dragging, keyboard rotation and vertical touch scroll. Mobile: title in two lines (Park your / Tbox), object centred under/over headline, 2x2 controls and copy below. Keep all readable even in close-ups.
+
+Build convincing geometry from photos 7, 8, 9, 12, 31, 32–34. Black textured PETG Carbon holder with sloping 45-degree face, roughly 75 real diamond vent openings, finger notch, two cable keyholes, tapered rails with closed ends, circular floor opening. Rounded Tbox body and thin black lacquered aluminium plate with precise silver VW van engraving and FOX.CZ lettering. Use source textures/trace detail. Match proportions, realistic bevels, lighting and material contrast. No unrelated imagery.
+
+Scroll choreography:
+1. Orange opener ~118vh.
+2. Cool paper. “We send two parts. You add the Tbox.” Smoothly separate engraved plate, Tbox and holder into exploded view with anchored leader lines to three labels, orange Not included tag for Tbox.
+3. On pale ground, model on left. “Slides in without tools” on right. Lay plate on box and slide both into holder as you scroll. Include finger removal detail and installation video link.
+4. Night. “The heat has a way out” on left, cutaway on right. Illustrate heat flowing through plate and vents with heat colours and air paths. Explicitly label illustration, not temperature data.
+5. Yellow. Move model into exact installed pose, match position and perspective to photo 31-ads and dissolve to that real dashboard photo. “Then it looks like part of the car” with coordinated numbered hotspots and text for vents, USB-C and pocket signal booster. Choreograph these chapters over generous distances (roughly 1.5–2 screens each); mobile recompose vertically. Smooth reduced-motion alternatives and working original photo fallback without WebGL.
+
+Complete the rest with equal polish: dark “Connect it once” infotainment photo and three steps; four concise reasons to use the holder; full-width photo 3 with story “Our first version overheated”; pale Tbox guide with product photo, app icons and practical tips; orange “Check the fit, then order” with live two-question car (2022–24 Buzz, newer Buzz, other) and box (Tbox, none yet, other) chooser and accurate verdicts. Only ID. Buzz fits, only Tbox tested. All buy buttons lead here. State Tbox excluded, holder and plate only, no invented price. Only order section links to the shop's checkout link . Include FAQ accordions, related links, support@fox.cz and Volkswagen non-affiliation notice in dark footer. Installation video https://www.youtube.com/watch?v=Nw7EGkVrrJA . External links new tab, never transact.
+
+Deliver standalone index.html and local assets, no server or build, offline file:// in iframe and alone. Bundle JS with licenses, avoid local module fetch failures. Verify actual rendered desktop and phone, interaction, fallback and resized iframe. No model identifiers. Report limitations.
+
+
+----------
+
+Redesign the FOX.CZ homepage (https://www.fox.cz/) — a Czech-made PETG Carbon Carlinkit Tbox adapter and CNC-engraved aluminium cooling plate for the VW ID. Buzz.
+
+Core idea:
+Include a floating 3D adapter model that moves smoothly across the different parts of the page as the visitor scrolls or explores, showcasing the product and its details along the way.
+
+Everything else is completely up to you. Nothing else is mandatory or prescribed: choose your own visual direction, palette, typography, layout, copy, pacing, lighting, and interactions. Be original.
+
+Pre-built 3D adapter model (provided so you don't need to build the 3D geometry from scratch):
+- Load `<script src="../../shared/fox-adapter.js"></script>` (full API in `../../shared/README.md`).
+- It bundles Three.js r170 and the measured FOX.CZ 3D adapter (holder, engraved aluminium cooling plate, Carlinkit Tbox, plus optional explode, slide, cutaway, heat, and studio-environment helpers).
+
+Source material & facts:
+- Use the original FOX.CZ photos in `../../assets/` and copy/links in `../../source.json` (you may also visit https://www.fox.cz/ if helpful).
+- Stay truthful to the product: FOX.CZ sells the holder and cooling plate; the Carlinkit Tbox is sold separately, and do not invent a price. If you link to checkout, use the real adapter checkout link from `source.json` (open external links in a new tab; never transact).
+
+Skills & craft:
+- Read and apply `~/skills/frontend-design/SKILL.md` and `~/skills/impeccable/SKILL.md`.
+- Keep reviews inline (do not spawn extra subagents or ask interview questions).
+
+Technical & isolation rules:
+- Work ONLY inside your assigned entry folder. Do NOT read or inspect any sibling entry folders or other experiment directories in the parent workspace.
+- Deliver a standalone `index.html` (and any local files inside your entry folder, referencing `../../shared/fox-adapter.js` and `../../assets/...`) that works cleanly offline over `file://` both standalone and inside desktop/mobile iframes, with a graceful photo fallback when WebGL is unavailable.
+- Do not put model names, AI commentary, or "demo/redesign" meta copy on the page.
+- Verify your rendered page on desktop and phone before finishing, and report any limitations honestly.

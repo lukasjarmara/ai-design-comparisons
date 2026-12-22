@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marea House, Mallorca</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23113a47'/%3E%3Cpath d='M3 19c5-7 8 5 13 0s8-5 13-1' stroke='%23f1ddd2' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0b2e3a;--ink:#113a47;--sky:#d3dee4;--shell:#f0dfd6;--mist:#e6eced;--lamp:#f2c98a;--serif:"Gilda Display","Hoefler Text",Georgia,serif;--sans:Figtree,"Avenir Next",system-ui,sans-serif;--pad:clamp(20px,5.5vw,88px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--mist);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-underline-offset:6px;text-decoration-thickness:1px}
+::selection{background:var(--lamp);color:var(--deep)}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(2.6rem,5.6vw,5.4rem)}
+section{scroll-margin-top:0}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;padding:8px}
+
+/* hero: the photograph's own horizon divides sky (headline) from water (copy) */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--sky)}
+.hero>img{position:absolute;inset:0;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(5,28,36,.6))}
+nav{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px var(--pad)}
+.brand{font-family:var(--serif);font-size:1.65rem;text-decoration:none;white-space:nowrap}
+nav ul{display:flex;gap:clamp(16px,3vw,44px);list-style:none}
+nav ul a{text-decoration:none;padding:10px 0;display:block}
+nav ul a:hover{text-decoration:underline}
+h1{position:absolute;z-index:1;top:clamp(112px,17vh,190px);left:0;right:0;text-align:center;font-size:clamp(3.3rem,8.2vw,6rem);padding:0 20px}
+.low{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:clamp(30px,6vh,64px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px;color:#fff}
+.low p{max-width:31ch;font-family:var(--serif);font-size:clamp(1.2rem,1.9vw,1.6rem);line-height:1.45}
+.ctas{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.btn{background:var(--shell);color:var(--deep);text-decoration:none;padding:16px 30px;border-radius:99px;font-weight:500;transition:background .25s}
+.btn:hover{background:#fff}
+.link{font-weight:500;text-decoration:underline;padding:10px 0}
+
+/* house */
+.house{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,7vw,112px);align-items:center;padding:clamp(72px,11vw,168px) var(--pad)}
+.house figure{aspect-ratio:4/5;overflow:hidden}
+.house figure img{object-position:30% 50%}
+.house p{margin-top:28px;max-width:44ch}
+.house p.lead{font-family:var(--serif);font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.45;margin-top:40px}
+
+/* rooms */
+.rooms{background:var(--shell);padding:clamp(72px,10vw,150px) var(--pad)}
+.rooms>h2{max-width:14ch}
+.pair{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,5vw,80px);margin-top:clamp(40px,6vw,88px);align-items:start}
+.room .shot{overflow:hidden;background:var(--ink)}
+.room img{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.room:hover img{transform:scale(1.035)}
+.room:nth-child(1) .shot{aspect-ratio:5/4}
+.room:nth-child(1) img{object-position:45% 50%}
+.room:nth-child(2){margin-top:clamp(0px,11vw,170px)}
+.room:nth-child(2) .shot{aspect-ratio:4/5}
+.room:nth-child(2) img{object-position:22% 50%}
+h3{font-size:clamp(2rem,3vw,2.8rem);margin-top:28px}
+.spec{font-weight:500;margin-top:10px;padding-bottom:14px;border-bottom:1px solid rgba(17,58,71,.3)}
+.room p:last-child{margin-top:14px;max-width:46ch}
+
+/* coast */
+.coast{position:relative;color:#fff;background:var(--deep);overflow:hidden}
+.coast .water{height:clamp(320px,62vw,760px)}
+.coast .water img{object-position:62% 55%}
+.water{position:relative;overflow:hidden}.water::after{content:"";position:absolute;inset:60% 0 -1px;background:linear-gradient(transparent,var(--deep))}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,112px);padding:clamp(24px,4vw,64px) var(--pad) clamp(56px,8vw,120px)}
+.words h2{color:var(--shell)}
+.words p{max-width:46ch;margin-bottom:22px;color:#d5e3e6}
+
+footer{background:var(--deep);border-top:1px solid rgba(240,223,214,.25);color:var(--shell);padding:48px var(--pad) 40px;display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:baseline}
+footer .brand{font-size:2.4rem}
+footer small{font-size:.9rem;width:100%;color:#a9c0c6}
+
+@media(max-width:800px){
+  body{font-size:16px}
+  nav{flex-direction:column;gap:6px;padding-top:18px}
+  nav ul{gap:26px}
+  h1{top:145px;font-size:clamp(3.2rem,15vw,4.8rem)}
+  .hero{min-height:680px}
+  .hero>img{object-position:30% 50%}
+  .low{flex-direction:column;align-items:flex-start;gap:22px;bottom:28px}
+  .ctas{gap:22px}
+  .house,.pair,.words{grid-template-columns:1fr}
+  .house figure{order:2;margin:0 calc(var(--pad)*-1) 0 0}
+  .room:nth-child(2){margin-top:28px}
+  .room .shot{aspect-ratio:4/5!important}
+  .room:nth-child(1) img{object-position:68% 50%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#house">Skip to content</a>
+<header class="hero" id="top">
+  <img src="sea.jpg" alt="A low swell on calm blue sea under a pale evening sky">
+  <nav aria-label="Main">
+    <a class="brand" href="#top">Marea House</a>
+    <ul><li><a href="#house">The house</a></li><li><a href="#rooms">Rooms</a></li><li><a href="#coast">The coast</a></li></ul>
+  </nav>
+  <h1>A slower kind of stay.</h1>
+  <div class="low">
+    <p>A small coastal hideaway in Mallorca. Sea air, unhurried mornings, and space to do very little.</p>
+    <div class="ctas"><a class="btn" href="#rooms">Explore the rooms</a><a class="link" href="#house">Discover the house</a></div>
+  </div>
+</header>
+<main>
+  <section class="house" id="house" aria-labelledby="h-house">
+    <figure><img src="pool.jpg" alt="The tiled pool at dusk, reflecting the lit terrace and loungers"></figure>
+    <div>
+      <h2 id="h-house">Lamps on, water still.</h2>
+      <p class="lead">Marea is a small house by the sea, made for two people with nowhere in particular to be.</p>
+      <p>Days move between the pool, the shade and the open terrace. When the sky turns deep blue, the lamps come on and dinner can take as long as it likes.</p>
+    </div>
+  </section>
+  <section class="rooms" id="rooms" aria-labelledby="h-rooms">
+    <h2 id="h-rooms">Two ways to stay in.</h2>
+    <div class="pair">
+      <article class="room">
+        <div class="shot"><img src="room.jpg" alt="Warm wood bedroom with a wide bed and glass doors open to a planted terrace"></div>
+        <h3>The Terrace Room</h3>
+        <p class="spec">Private terrace · King bed · 2 guests</p>
+        <p>Dark wood, soft lamplight and a glass door onto green leaves. Take your coffee outside before the day warms.</p>
+      </article>
+      <article class="room">
+        <div class="shot"><img src="sea.jpg" alt="Sea swell close up beneath a soft horizon"></div>
+        <h3>The Sea Suite</h3>
+        <p class="spec">Sea view · Separate living space · 2 guests</p>
+        <p>A room to sleep in and another to linger in, with the horizon for company from first light.</p>
+      </article>
+    </div>
+  </section>
+  <section class="coast" id="coast" aria-labelledby="h-coast">
+    <div class="water"><img src="sea.jpg" alt="" loading="lazy" style="transform:scale(1.5);transform-origin:60% 75%"></div>
+    <div class="words">
+      <h2 id="h-coast">Mornings with no edges.</h2>
+      <div>
+        <p>Wake to salt on the air and light coming off the water. The coast is at its quietest early, when the sea is flat and the stones are still cool.</p>
+        <p>Swim, or only think about it. Breakfast can drift towards noon, and a book can take the rest of the afternoon.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <a class="brand" href="#top">Marea House</a>
+  <span>Mallorca, Balearic Islands</span>
+  <small>A fictional hotel. A design exploration.</small>
+</footer>
+</body>
+</html>

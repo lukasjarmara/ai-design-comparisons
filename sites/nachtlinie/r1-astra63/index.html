@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nachtlinie — Overnight rail</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e39;--paper:#f8f8f2;--sea:#006960;--line:#cfd7d3;--dim:#50656a;--mint:#cbefe1;--sun:#ffbf7c}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 'Avenir Next','Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{color:inherit;font:inherit;background:transparent;border:0;border-radius:8px;padding:0}
+button,select{cursor:pointer}button{font-weight:600;transition:background .16s,color .16s}
+button:disabled{opacity:.42;cursor:default}
+button:not(:disabled):hover{background:#dcece6;color:var(--ink)}
+:focus-visible{outline:3px solid #d67027;outline-offset:3px}
+svg{display:block;flex:none}.icon{width:1.28em;height:1.28em}
+.wrap{width:min(1190px,90%);margin:auto}
+header{background:#092a38;color:#fff9ea;position:relative;isolation:isolate;overflow:hidden}
+.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.bar,.row,.inline,.steps,.step,.count,.cta,.mark,.tags{display:flex;align-items:center;gap:12px}
+.bar,.row,.cta{justify-content:space-between}
+.bar{height:88px}.mark{font-size:27px;font-weight:750;font-style:italic;letter-spacing:-1px;gap:8px}
+.steps{gap:20px;font-size:14px}.step{gap:8px;color:#c0d8dd;padding:5px}
+.step:disabled{opacity:1}.step b{display:grid;place-items:center;border:1px solid;border-radius:50%;width:26px;height:26px;font-size:13px}
+.step.active{color:#fff}.active b{background:var(--sun);color:var(--ink);border-color:transparent}
+.hero{padding:42px 0 64px}.switch,.line{height:42px;border:1px solid #91b3b7;background:#0b3142;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 14px}
+.line{position:relative;font-size:15px;font-weight:bold}.line select{position:absolute;inset:0;width:100%;opacity:0}
+.line option{color:var(--ink);background:white}.line:focus-within{outline:3px solid var(--sun)}.line:hover{background:#185163}
+.switch{border-radius:50%;width:42px;padding:0}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(54px,5.45vw,85px);margin:18px 0 22px;display:flex;gap:.27em;align-items:center}
+h1 svg{color:var(--sun);width:.84em;height:.64em}
+.tags{font-size:17px;gap:22px}.tags span{display:flex;gap:8px;align-items:center}.tags svg{color:#a5ded5}
+sup{font-size:.68em;font-weight:600;color:var(--sea);vertical-align:super}.tags sup{color:var(--sun);margin-left:-6px}
+main{padding:44px 0 70px}
+.layout{display:grid;grid-template-columns:37% minmax(0,1fr);gap:6%}
+h2{font-size:36px}h3{font-size:19px;letter-spacing:-.025em}
+small,.sub{font-size:14px;color:var(--dim);display:block;font-weight:400}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+.schedule{padding-right:10%;border-right:1px solid var(--line)}
+.schedule summary{cursor:pointer}.schedule[open] summary svg{transform:rotate(180deg)}
+.stops{margin-top:24px}.stop{display:grid;grid-template-columns:74px 26px 1fr;position:relative;min-height:53px;align-items:start;padding-bottom:15px}
+.stop:last-child{padding:0;min-height:0}.stop:before{content:'';position:absolute;left:79px;top:11px;bottom:-11px;width:2px;background:#95bdb4}
+.stop:last-child:before{display:none}.stop i{width:12px;height:12px;border-radius:50%;border:2px solid var(--sea);background:var(--paper);margin-top:6px;z-index:1}
+.stop.edge i{background:var(--sea);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--sea)}
+.stop.pass i{border-radius:1px;transform:rotate(45deg) scale(.8);border-color:#728886}
+.edge{font-weight:700}.stop small{margin-top:2px;font-size:13px}
+.circle,.count button{display:grid;place-items:center;border:1px solid #aebfb9;border-radius:50%;height:36px;width:36px}
+.inline.tight{gap:7px}.month{margin-right:8px;font-size:15px}
+.dates{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/5);gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:5px;margin:18px -5px 0}
+.date{border:1px solid #bccbc5;background:#fffefa;display:flex;flex-direction:column;align-items:center;gap:6px;padding:15px 0;scroll-snap-align:center;font-size:15px}
+.date strong{font-size:25px;letter-spacing:-.04em}.date small{font-size:12px;color:var(--dim)}.date[aria-pressed=true],.date[aria-pressed=true]:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.date[aria-pressed=true] small{color:#fff}.dot{display:inline-block;width:7px;height:7px;background:#28967a;border-radius:50%;margin-right:5px}.warn{background:#e4923f}.full{background:#e5694c}.quiet{background:#659acd}
+.travelers{margin:28px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:22px}
+.travelers>div{flex:1}.count{gap:10px}.count b{min-width:16px;text-align:center}.count button{font-size:22px;font-weight:400;background:#fffefa}
+.total{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
+.cta{background:var(--sea);color:white;width:100%;min-height:56px;padding:14px 20px;font-size:17px;margin-top:20px}
+.cta:not(:disabled):hover{background:#004f49;color:white}
+.amount{font-size:24px;font-weight:700;letter-spacing:-.03em}
+.compact .hero{padding:16px 0 32px}.compact h1{font-size:46px;margin:0 0 12px}.compact .sky{opacity:.45}
+.booking{grid-template-columns:minmax(0,1fr) 31%;gap:5%}
+aside{border-left:1px solid var(--line);padding-left:10%;align-self:start;position:sticky;top:18px}
+aside .row{margin-bottom:12px}.link{color:var(--sea);text-decoration:underline;text-underline-offset:4px;padding:5px}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0 14px}
+.tiers button{padding:12px;text-align:left;background:white;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.tiers button[aria-pressed=true]{background:#e0f2ec;border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+.tiers b{margin-top:auto;color:var(--sea)}.tiers small{font-size:13px}
+.planhead{margin:25px 0 12px}.check{display:flex;align-items:center;gap:6px;font-size:14px}
+input[type=checkbox]{accent-color:var(--sea);width:20px;height:20px}
+.coach{border:3px solid #58737a;border-radius:23px;background:#e6eeea;padding:14px 12px 8px;display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+.room{position:relative;display:grid;gap:5px;padding:5px;border-right:2px solid #93aaa7;text-align:center;font-size:13px}
+.room:last-of-type{border:0}.room:before{content:'';height:5px;position:absolute;top:-18px;left:18%;right:18%;background:#83c8d3;border:1px solid #33606b}
+.suites{grid-template-columns:repeat(3,1fr)}
+.unit{display:flex;align-items:center;justify-content:center;gap:3px;min-height:40px;background:white;border:1px solid #5a8681;font-size:14px;border-radius:5px;flex-wrap:wrap}
+.unit svg{width:20px;height:18px}.unit[aria-pressed=true],.unit[aria-pressed=true]:hover,.picked{background:var(--sea);color:white}
+.unit[aria-disabled=true],.taken,.unit[aria-disabled=true]:hover{color:#526566;background:repeating-linear-gradient(130deg,#d9e0dd 0 4px,#cbd5d2 4px 6px);border-color:#a2b3b0;cursor:default}
+.large{min-height:92px;flex-direction:column}.large svg{width:44px;height:30px}
+.aisle{grid-column:1/-1;text-align:center;font-size:13px;letter-spacing:.04em;padding:6px 0 0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:14px 0}
+.legend i{display:inline-block;width:13px;height:13px;vertical-align:-2px;border-radius:3px;border:1px solid #61827f;margin-right:5px}
+#inspect{min-height:42px;color:var(--sea);font-size:14px}
+.extra{border-bottom:1px solid var(--line);padding:17px 0}.extra small{max-width:45ch}.extra span{white-space:nowrap}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}.fields label{font-weight:600;font-size:15px}
+.fields input,.fields select{display:block;width:100%;min-width:0;background:white;border:1px solid #93a6a4;padding:12px;margin-top:6px;font-weight:400;font-size:16px}
+.wide{grid-column:1/-1}.ticket{max-width:690px;margin:auto;padding:32px;background:white;border:1px solid var(--line);border-radius:16px}
+.ticket .row{margin-bottom:16px;flex-wrap:wrap}.ticket p{overflow-wrap:anywhere;margin:12px 0}.barcode{border-top:2px dashed var(--line);padding:20px 0 0;margin-top:24px;width:100%;height:86px}
+@media(max-width:1100px){
+.layout{gap:4%}.schedule{padding-right:5%}.travelers{gap:16px}.travelers>div{flex-wrap:wrap;gap:6px}.tiers{grid-template-columns:1fr 1fr}.room{padding:4px}.unit svg{display:none}.large svg{display:block}.date small{font-size:11px}.stop{grid-template-columns:68px 22px 1fr}.stop:before{left:73px}
+}
+@media(max-width:850px){
+.layout{display:flex;flex-direction:column;gap:26px}.schedule{padding:0;border:0}.schedule summary{pointer-events:auto;cursor:pointer}.schedule summary svg{display:block}.schedule[open] summary svg{transform:rotate(180deg)}.schedule h2{font-size:25px}.schedule{border-bottom:1px solid var(--line);padding-bottom:18px}
+aside{padding:24px 0 0;border-top:1px solid var(--line);border-left:0;position:static;width:100%}.steps{gap:8px}.step{font-size:13px}.hero{padding:26px 0 92px}.sky{width:125%;left:-25%}.unit svg{display:block}.date small{font-size:12px}
+}
+@media(max-width:650px){
+.wrap{width:90%}.bar{height:66px}.mark{font-size:22px}.mark svg{width:36px}.step{padding:1px}.step span{display:none}.step b{height:24px;width:24px}.hero{padding:12px 0 166px}.sky{height:215px;top:auto;width:180%;left:-80%}
+h1,.compact h1{font-size:clamp(32px,9vw,54px);margin:16px 0 12px}.tags{gap:15px;font-size:14px}.tags span{gap:5px}.line,.switch{height:36px}.switch{width:36px}.line{font-size:14px}.compact .sky{opacity:.16}.compact .hero{padding:0 0 24px}
+main{padding:24px 0 38px}.layout{gap:20px}h2{font-size:28px}.month{font-size:13px;margin:0}.circle{width:32px;height:32px}.dates{grid-auto-columns:calc((100% - 16px)/3);margin-top:12px}.date{padding:11px 0;gap:4px}.date strong{font-size:22px}
+.travelers{margin:18px 0}.travelers>div{flex-direction:column;align-items:start;gap:10px}.count{gap:13px}.count button{width:39px;height:39px}
+.total{padding-top:14px;margin-top:16px}.cta{margin-top:14px}.tiers{margin-top:15px;font-size:14px}.tiers button{padding:9px}
+.coach{grid-template-columns:repeat(3,1fr);row-gap:30px;padding:14px 6px 8px}.room:nth-child(3){border:0}.room:nth-child(n+4):before{top:-13px}.aisle{margin-top:-28px}.unit{min-height:44px}.large{min-height:82px}.planhead,.extra,.formhead{flex-wrap:wrap}.extra>div:first-child{flex:1;min-width:170px}.extra .count{gap:6px}.fields{grid-template-columns:1fr}.ticket{padding:18px}.ticket h2{font-size:26px}.legend{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><header></header><main class="wrap" tabindex="-1"></main>
+<script>
+const $=q=>document.querySelector(q)
+const paths={
+ arrow:'M3 12h18m-7-7 7 7-7 7',back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',down:'M5 9l7 7 7-7',
+ swap:'M3 8h18l-5-5M21 16H3l5 5',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+ moon:'M20 15A9 9 0 0 1 9 3a9.5 9.5 0 1 0 11 12ZM17 3v6m-3-3h6',
+ route:'M7 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM22 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM7 6h10a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10',
+ train:'M5 16V6Q5 3 9 3h6q4 0 4 3v10q0 2-2 2H7q-2 0-2-2ZM5 11h14M8 14.5h1m6 0h1M8 18l-3 3m11-3 3 3M12 3v8',
+ bed:'M2 19V5m0 11h20v3m0-3v-4q0-3-3-3h-8v7M5 11a2 2 0 1 1 4 0 2 2 0 1 1-4 0Z',
+ seat:'M5 4l2 11h11l2 5M3 8l2 11h10M10 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0Z',
+ check:'M4 13l5 5L20 6'}
+const icon=k=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+function landscape(){
+ let seed=98
+ const rand=()=> (seed=seed*16807%2147483647)/2147483647
+ function forest(x,y,n,h,color,slope){
+ return '<g fill="'+color+'">'+repeat(n,i=>{
+ let t=h*(.25+rand()),a=x+i*5,b=y+i*slope
+ return '<path transform="translate('+a+' '+b+') scale('+t/100+')" d="M0-100l-12 37 6-4-13 30 9-5-16 34 22-4v18h8v-18l22 4-16-34 9 5-13-30 6 4Z"/>'
+ })+'</g>'}
+ return `<svg class="sky" aria-hidden="true" viewBox="0 0 1440 380" preserveAspectRatio="none">
+ <defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#092a38"/><stop offset=".26" stop-color="#123f53"/><stop offset=".64" stop-color="#5795a0"/><stop offset="1" stop-color="#ffc38b"/></linearGradient>
+ <linearGradient id="mist"><stop stop-color="#092a38"/><stop offset=".33" stop-color="#092a38" stop-opacity=".99"/><stop offset=".59" stop-color="#092a38" stop-opacity="0"/></linearGradient>
+ <pattern id="arches" width="72" height="130" patternUnits="userSpaceOnUse"><path fill="#092735" d="M0 0h72v130h-9V52a27 30 0 0 0-54 0v78H0Z"/><path fill="#264653" d="M9 110V52a27 30 0 0 1 54 0Q49 14 18 46v64Z"/></pattern>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h1440v380H0z"/>
+ ${repeat(145,()=>`<circle cx="${420+rand()*1020}" cy="${rand()*212}" r="${rand()*1.25+.3}" fill="#ffefc6" opacity="${.25+rand()*.7}"/>`)}
+ <circle cx="1176" cy="158" r="52" fill="#ffdda6"/>
+ <path fill="#ffdbad" opacity=".65" d="M1050 182l140-4 90 4-86 2zM1120 193l154-3 49 3zM777 158l146-3 60 3z"/>
+ <path fill="#6095a0" d="M490 242l245-76 25 14 55-29 34 20 24-3 85 61 85-28 29 10 54-22 70 42 100-85 37 19 107-56v271H490Z"/>
+ <path fill="#316578" d="M574 277l114-59 31 5 64-34 55 27 36-26 17-3 55-60 12 3 19-25 34 38 13 3 14 21 18 5 42 43 24-5 43 31 109-76 20 2 52-45 22 17 42-24v265H574Z"/>
+ <path fill="#b5d3cf" d="M864 199l27-12 55-60 12 3 19-25 34 38 13 3 14 21 18 5 31 33-50-28-10-14-14-4-15-19 9 23-22-20-8-28-13 38 3-17-23 27 6-22-33 38 8-20-31 34zM1245 186l29-21 20 2 52-45 22 17 42-24-45 37-18-22-15 26-7-3-24 22-20-3z"/>
+ <path fill="#204b5c" d="M710 283l154-74 29 2 58-43-13 29 37-35 22 36 53 24 31 26 45-18 25 12 107-42 20-20 23 10 139-48v238H710Z"/>
+ <path fill="#477c84" d="M750 320l109-60 60 13 101-26 66 8 45-10 33 11 67-19 63 20 146-55v178H750Z"/>
+ <path fill="#163e4c" d="M740 322l166-73 78 21 115 56 93-31 83-42 165-55v182H740Z"/>
+ ${forest(781,315,47,37,'#163e4c',-1.1)}${forest(1220,283,50,48,'#163e4c',-1.6)}
+ <g transform="translate(769 293) rotate(-2)">
+ <path d="M0 0h690v130H0z" fill="url(#arches)"/><path stroke="#081f2c" stroke-width="9" d="M0 0h690"/>
+ ${repeat(5,i=>`<g transform="translate(${i*108-6} -32)"><rect width="106" height="25" rx="4" fill="#f3ddb1"/><path fill="#df6542" d="M0 14h106v8H0z"/><path fill="#102f40" d="M0 4h106v11H0zM4 23h99v5H4z"/>${repeat(9,j=>`<rect x="${6+j*11}" y="6" width="7" height="7" rx="1" fill="${rand()>.23?'#ffcd76':'#476775'}"/>`)}</g>`)}
+ <g transform="translate(534 -32)"><path fill="#ffe5b6" d="M0 0h62q16 0 37 18l-3 7H0Z"/><path fill="#db5839" d="M0 14h95l6 5-6 6H0Z"/><path fill="#0b2936" d="M0 4h43v10H0zm65 0h12l15 10H70zM0 24h94l-5 4H0z"/><path stroke="#ffcb70" stroke-width="7" stroke-dasharray="7 5" d="M3 9h39"/><path stroke="#fff1bc" stroke-width="3" d="M92 18h8"/></g></g>
+ <path fill="#082534" d="M0 230l646-32 84 47 108 40 127 95H0zM1190 380l144-54 106-53v107Z"/>
+ ${forest(618,217,66,79,'#082534',2.4)}${forest(1250,379,45,79,'#082534',-2.1)}
+ ${forest(1380,327,16,130,'#061e2a',-3)}
+ <path fill="url(#mist)" d="M0 0h1440v380H0z"/></svg>`
+}
+const art=landscape()
+const routes=[
+ ['14','Munich','Trieste',594,[54,89,158,235],11,4,'20:45',[
+ ['21:18','Munich Hbf'],['23:04','Innsbruck Hbf'],['23:46','Brenner Pass','1,371 m · Border crossing, no boarding'],['01:12','Bolzano / Bozen','Quiet hours'],['02:58','Verona Porta Nuova'],['05:45','Karst plateau','Sunrise'],['06:42','Trieste Centrale']]],
+ ['22','Zurich','Venice',468,[59,96,172,255],8,2,'21:10',[
+ ['21:40','Zurich HB'],['22:24','Arth-Goldau'],['00:18','Lugano','South of Gotthard Base Tunnel'],['01:35','Milan Rogoredo'],['05:10','Padua','Dawn coffee service'],['06:05','Venice Santa Lucia']]],
+ ['08','Vienna','Trieste',492,[49,82,146,220],7,2,'20:25',[
+ ['20:55','Vienna Hbf'],['22:18','Semmering','895 m · Viaduct crossing'],['23:44','Graz Hbf'],['00:52','Maribor','Border crossing'],['03:15','Ljubljana'],['06:28','Trieste Centrale']]]
+]
+const tiers=['Reclining Seat','4-Berth Couchette','Private Sleeper','Panorama Suite']
+const features=[
+ '125° recline, footrest, reading lamp, USB-C and power. Shared luggage rack.',
+ 'Lockable compartment with fresh linen, blanket, fold-down table and an outlet per berth. C1 has a step-free lower berth. C6 is ladies-only.',
+ 'Lockable cabin for two with real mattresses, a washbasin, climate control and wake-up espresso. S1 is step-free. S5 and S6 are quiet.',
+ 'Double or twin beds, full-height window, en-suite shower and WC, welcome aperitif and full breakfast for up to two.']
+const initial=()=>({step:0,line:0,rev:false,date:0,adult:1,youth:0,tier:1,chosen:[],ladies:false,breakfast:false,bikes:0,flex:false,pet:false,names:[],email:'',wake:'45 minutes before arrival',drink:'Espresso',ref:''})
+let s=initial()
+const days=Array.from({length:11},(_,i)=>{let d=new Date();d.setDate(d.getDate()+1+i);return d})
+const dateText=(i,fmt={weekday:'short',day:'numeric',month:'short'})=>days[i].toLocaleDateString('en-GB',fmt)
+const money=n=>'€'+(Number.isInteger(n)?n:n.toFixed(2))
+const count=()=>s.adult+s.youth
+const needed=()=>s.tier<2?count():Math.ceil(count()/2)
+const key=(i=s.date)=>i+13*s.line+23*Number(s.rev)
+const status=i=>[0,1,2,0,3,1,0,2,1,0][key(i)%10]
+const fare=(tier=s.tier,i=s.date)=>routes[s.line][4][tier]+[0,7,-4,3,15,9,2,-6,8,4][key(i)%10]
+const base=(tier=s.tier)=>Math.round(fare(tier)*(s.adult+.8*s.youth)*100)/100
+const extras=()=>[['Alpine Breakfast Tray',s.tier===3?0:s.breakfast?14*count():0],['Bicycle Hook × '+s.bikes,16*s.bikes],['Flexible Cancellation',s.flex?12:0],['Pet Cabin Pass',s.pet?22:0]]
+const total=()=>extras().reduce((v,e)=>v+e[1],base())
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const mins=t=>+t.slice(0,2)*60 + +t.slice(3)
+const time=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')
+function trip(){
+ const [id,a,b,km,,p,q,board,rows]=routes[s.line]
+ const start=s.rev?[1270,1290,1260][s.line]:mins(rows[0][0])
+ const duration=1440+mins(rows.at(-1)[0])-mins(rows[0][0])
+ const span=s.rev&&s.line===1?525:duration
+ const stops=s.rev?rows.slice().reverse().map(([t,name,note])=>{
+ const elapsed=(mins(rows.at(-1)[0])-mins(t)+1440)%1440
+ return [time(start+Math.round(elapsed*span/duration)),name,['Sunrise','Dawn coffee service','Quiet hours'].includes(note)?'':note]
+ }):rows
+ return {id,from:s.rev?b:a,to:s.rev?a:b,km,stops,dep:time(start),arr:time(start+span),duration:Math.floor(span/60)+'h '+span%60+'m',platform:s.rev?q:p,end:s.rev?p:q,board:s.rev?time(start-30):board}
+}
+function header(){
+ const t=trip()
+ $('header').className=s.step?'compact':''
+ $('header').innerHTML=art+`<div class="wrap"><div class="bar"><div class="mark"><svg width="48" height="35" viewBox="0 0 48 35" aria-hidden="true"><path fill="#ffbf7c" d="M34 1a16 16 0 1 1-17 23h9a13 13 0 0 0 8-23Z"/><path stroke="currentColor" stroke-width="3" d="M0 19h26M7 13h21M15 7h15"/></svg>Nachtlinie</div>
+ <nav class="steps" aria-label="Booking">${['Journey','Coach','Travelers','Ticket'].map((x,i)=>`<button class="step ${s.step===i?'active':''}" aria-label="${x}" ${i===s.step?'aria-current="step"':''} ${i>=s.step?'disabled':''} data-act="step" data-n="${i}"><b>${i<s.step?icon('check'):i+1}</b><span>${x}</span></button>`).join('')}</nav></div>
+ <div class="hero">${s.step?'':`<div class="inline"><label class="line">${icon('train')} Line NL ${t.id} ${icon('down')}<select id="line" aria-label="Choose line" title="Choose line">${routes.map(([id,a,b],i)=>`<option value="${i}" ${s.line===i?'selected':''}>NL ${id} · ${s.rev?b:a} → ${s.rev?a:b}</option>`).join('')}</select></label><button class="switch" data-act="reverse" aria-label="Reverse direction" title="Reverse direction">${icon('swap')}</button></div>`}
+ <h1>${t.from}<svg viewBox="0 0 70 46" aria-label="to" role="img"><path stroke="currentColor" stroke-width="3" fill="none" d="M1 23h65M46 3l20 20-20 20"/></svg>${t.to}</h1>
+ <div class="tags"><span>${icon('moon')}${t.dep} – ${t.arr}<sup>+1</sup></span><span>${icon('clock')}${t.duration}</span><span>${icon('route')}${t.km} km</span></div></div></div>`
+}
+const button=(act,content,cls='',n='',label='',disabled=false)=>`<button type="button" class="${cls}" data-act="${act}" data-n="${n}" ${label?'aria-label="'+label+'"':''} ${disabled?'disabled':''}>${content}</button>`
+function counter(field,label,max){
+ const v=s[field],bike=field==='bikes'
+ return `<div class="count">${button(field,'−','',-1,'Remove '+label,!v||(!bike&&count()===1))}<b>${v}</b>${button(field,'+','',1,'Add '+label,bike?v===max:count()===4)}</div>`
+}
+function journey(){
+ const t=trip(),month=i=>dateText(i,{month:'short'}),cross=month(0)!==month(9)
+ return `<div class="layout"><details class="schedule" ${matchMedia('(min-width:851px)').matches?'open':''}><summary class="row"><h2>Timetable</h2>${icon('down')}</summary>
+ <div class="stops">${t.stops.map(([hr,name,note],i)=>{
+ const last=i===t.stops.length-1,pass=/Brenner|Karst|Semmering/.test(name)
+ const detail=!i?'Platform '+t.platform+' · Boarding '+t.board:last?'Platform '+t.end:note
+ return `<div class="stop ${!i||last?'edge':pass?'pass':''}"><time>${hr}${hr<t.dep?'<sup>+1</sup>':''}</time><i></i><div>${name}${detail?'<small>'+detail+'</small>':''}</div></div>`
+ }).join('')}</div></details>
+ <section><div class="row"><h2>Departure</h2><div class="inline tight"><b class="month">${cross?month(0)+' – '+month(9):dateText(0,{month:'long'})} ${days[9].getFullYear()}</b>
+ ${button('slide',icon('back'),'circle',-1,'Earlier dates')}${button('slide',icon('next'),'circle',1,'Later dates')}</div></div>
+ <div class="dates" aria-label="Departure dates">${repeat(10,i=>`<button class="date" data-act="date" data-n="${i}" aria-pressed="${s.date===i}" aria-label="${dateText(i)}, from ${money(fare(0,i))}, ${['Available','Few berths','Quiet night','Almost full'][status(i)]}"><span>${dateText(i,{weekday:'short'})} ${days[i].getDate()}${cross?' '+month(i):''}</span><strong>${money(fare(0,i))}</strong><small><i class="dot ${['','warn','quiet','full'][status(i)]}"></i>${['Available','Few berths','Quiet night','Almost full'][status(i)]}</small></button>`)}</div>
+ <div class="travelers">${['adult','youth'].map((field,i)=>`<div class="row"><div><h3>${i?'Youth':'Adults'}</h3><small>${i?'Under 26 · −20%':'Full fare'}</small></div>${counter(field,field,4)}</div>`).join('')}</div>
+ <div class="row total" aria-live="polite"><div><b>${dateText(s.date)}</b> · ${count()} traveler${count()>1?'s':''}</div><div>From <span class="amount">${money(base(0))}</span></div></div>
+ ${button('step','Choose accommodation '+icon('arrow'),'cta',1)}</section></div>`
+}
+function inventory(){
+ const tier=s.tier,n=[24,24,6,3][tier],occupied=[[7,15,4,19],[6,14,3,18],[1,3,0,4],[1,1,0,1]][tier][status(s.date)]
+ const ranking=Array.from({length:n},(_,i)=>i)
+ let seed=key()*317+73+tier*81
+ for(let i=n-1;i>0;i--){
+ seed=seed*16807%2147483647
+ let j=seed%(i+1)
+ ;[ranking[i],ranking[j]]=[ranking[j],ranking[i]]
+ }
+ const busy=new Set(ranking.slice(0,occupied))
+ return ranking.map((_,i)=>{
+ const room=tier<2?Math.floor(i/4)+1:i+1,pos=i%4
+ const id=[String(i+1).padStart(2,'0'),String(room*10+pos+1),'S'+room,'P'+room][tier]
+ const detail=[
+ (pos===0||pos===3?'Window':'Aisle')+' · '+(room<5?'Table':'Solo · Quiet zone'),
+ 'C'+room+' · '+(pos<2?'Lower':'Upper')+(i===0?' · Step-free':'')+(room===6?' · Ladies only':''),
+ 'Private cabin · 1–2 travelers'+(i===0?' · Step-free':room>4?' · Quiet zone':''),
+ 'Suite · Double or twin · 1–2 travelers'
+ ][tier]
+ return {id,detail,room,busy:busy.has(i),pos}
+ })
+}
+function unit(u){
+ const selected=s.chosen.includes(u.id)
+ const info=u.id+' · '+u.detail+' · '+(u.busy?'Occupied':selected?'Selected':'Available')
+ return `<button type="button" class="unit ${s.tier>1?'large':''}" aria-label="${info}" data-info="${info}" data-act="unit" data-n="${u.id}" aria-pressed="${selected}" aria-disabled="${u.busy}">${icon(selected?'check':s.tier?'bed':'seat')}${u.id}${s.tier===1?' '+(u.pos<2?'L':'U'):''}${s.tier===1&&u.id==='11'?' ♿':''}</button>`
+}
+function coach(){
+ const units=inventory(),tier=s.tier,left=needed()-s.chosen.length,kind=['seat','berth','cabin','suite'][tier]
+ const guide=left?'Select '+left+(s.chosen.length?' more':'')+' '+kind+(left===1?'':'s'):'Selection complete'
+ return `<section><h2>Accommodation</h2>
+ <div class="tiers">${tiers.map((name,i)=>`<button data-act="tier" data-n="${i}" aria-pressed="${tier===i}"><small>Car ${20+i}</small>${name}<b>${money(fare(i))} <small>per traveler</small></b></button>`).join('')}</div>
+ <p class="sub">${features[tier]}</p>
+ <div class="row planhead"><h3 aria-live="polite">${guide}</h3>${tier===1?`<label class="check"><input type="checkbox" id="ladies" ${s.ladies?'checked':''}>Ladies only</label>`:''}</div>
+ <div class="row sub" style="margin-bottom:10px">Windows ${tier===1?'<span>L · Lower &nbsp; U · Upper</span>':''}</div>
+ <div class="coach ${tier===3||s.ladies?'suites':''}">${repeat(tier===3?3:6,i=>{
+ if(s.ladies&&i!==5)return ''
+ const room=units.filter(u=>u.room===i+1)
+ return `<div class="room">${tier===1?'<b>C'+(i+1)+(i===5?' ♀':'')+'</b>':tier===0?(i<4?'Table':'Quiet') :''}${room.map((u,j)=>(tier===0&&j===2?'<small>Aisle</small>':'')+unit(u)).join('')}${tier===2?(i===0?'Step-free':i>=4?'Quiet':''):''}</div>`
+ })}<span class="aisle">${tier?'Corridor':'Windows'}</span></div>
+ <div class="legend"><span><i></i>Available</span><span><i class="picked"></i>Selected</span><span><i class="taken"></i>Occupied</span></div>
+ <p id="inspect" role="status">${s.ladies&&units.filter(u=>!u.busy&&u.room===6).length<needed()?'Too few ladies-only berths. Choose another night or clear the filter.':tier===0?'Outer rows are window seats. Rows 5 and 6 have solo seats.':''}</p>
+ <h3>Onboard extras</h3>${addons()}</section>`
+}
+function addons(){
+ return ['breakfast','bikes','flex','pet'].map((k,i)=>{
+ const included=i===0&&s.tier===3,disabled=i===3&&s.tier<2
+ const note=['Croissant, alpine cheese, jam and espresso or tea, delivered 45 minutes before arrival.','Car 20 vestibule rack · Up to two bikes.','Full refund until six hours before departure.',disabled?'Requires a private cabin or suite.':'One pass per booking.'][i]
+ return `<div class="row extra"><div><b>${i===1?'Bicycle Hook':extras()[i][0]}</b><small>${note}</small></div>
+ <div class="inline"><span>${included?'Included · €0':['€14 each','€16 each','€12','€22'][i]}</span>${i===1?counter('bikes','bike',2):`<input type="checkbox" id="${k}" aria-label="${extras()[i][0]}" ${s[k]||included?'checked':''} ${included||disabled?'disabled':''}>`}</div></div>`
+ }).join('')
+}
+function summary(){
+ const t=trip(),remaining=needed()-s.chosen.length
+ return `<aside><div class="row"><h3>NL ${t.id} · ${dateText(s.date)}</h3>${button('step','Edit trip','link',0)}</div>
+ <div class="row"><span>${s.adult} adult${s.adult===1?'':'s'}${s.youth?', '+s.youth+' youth':''}</span>${s.step===2?button('step','Edit coach','link',1):''}</div>
+ <div class="row"><div>${tiers[s.tier]}<small>Car ${20+s.tier}${s.chosen.length?' · '+s.chosen.join(', '):''}</small></div><b>${money(base())}</b></div>
+ ${extras().map(([name,value],i)=>value||i===0&&s.tier===3?`<div class="row sub"><span>${name}</span><span>${value?money(value):'Included'}</span></div>`:'').join('')}
+ <div class="row total" aria-live="polite">Total <span class="amount">${money(total())}</span></div>
+ ${s.step===1?button('step',(remaining?'Select '+remaining+' more':'Traveler details')+icon('arrow'),'cta',2,'',!!remaining):'<button class="cta" type="submit" form="checkout">Confirm booking '+icon('check')+'</button><small style="margin-top:10px">Sample reservation. No payment will be taken.</small>'}</aside>`
+}
+function form(){
+ const select=(name,label,opts)=>`<label>${label}<select name="${name}">${opts.map(v=>`<option ${v===s[name]?'selected':''}>${v}</option>`).join('')}</select></label>`
+ return `<section><div class="row formhead"><h2>Traveler details</h2>${button('fill','Fill sample traveler','link')}</div>
+ <form id="checkout" class="fields">
+ ${repeat(count(),i=>`<label>Full name · ${i<s.adult?'Adult':'Youth'} ${i+1}<input required maxlength="80" name="name${i}" value="${esc(s.names[i])}" autocomplete="section-person${i} name"></label>`)}
+ <label class="wide">Email<input type="email" name="email" value="${esc(s.email)}" required autocomplete="email" maxlength="160" pattern=".+@.+[.].+" title="Enter an email address with a domain, such as name@example.org"></label>
+ ${select('wake','Wake-up call',['No call','30 minutes before arrival','45 minutes before arrival','60 minutes before arrival'])}
+ ${select('drink','Morning drink',['Espresso','Tea','No drink'])}</form></section>`
+}
+function ticket(){
+ const t=trip(),names=s.names.slice(0,count()).map(esc)
+ const codes=s.ref.split('').map(c=>c.charCodeAt(0).toString(2).padStart(8,'0')).join('101')
+ return `<article class="ticket"><div class="row"><h2>Boarding pass</h2><b>${s.ref}</b></div>
+ <div class="row">${[0,1].map(i=>`<div><small>${dateText(s.date+i)} · Platform ${i?t.end:t.platform}</small><div class="amount">${i?t.arr+'<sup>+1</sup>':t.dep}</div><b>${t.stops.at(i?-1:0)[1]}</b></div>`).join(icon('arrow'))}</div>
+ <p>NL ${t.id} · Boarding ${t.board} · Car ${20+s.tier}<br><b>${tiers[s.tier]} · ${s.chosen.join(', ')}</b></p>
+ <p>${names.join(', ')}</p><p>${extras().filter((e,i)=>e[1]||i===0&&s.tier===3).map(e=>e[0]).join(' · ')}</p>
+ <small>${s.wake==='No call'?'No wake-up call':'Wake-up '+s.wake} · ${s.drink}</small>
+ <div class="row total">Total paid <b class="amount">${money(total())}</b></div>
+ <svg class="barcode" viewBox="0 0 ${codes.length*4} 60" preserveAspectRatio="none" role="img" aria-label="Barcode ${s.ref}">${repeat(codes.length,i=>`<rect x="${4*i}" width="${codes[i]==='1'?3:1}" height="60" fill="#102e39"/>`)}</svg>
+ <div class="row" style="margin:18px 0 0">${button('step','Modify booking','link',0)}${button('new','Start new booking','link')}</div></article>`
+}
+function dateControls(){
+ const strip=$('.dates')
+ if(!strip)return
+ $('[data-act="slide"][data-n="-1"]').disabled=strip.scrollLeft<2
+ $('[data-act="slide"][data-n="1"]').disabled=strip.scrollWidth-strip.clientWidth-strip.scrollLeft<2
+}
+function render(navigate=false,focus=''){
+ const expanded=$('.schedule')?.open
+ const previous=$('.dates')?.scrollLeft
+ if(navigate||!s.step||!$('header').innerHTML)header()
+ $('main').innerHTML=s.step===0?journey():s.step===3?ticket():'<div class="layout booking">'+(s.step===1?coach():form())+summary()+'</div>'
+ const strip=$('.dates')
+ if(strip){
+ if(expanded!==undefined)$('.schedule').open=expanded
+ strip.scrollLeft=previous??Math.max(0,s.date-1)*($('.date').offsetWidth+8)
+ strip.onscroll=dateControls
+ dateControls()
+ }
+ if(navigate){
+ $('main').focus({preventScroll:true})
+ window.scrollTo(0,0)
+ }else if(focus){
+ const target=$(focus)
+ if(target?.disabled)target.closest('.count')?.querySelector('button:not(:disabled)')?.focus({preventScroll:true})
+ else target?.focus({preventScroll:true})
+ }
+}
+function resetUnits(){s.chosen=[];s.ladies=false}
+document.addEventListener('click',event=>{
+ const b=event.target.closest('button[data-act]')
+ if(!b||b.disabled||b.getAttribute('aria-disabled')==='true')return
+ const {act,n}=b.dataset
+ let focus='[data-act="'+act+'"]'+(n==null?'':'[data-n="'+n+'"]')
+ switch(act){
+ case 'step':s.step=+n;return render(true)
+ case 'reverse':s.rev=!s.rev;resetUnits();break
+ case 'slide':$('.dates').scrollBy({left:+n*($('.date').offsetWidth+8)*(innerWidth<=650?3:5),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return
+ case 'date':if(s.date!==+n)resetUnits();s.date=+n;break
+ case 'adult':case 'youth':case 'bikes':s[act]+=+n;s.chosen=s.chosen.slice(0,needed());break
+ case 'tier':if(s.tier!==+n)resetUnits();s.tier=+n;if(s.tier<2)s.pet=false;break
+ case 'unit':
+ if(s.chosen.includes(n))s.chosen=s.chosen.filter(id=>id!==n)
+ else if(needed()===1)s.chosen=[n]
+ else if(s.chosen.length<needed())s.chosen.push(n)
+ else{$('#inspect').textContent='Deselect a place before choosing another.';return}
+ break
+ case 'fill':s.names=['Alex Winter','Charlie Chen','Mira Novak','Theo Berg'];s.email='alex@example.org';break
+ case 'new':s=initial();return render(true)
+ }
+ render(false,focus)
+})
+document.addEventListener('change',({target:e})=>{
+ if(e.id==='line'){s.line=+e.value;s.ref="";resetUnits()}
+ else if(['ladies','breakfast','flex','pet'].includes(e.id)){
+ s[e.id]=e.checked
+ if(e.id==='ladies'&&s.ladies)s.chosen=s.chosen.filter(id=>id.startsWith('6'))
+ }else return
+ render(false,'#'+e.id)
+})
+document.addEventListener('input',({target:e})=>{
+ if(e.form?.id!=='checkout')return
+ if(e.name.startsWith('name')){
+ s.names[+e.name.slice(4)]=e.value
+ e.setCustomValidity(/\p{L}/u.test(e.value.trim())?'':'Enter the traveler’s name.')
+ }else if(['email','drink','wake'].includes(e.name))s[e.name]=e.value
+})
+document.addEventListener('submit',e=>{
+ e.preventDefault()
+ const formData=new FormData(e.target)
+ for(let i=0;i<count();i++){
+ const name=formData.get('name'+i).trim()
+ if(!/\p{L}/u.test(name)){
+ const field=e.target.elements['name'+i]
+ field.setCustomValidity('Enter the traveler’s name.');field.reportValidity();return
+ }
+ s.names[i]=name
+ }
+ for(const field of ['email','wake','drink'])s[field]=formData.get(field)
+ s.ref||='NL-'+trip().id+'-'+Math.floor(1000+Math.random()*9000)
+ s.step=3
+ render(true)
+})
+for(const type of ['mouseover','focusin'])document.addEventListener(type,e=>{
+ const u=e.target.closest('[data-info]')
+ if(u)$('#inspect').textContent=u.dataset.info
+})
+window.addEventListener('resize',dateControls)
+matchMedia('(min-width:851px)').addEventListener('change',e=>{if($('.schedule'))$('.schedule').open=e.matches})
+render()
+</script></body></html>

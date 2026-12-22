@@ -1,0 +1,49 @@
+Act as the implementation sub-agent for this task.
+
+CONDITION: BASELINE (NO SKILLS)
+Do NOT invoke, read, or use ANY installed skills (`web-design-guidelines`, `playwright`, `verification-before-completion`, `antialgorithm`, `tdd`, etc.). Build this purely from your own native capabilities and judgment.
+
+ASSIGNMENT:
+Project: Alpinum 2140m — High-Altitude Seed Bank, Botanical Herbarium & Alpine Field Station (Val Bregaglia, Graubünden, Switzerland)
+
+Build a complete, responsive, production-grade website for **Alpinum 2140m**, an independent high-altitude Alpine seed vault, botanical herbarium, and glaciological weather station perched at 2,140 m in Val Bregaglia, Graubünden.
+
+Backend scope: Purely client-side (no server/database needed; plain static HTML/CSS/JS, or a frontend build compiled into static files). Put all your craft into layout, typography, visual hierarchy, art direction, custom visual/data artifacts, responsive behavior (desktop 1440px and mobile 390px), accessibility, and interactive polish.
+
+Required sections & interactive features:
+1. Hero & Station Telemetry: Establish the station's scientific-editorial craft immediately above the fold, with clear navigation, primary action (Jump to Seed Request / Explore Herbarium), and a refined station telemetry readout (elevation 2,140 m, vault temperature −18.4 °C, vault relative humidity 14%, barometric pressure, accession count).
+2. Interactive Elevation Band Explorer: An interactive alpine cross-section / elevation profile spanning 5 altitude zones: 1,400 m (Subalpine Larch), 1,850 m (Krummholz), 2,140 m (Field Station & Vault), 2,600 m (Alpine Tundra), and 3,100 m (Nival Zone). Selecting or scrubbing a zone updates microclimate specs (mean July/Jan temp, snow-free days, soil pH, wind exposure) and highlights representative endemic species.
+3. Herbarium & Seed Vault Index (Filterable Catalog + Detail Sheet): 8 real Alpine flora specimens (*Gentiana acaulis*, *Androsace alpina*, *Eritrichium nanum*, *Leontopodium nivale*, *Saxifraga oppositifolia*, *Soldanella alpina*, *Campanula cenisia*, *Ranunculus glacialis*). Filterable by Elevation Zone and Conservation Status (Least Concern, Vulnerable, Critically Endangered) plus text search. Clicking a specimen opens a detailed Herbarium Sheet / Vault Dossier (modal or drawer) with accession code, custom botanical visual/specimen card, germination protocol (cold stratification weeks, temperature °C, light requirement), 1,000-seed weight, viability %, and collection coordinates.
+4. Interactive Seed-Request & Germination Protocol Builder (Client-Side UI): Researchers/gardens select 1–4 specimens from the vault, institution type (University, Botanical Garden, Ecological Restoration), seed quantity (50 / 250 / 1,000 seeds), and target sowing month. Live output shows a visual month-by-month Stratification → Sowing → Emergence timeline, required CITES/Nagoya permit note, total seed mass, and a working inline accession request submission with validation and confirmation reference (`ALP-2026-XXXX`).
+5. Fieldwork Dispatches & Seasonal Expeditions: 4 upcoming summer/autumn botanical survey expeditions (date, target elevation, focus species, spots left out of 8 — include 1 full/waitlist state) with a working client-side spot reservation modal that decrements remaining spots and persists in `localStorage`.
+6. Vault Architecture, Access & Colophon Footer: Coordinates (`46°23'14"N 9°41'08"E`), cableway/trail access season (June–October), cold-storage power redundancy specs, seed deposit guidelines, and institutional contact.
+
+Deliverable: Write ALL files inside `round2-baseline`. If you use a bundler, run the build so `dist/index.html` is ready to serve statically; otherwise make `index.html` directly servable. Do NOT read or modify anything inside `round2-with-skills/`. When done, report the entry file path and a brief summary of your design choices.
+
+----------
+
+Act as the implementation sub-agent for this task.
+
+CONDITION: NEW LEAN SKILL STACK (web-design-guidelines + playwright + verification-before-completion)
+Use our newly installed lean skill stack deliberately and efficiently:
+1. Build the complete website with your own best art direction and craft (do NOT invoke `antialgorithm` or any palette-dealer skill).
+2. After building, run a single concise review pass against `~/skills/web-design-guidelines/SKILL.md` (fix any concrete UI, keyboard, focus, contrast, motion, or accessibility findings it surfaces).
+3. Verify the finished page in headless Chromium (using `~/skills/playwright/SKILL.md` or Playwright Chromium at Chromium with `TMPDIR=/tmp` and `--no-sandbox`) in a **bounded 1–2 pass check** (desktop 1440×900 + mobile 390×844 + interactive smoke test).
+4. Follow `~/skills/verification-before-completion/SKILL.md` before reporting done.
+
+ASSIGNMENT:
+Project: Alpinum 2140m — High-Altitude Seed Bank, Botanical Herbarium & Alpine Field Station (Val Bregaglia, Graubünden, Switzerland)
+
+Build a complete, responsive, production-grade website for **Alpinum 2140m**, an independent high-altitude Alpine seed vault, botanical herbarium, and glaciological weather station perched at 2,140 m in Val Bregaglia, Graubünden.
+
+Backend scope: Purely client-side (no server/database needed; plain static HTML/CSS/JS, or a frontend build compiled into static files). Put all your craft into layout, typography, visual hierarchy, art direction, custom visual/data artifacts, responsive behavior (desktop 1440px and mobile 390px), accessibility, and interactive polish.
+
+Required sections & interactive features:
+1. Hero & Station Telemetry: Establish the station's scientific-editorial craft immediately above the fold, with clear navigation, primary action (Jump to Seed Request / Explore Herbarium), and a refined station telemetry readout (elevation 2,140 m, vault temperature −18.4 °C, vault relative humidity 14%, barometric pressure, accession count).
+2. Interactive Elevation Band Explorer: An interactive alpine cross-section / elevation profile spanning 5 altitude zones: 1,400 m (Subalpine Larch), 1,850 m (Krummholz), 2,140 m (Field Station & Vault), 2,600 m (Alpine Tundra), and 3,100 m (Nival Zone). Selecting or scrubbing a zone updates microclimate specs (mean July/Jan temp, snow-free days, soil pH, wind exposure) and highlights representative endemic species.
+3. Herbarium & Seed Vault Index (Filterable Catalog + Detail Sheet): 8 real Alpine flora specimens (*Gentiana acaulis*, *Androsace alpina*, *Eritrichium nanum*, *Leontopodium nivale*, *Saxifraga oppositifolia*, *Soldanella alpina*, *Campanula cenisia*, *Ranunculus glacialis*). Filterable by Elevation Zone and Conservation Status (Least Concern, Vulnerable, Critically Endangered) plus text search. Clicking a specimen opens a detailed Herbarium Sheet / Vault Dossier (modal or drawer) with accession code, custom botanical visual/specimen card, germination protocol (cold stratification weeks, temperature °C, light requirement), 1,000-seed weight, viability %, and collection coordinates.
+4. Interactive Seed-Request & Germination Protocol Builder (Client-Side UI): Researchers/gardens select 1–4 specimens from the vault, institution type (University, Botanical Garden, Ecological Restoration), seed quantity (50 / 250 / 1,000 seeds), and target sowing month. Live output shows a visual month-by-month Stratification → Sowing → Emergence timeline, required CITES/Nagoya permit note, total seed mass, and a working inline accession request submission with validation and confirmation reference (`ALP-2026-XXXX`).
+5. Fieldwork Dispatches & Seasonal Expeditions: 4 upcoming summer/autumn botanical survey expeditions (date, target elevation, focus species, spots left out of 8 — include 1 full/waitlist state) with a working client-side spot reservation modal that decrements remaining spots and persists in `localStorage`.
+6. Vault Architecture, Access & Colophon Footer: Coordinates (`46°23'14"N 9°41'08"E`), cableway/trail access season (June–October), cold-storage power redundancy specs, seed deposit guidelines, and institutional contact.
+
+Deliverable: Write ALL files inside `round2-with-skills`. If you use a bundler, run the build so `dist/index.html` is ready to serve statically; otherwise make `index.html` directly servable. Do NOT read or modify anything inside `round2-baseline/`. When done, report the entry file path, your design choices, and what the `web-design-guidelines` + browser check caught and fixed.

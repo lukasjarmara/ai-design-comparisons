@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 700" width="500" height="700" role="img">
+  <rect width="500" height="700" fill="#1D2228"/>
+  
+  <rect x="0" y="0" width="500" height="700" fill="#1D2228"/>
+  <g fill="#2A313A">
+    <rect x="44" y="60" width="84" height="110"/><rect x="154" y="60" width="84" height="110"/><rect x="264" y="60" width="84" height="110"/><rect x="374" y="60" width="84" height="110"/>
+    <rect x="44" y="200" width="84" height="110"/><rect x="154" y="200" width="84" height="110"/><rect x="374" y="200" width="84" height="110"/>
+    <rect x="44" y="340" width="84" height="110"/><rect x="154" y="340" width="84" height="110"/><rect x="264" y="340" width="84" height="110"/><rect x="374" y="340" width="84" height="110"/>
+    <rect x="44" y="480" width="84" height="110"/><rect x="154" y="480" width="84" height="110"/><rect x="264" y="480" width="84" height="110"/><rect x="374" y="480" width="84" height="110"/>
+  </g>
+  <polygon points="264,310 348,310 470,700 130,700" fill="#E6B83A" opacity="0.22"/>
+  <rect x="264" y="200" width="84" height="110" fill="#E6B83A"/>
+  <line x1="306" y1="200" x2="306" y2="310" stroke="#1D2228" stroke-width="5"/>
+  <line x1="264" y1="255" x2="348" y2="255" stroke="#1D2228" stroke-width="5"/>
+  <rect x="44" y="628" width="414" height="8" fill="#EAEBE6" opacity="0.35"/>
+
+</svg>

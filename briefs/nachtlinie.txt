@@ -1,0 +1,111 @@
+# Nachtlinie — Overnight Sleeper Rail Website Specification
+
+## Product
+**Nachtlinie** is an independent European overnight sleeper rail service connecting Alpine cities to the Adriatic and Venetian Lagoon. The website combines **overnight journey exploration** with a **working sleeper-berth reservation flow**.
+
+## Creative Direction & Text Discipline
+- **Visual Freedom**: Aesthetic direction, theme (light, dark, warm editorial, nocturnal, Swiss timetable, etc.), color palette, typography, and layout architecture are open so each implementation showcases original UI/UX judgment.
+- **Text Discipline (mandatory)**: Justify every piece of text. Keep only copy that does a real job for the traveler. No filler eyebrows, kickers, decorative subtitles, "Overview" / "Features" / "Section 01" headings, or captions that restate a heading.
+
+## Routes & Schedules
+Provide **3 selectable lines** plus a **reverse-direction toggle**:
+
+1. **NL 14 · Munich → Trieste** (594 km, 9h 24m)
+   - `21:18` Munich Hbf (Platform 11, boarding 20:45)
+   - `23:04` Innsbruck Hbf
+   - `23:46` Brenner Pass (1,371 m — alpine crest / border pass-through, no boarding)
+   - `01:12 +1` Bolzano / Bozen (quiet hours)
+   - `02:58 +1` Verona Porta Nuova
+   - `05:45 +1` Karst plateau sunrise
+   - `06:42 +1` Trieste Centrale (Platform 4)
+   - Base fares (Reclining / Couchette / Private Sleeper / Panorama Suite): €54 / €89 / €158 / €235
+
+2. **NL 22 · Zurich → Venice** (468 km, 8h 25m)
+   - `21:40` Zurich HB (Platform 8, boarding 21:10)
+   - `22:24` Arth-Goldau
+   - `00:18 +1` Lugano (south of Gotthard Base Tunnel)
+   - `01:35 +1` Milan Rogoredo
+   - `05:10 +1` Padua (dawn coffee service)
+   - `06:05 +1` Venice Santa Lucia (Platform 2)
+   - Base fares (Reclining / Couchette / Private Sleeper / Panorama Suite): €59 / €96 / €172 / €255
+
+3. **NL 08 · Vienna → Trieste** (492 km, 9h 33m)
+   - `20:55` Vienna Hbf (Platform 7, boarding 20:25)
+   - `22:18` Semmering (895 m viaduct crossing)
+   - `23:44` Graz Hbf
+   - `00:52 +1` Maribor (border crossing)
+   - `03:15 +1` Ljubljana
+   - `06:28 +1` Trieste Centrale (Platform 2)
+   - Base fares (Reclining / Couchette / Private Sleeper / Panorama Suite): €49 / €82 / €146 / €220
+
+- **Reverse-direction toggle**: Swaps origin and destination and mirrors the overnight schedule (departing ~21:00–21:30, arriving ~06:15–06:50 +1).
+
+## Departure Date & Travelers
+- **10-day selectable departure strip/calendar**: Show date-specific fare variations and availability status (`Available`, `Few berths`, `Quiet night`, `Almost full`). Changing route or date deterministically updates fares and pre-occupied berths on the coach map.
+- **Travelers**: **1–4 travelers**, with an Adult / Under-26 Youth (-20%) breakdown (or toggle) so pricing responds accurately.
+
+## Accommodation Tiers & Interactive Coach/Berth Map
+Provide **4 accommodation tiers** with an interactive coach floorplan:
+
+- **Car 20 · Reclining Seat**: 125° recline, footrest, reading lamp, USB-C/power, shared luggage rack. Select individual seats matching traveler count (Window/Aisle, Table/Solo, Quiet zone).
+- **Car 21 · 4-Berth Couchette**: Lockable 4-bunk compartment, fresh linen, blanket, fold-down table, outlet per berth, plus a filter/flag for Ladies-only compartment. Select individual Lower or Upper berths across 6 compartments (`C1`–`C6`, e.g. berths `11`–`14` through `61`–`64`), with realistic pre-occupied berths and 1 step-free accessible lower berth (`C1`).
+- **Car 22 · Private Sleeper Cabin**: Private lockable 1–2 person compartment, real mattress, washbasin, wake-up espresso included, climate dial. Whole-compartment booking (`S1`–`S6`; 1 cabin covers 1–2 travelers, 3–4 travelers require 2 cabins; `S1` is step-free accessible, `S5`–`S6` Quiet Zone).
+- **Car 23 · Panorama Suite**: En-suite shower & WC, double or twin beds, full-height window, welcome aperitif & full breakfast included. Whole-suite booking (`P1`–`P3`; 1 suite covers 1–2 travelers, 3–4 travelers require 2 suites).
+
+The coach floorplan must clearly differentiate:
+- Available, selected, and occupied units
+- Upper vs lower bunk (in Couchette)
+- Window vs corridor orientation
+- Accessible berth/cabin and quiet zone
+- Hover/focus inspection details and clear guidance when remaining selections are needed
+
+## Onboard Add-ons (with State Rules)
+- **Alpine Breakfast Tray** (+€14/traveler — croissant, alpine cheese, jam, espresso or tea delivered 45 min before arrival): automatically marked **Included** (€0) when Panorama Suite is selected.
+- **Bicycle Hook** (+€16/bike, qty 0–2 — Car 20 vestibule rack).
+- **Flexible Cancellation** (+€12/booking — full refund up to 6h before departure).
+- **Pet Cabin Pass** (+€22/booking — only available in Private Sleeper or Panorama Suite; cleanly disabled with a concise inline explanation when Reclining Seat or shared Couchette is selected).
+
+## Checkout & Digital Sleeper Ticket
+- Lightweight passenger details form: traveler name(s), email, wake-up call timing & morning drink preference, with clear validation AND a one-click **"Fill sample traveler"** button for frictionless testing.
+- Submitting produces a **Digital Sleeper Ticket / Boarding Pass** displaying:
+  - Booking reference (e.g. `NL-14-8492`)
+  - Route, date, midnight-crossing departure/arrival times, platform & boarding time
+  - Car and berth/compartment numbers
+  - Traveler name(s), selected add-ons, and total paid
+  - Inline SVG barcode or QR graphic
+  - Actions to **Modify booking** or **Start new booking**
+
+## Technical & Quality Requirements
+- Deliver as a **single self-contained `index.html`** (all CSS in `<style>`, all JS in `<script>`, vanilla HTML/CSS/JS, zero build steps, zero external image URLs that might fail — use crisp inline SVGs for route map, coach floorplan, icons, and ticket barcode; Google Fonts optional with strong fallback font stack).
+- Fully interactive end-to-end with zero console errors, keyboard accessible, strong contrast, and responsive from `390px` mobile to `1440px+` desktop.
+
+
+----------
+
+Act as the implementation sub-agent for this task.
+
+Read PLAN.md.
+
+Design and build the complete, working, interactive Nachtlinie website as a single self-contained HTML file at opus/index.html (inline <style> and <script>, no build step, no external images).
+
+Focus above all on UI/UX craft: distinctive visual identity, effortless hierarchy, scannable overnight timetable, intuitive interactive coach & berth map, smooth stateful booking flow, crisp responsive behavior (desktop 1440px and mobile 390px), accessibility, and strict text discipline (justify every piece of text, no filler eyebrows/kickers/decorative subtitles).
+
+Isolation rules: Read PLAN.md, then write ONLY inside opus/. Do NOT modify PLAN.md, and do NOT read, inspect, or modify any sibling directories (astra/, neon/). Do NOT start background servers or open browser windows.
+
+Reply with a brief summary of your UI/UX design choices and the path written.
+
+----------
+
+Act as the design sub-agent for this task.
+
+Load and apply both the `frontend-design` and `impeccable` skills (including `impeccable`'s `reference/new-work.md` and `reference/craft-floor.md`). Do NOT use `antialgorithm`.
+
+Read PLAN.md.
+
+Acting as lead UI/UX designer and frontend craftsperson, design and build the complete, working, interactive Nachtlinie website from scratch as a single self-contained HTML file at opus-v2/index.html (inline <style> and <script>, no build step, no external images). You MUST deliver the working index.html file, not a wireframe or text spec.
+
+Focus above all on extraordinary UI/UX craft: unmistakable visual identity, intentional typography, scannable overnight timetable across midnight, tactile and crystal-clear interactive coach & berth floorplan, smooth stateful booking flow (enforcing all add-on and cabin-capacity rules), crisp responsive behavior (1440px desktop and 390px mobile with zero horizontal overflow), keyboard accessibility, and strict text discipline (justify every piece of text, zero filler eyebrows/kickers/decorative subtitles).
+
+Isolation rules: Read PLAN.md, then write ONLY inside opus-v2/ (leave only index.html there). Do NOT modify PLAN.md, and do NOT read, inspect, or touch astra/, opus/, neon/, screenshots/, or any sibling -v2/ directories. Do NOT start persistent servers or open interactive browser windows.
+
+Reply with a brief summary of the skills loaded, your UI/UX design choices, and the path written.

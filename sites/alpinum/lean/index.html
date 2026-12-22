@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alpinum 2140 m — Seed Vault, Herbarium &amp; Field Station</title>
+<meta name="description" content="Alpinum 2140 m is an independent high-altitude seed vault, botanical herbarium and glaciological weather station in Val Bregaglia, Graubünden.">
+<meta name="theme-color" content="#ece7db">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to Main Content</a>
+
+<header class="masthead" id="top">
+  <div class="masthead__inner">
+    <a class="brand" href="#top" translate="no" aria-label="Alpinum 2140 m — back to top">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 26 11 12l5 7 5-9 9 16Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="21" cy="10" r="2.2" fill="currentColor"/></svg>
+      <span>Alpinum <span class="brand__alt">2140&nbsp;m</span></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="#bands">Elevation Bands</a></li>
+        <li><a href="#herbarium">Herbarium</a></li>
+        <li><a href="#request">Seed Request</a></li>
+        <li><a href="#expeditions">Expeditions</a></li>
+        <li><a href="#vault">The Vault</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <p class="kicker"><span translate="no">Val Bregaglia</span> · Graubünden · <span class="mono" translate="no">46°23'14"N 9°41'08"E</span></p>
+      <h1 id="hero-title" class="hero__title"><span translate="no">Alpinum</span> <span class="hero__elev">2140<small>m</small></span></h1>
+      <p class="hero__lede">An independent seed vault, botanical herbarium and glaciological weather station on the granite shelf above Vicosoprano — banking the seed of high-mountain flora while there is still snow to stratify it.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#request">Jump to Seed Request</a>
+        <a class="btn btn--ghost" href="#herbarium">Explore the Herbarium</a>
+      </div>
+    </div>
+    <figure class="hero__map" aria-labelledby="map-cap">
+      <svg id="contourMap" viewBox="0 0 520 520" role="img" aria-label="Stylised contour map of the station shelf, with the vault marked at 2,140 metres"></svg>
+      <figcaption id="map-cap" class="caption">Fig. 1 — Station shelf, 20&nbsp;m contours. Vault portal marked ⊕.</figcaption>
+    </figure>
+  </div>
+
+  <div class="telemetry" aria-labelledby="tele-title">
+    <div class="telemetry__head">
+      <h2 id="tele-title" class="telemetry__title"><span class="pulse" aria-hidden="true"></span>Station Telemetry</h2>
+      <p class="telemetry__sync mono">Sync <time id="teleTime">—</time> CET · Logger AWS-B07</p>
+    </div>
+    <dl class="telemetry__grid">
+      <div class="tcell"><dt>Elevation</dt><dd><span class="tnum" id="tElev">2,140</span><span class="unit">m a.s.l.</span></dd><p class="tnote">Benchmark LV95 #B2140</p></div>
+      <div class="tcell tcell--cold"><dt>Vault Temperature</dt><dd><span class="tnum" id="tTemp">−18.4</span><span class="unit">°C</span></dd><p class="tnote">Set point −18.0 ± 0.5&nbsp;°C</p></div>
+      <div class="tcell"><dt>Vault Rel. Humidity</dt><dd><span class="tnum" id="tRh">14</span><span class="unit">% RH</span></dd><p class="tnote">Seed eRH target ≤ 15%</p></div>
+      <div class="tcell"><dt>Barometric Pressure</dt><dd><span class="tnum" id="tPres">784.6</span><span class="unit">hPa</span></dd><p class="tnote" id="tPresTrend">Steady, 3&nbsp;h</p></div>
+      <div class="tcell"><dt>Accessions Banked</dt><dd><span class="tnum" id="tAcc">4,812</span><span class="unit">lots</span></dd><p class="tnote">312 taxa · 41 deposits 2026</p></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ ELEVATION BANDS ============ -->
+<section class="section" id="bands" aria-labelledby="bands-title">
+  <header class="section__head">
+    <p class="section__no mono">§ 01</p>
+    <h2 id="bands-title">Elevation Band Explorer</h2>
+    <p class="section__dek">A transect from the larch woods of the valley floor to the nival scree beneath Piz Cengalo. Select or scrub a band to read its microclimate and the flora it shelters.</p>
+  </header>
+
+  <div class="bands">
+    <div class="profile">
+      <div class="profile__stage">
+        <svg id="profileSvg" viewBox="0 0 1200 440" role="img" aria-label="Cross-section of the Bregaglia slope from 1,400 to 3,100 metres, divided into five altitude zones"></svg>
+        <div class="profile__markers" id="profileMarkers"></div>
+      </div>
+      <div class="scrub">
+        <label for="bandRange" class="scrub__label">Scrub Altitude</label>
+        <input type="range" id="bandRange" min="0" max="4" step="1" value="2" aria-describedby="bandRangeOut">
+        <output id="bandRangeOut" class="mono" for="bandRange">2,140 m</output>
+      </div>
+      <ol class="rail" id="zoneRail" aria-label="Altitude zones"></ol>
+    </div>
+
+    <article class="zonecard" id="zoneCard" aria-live="polite">
+      <!-- populated by JS -->
+    </article>
+  </div>
+</section>
+
+<!-- ============ HERBARIUM ============ -->
+<section class="section section--sheet" id="herbarium" aria-labelledby="herb-title">
+  <header class="section__head">
+    <p class="section__no mono">§ 02</p>
+    <h2 id="herb-title">Herbarium &amp; Seed Vault Index</h2>
+    <p class="section__dek">Eight priority accessions from the 2024–2026 collecting seasons, each vouchered with a pressed sheet and banked at −18&nbsp;°C. Open any sheet for its full vault dossier and germination protocol.</p>
+  </header>
+
+  <form class="filters" id="filters" role="search" aria-label="Filter specimens" onsubmit="return false">
+    <div class="field field--search">
+      <label for="q">Search</label>
+      <input id="q" name="q" type="search" placeholder="e.g. “Gentiana” or ALP-24…" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="fZone">Elevation Zone</label>
+      <select id="fZone" name="zone">
+        <option value="">All Zones</option>
+      </select>
+    </div>
+    <fieldset class="field chips" aria-describedby="statusHint">
+      <legend>Conservation Status</legend>
+      <span id="statusHint" class="visually-hidden">Choose one status or All</span>
+      <label class="chip"><input type="radio" name="status" value="" checked><span>All</span></label>
+      <label class="chip chip--lc"><input type="radio" name="status" value="LC"><span>Least Concern</span></label>
+      <label class="chip chip--vu"><input type="radio" name="status" value="VU"><span>Vulnerable</span></label>
+      <label class="chip chip--cr"><input type="radio" name="status" value="CR"><span>Critically Endangered</span></label>
+    </fieldset>
+  </form>
+  <p class="results mono" id="resultCount" aria-live="polite">8 of 8 accessions</p>
+  <ul class="catalog" id="catalog"></ul>
+  <div class="empty" id="emptyState" hidden>
+    <p><strong>No accessions match those filters.</strong> Try another zone or status, or</p>
+    <button type="button" class="btn btn--ghost btn--sm" id="clearFilters">Clear All Filters</button>
+  </div>
+</section>
+
+<!-- ============ SEED REQUEST ============ -->
+<section class="section" id="request" aria-labelledby="req-title">
+  <header class="section__head">
+    <p class="section__no mono">§ 03</p>
+    <h2 id="req-title">Seed Request &amp; Germination Protocol Builder</h2>
+    <p class="section__dek">Universities, botanical gardens and restoration practitioners may request up to four accessions per season. The protocol below updates as you compose your request.</p>
+  </header>
+
+  <div class="builder">
+    <form id="reqForm" class="reqform" novalidate>
+      <fieldset class="step" id="fsSpecimens" aria-describedby="specErr specHint">
+        <legend><span class="step__n mono">1</span> Select Accessions <span class="muted" id="specHint">(1–4)</span></legend>
+        <div class="pickgrid" id="specPicker"></div>
+        <p class="err" id="specErr" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="step" aria-describedby="instErr">
+        <legend><span class="step__n mono">2</span> Institution Type</legend>
+        <div class="seg">
+          <label><input type="radio" name="inst" value="University" required><span>University</span></label>
+          <label><input type="radio" name="inst" value="Botanical Garden"><span>Botanical Garden</span></label>
+          <label><input type="radio" name="inst" value="Ecological Restoration"><span>Ecological Restoration</span></label>
+        </div>
+        <p class="err" id="instErr" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="step" aria-describedby="qtyErr">
+        <legend><span class="step__n mono">3</span> Seeds per Accession</legend>
+        <div class="seg seg--qty">
+          <label><input type="radio" name="qty" value="50" checked><span><b class="mono">50</b> seeds</span></label>
+          <label><input type="radio" name="qty" value="250"><span><b class="mono">250</b> seeds</span></label>
+          <label><input type="radio" name="qty" value="1000"><span><b class="mono">1,000</b> seeds</span></label>
+        </div>
+        <p class="err" id="qtyErr" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="step step--row">
+        <div class="field">
+          <label for="month"><span class="step__n mono">4</span> Target Sowing Month</label>
+          <select id="month" name="month"></select>
+        </div>
+      </div>
+
+      <fieldset class="step">
+        <legend><span class="step__n mono">5</span> Requesting Researcher</legend>
+        <div class="formgrid">
+          <div class="field">
+            <label for="rName">Full Name</label>
+            <input id="rName" name="name" type="text" autocomplete="name" placeholder="e.g. Dr. Anna Ganzoni…" aria-describedby="rNameErr">
+            <p class="err" id="rNameErr" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="rOrg">Institution</label>
+            <input id="rOrg" name="organization" type="text" autocomplete="organization" placeholder="e.g. Botanischer Garten Zürich…" aria-describedby="rOrgErr">
+            <p class="err" id="rOrgErr" aria-live="polite"></p>
+          </div>
+          <div class="field field--wide">
+            <label for="rEmail">Institutional Email</label>
+            <input id="rEmail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="name@institution.org…" aria-describedby="rEmailErr">
+            <p class="err" id="rEmailErr" aria-live="polite"></p>
+          </div>
+          <div class="field field--wide">
+            <label for="rPurpose">Intended Use <span class="muted">(optional)</span></label>
+            <textarea id="rPurpose" name="purpose" rows="3" autocomplete="off" placeholder="e.g. Germination trials for a snowbed restoration plot…"></textarea>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="rAgree" name="agree" aria-describedby="rAgreeErr"><span>I confirm the material will be used for non-commercial research or restoration under the Nagoya Protocol and the Swiss Nagoya Ordinance (NagO).</span></label>
+        <p class="err" id="rAgreeErr" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="submitrow">
+        <button type="submit" class="btn btn--primary" id="reqSubmit">Submit Accession Request</button>
+        <p class="muted small">Requests are reviewed by the curator within 10 working days.</p>
+      </div>
+      <div class="confirm" id="reqConfirm" tabindex="-1" hidden aria-live="polite"></div>
+    </form>
+
+    <aside class="protocol" aria-labelledby="proto-title">
+      <div class="protocol__sticky">
+        <h3 id="proto-title" class="protocol__title">Germination Protocol <span class="mono muted" id="protoSummary">— no accessions</span></h3>
+        <div class="timeline" id="timeline" aria-live="polite"></div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="lg lg--strat"></i>Cold stratification</span>
+          <span><i class="lg lg--sow"></i>Sowing</span>
+          <span><i class="lg lg--emer"></i>Emergence</span>
+        </div>
+        <dl class="protostats">
+          <div><dt>Total seed mass</dt><dd class="mono" id="pMass">—</dd></div>
+          <div><dt>Seeds dispatched</dt><dd class="mono" id="pSeeds">—</dd></div>
+          <div><dt>Dispatch window</dt><dd class="mono" id="pDispatch">—</dd></div>
+        </dl>
+        <div class="permit" id="pPermit"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ EXPEDITIONS ============ -->
+<section class="section section--dark" id="expeditions" aria-labelledby="exp-title">
+  <header class="section__head">
+    <p class="section__no mono">§ 04</p>
+    <h2 id="exp-title">Fieldwork Dispatches &amp; Seasonal Expeditions</h2>
+    <p class="section__dek">4 survey parties of 8 leave the station in the 2027 season. Participants carry quadrat frames, seed bags and a share of the stove fuel.</p>
+  </header>
+  <ol class="expeditions" id="expList"></ol>
+  <p class="small muted-d">Reservations are held on this device until the curator confirms by email. <button type="button" class="linkbtn" id="resetRes">Reset My Reservations</button></p>
+</section>
+
+<!-- ============ VAULT / FOOTER ============ -->
+<section class="section" id="vault" aria-labelledby="vault-title">
+  <header class="section__head">
+    <p class="section__no mono">§ 05</p>
+    <h2 id="vault-title">Vault Architecture &amp; Access</h2>
+    <p class="section__dek">The cold room is bored 38&nbsp;m into the Bergell granite. 64&nbsp;m of rock overburden keeps it below −10&nbsp;°C for 3&nbsp;weeks with every machine switched off.</p>
+  </header>
+
+  <div class="vault">
+    <figure class="vault__section">
+      <svg id="vaultSvg" viewBox="0 0 640 300" role="img" aria-label="Section drawing of the vault tunnel: portal, airlock, anteroom and cold room 38 metres into the granite"></svg>
+      <figcaption class="caption">Fig. 3 — Longitudinal section, vault adit. Not to scale vertically.</figcaption>
+    </figure>
+    <div class="vault__cols">
+      <div class="vcol">
+        <h3>Access</h3>
+        <dl class="spec">
+          <div><dt>Coordinates</dt><dd class="mono" translate="no">46°23'14"N 9°41'08"E</dd></div>
+          <div><dt>Cableway</dt><dd>Pranzaira–Albigna, June–October, hourly from 07:30</dd></div>
+          <div><dt>Trail</dt><dd>From Vicosoprano (1,067&nbsp;m), T3, approx. 3&nbsp;h 40&nbsp;min</dd></div>
+          <div><dt>Winter</dt><dd>Closed Nov–May. Remote telemetry only; emergency access by helicopter</dd></div>
+        </dl>
+      </div>
+      <div class="vcol">
+        <h3>Cold-Storage Redundancy</h3>
+        <ol class="redund">
+          <li><span class="mono">A</span> Grid feed, 16&nbsp;kV line from Vicosoprano</li>
+          <li><span class="mono">B</span> 42&nbsp;kWp façade PV + 2 × 60&nbsp;kWh LiFePO₄ bank</li>
+          <li><span class="mono">C</span> 30&nbsp;kVA HVO generator, 96&nbsp;h fuel on site</li>
+          <li><span class="mono">D</span> Passive: rock mass holds &lt; −10&nbsp;°C for 21&nbsp;days</li>
+        </ol>
+      </div>
+      <div class="vcol">
+        <h3>Seed Deposit Guidelines</h3>
+        <ul class="plain">
+          <li>Minimum 2,000 viable seeds per accession, from ≥ 50 maternal plants where available.</li>
+          <li>Dry to 15% eRH at 15&nbsp;°C before shipping; send in paper, not plastic.</li>
+          <li>Include a pressed voucher, GPS point and collector's field notes.</li>
+          <li>Attach Nagoya/ABS documentation for any material collected outside Switzerland.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="colophon">
+  <div class="colophon__grid">
+    <div>
+      <p class="colophon__brand" translate="no">Alpinum 2140&nbsp;m</p>
+      <p>Stiftung Alpinum Bregaglia<br>Casella postale 14, 7603 Vicosoprano, Switzerland</p>
+    </div>
+    <div>
+      <p class="colophon__h">Curator &amp; Deposits</p>
+      <p><a href="mailto:vault@alpinum2140.ch" translate="no">vault@alpinum2140.ch</a><br><a href="tel:+41818221402">+41 81 822 14 02</a></p>
+    </div>
+    <div>
+      <p class="colophon__h">Colophon</p>
+      <p>Set in Newsreader, Instrument Sans &amp; JetBrains Mono. Specimen drawings are schematic; telemetry is a simulated feed for demonstration.</p>
+    </div>
+  </div>
+  <p class="colophon__base mono"><span>© 2026 Stiftung Alpinum Bregaglia</span><a href="#top">Back to Top ↑</a></p>
+</footer>
+
+<!-- Specimen dossier -->
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet__inner" id="sheetBody"></div>
+</dialog>
+
+<!-- Expedition reservation -->
+<dialog class="modal" id="resModal" aria-labelledby="resTitle">
+  <form method="dialog" class="modal__form" id="resForm" novalidate>
+    <header class="modal__head">
+      <div>
+        <p class="kicker mono" id="resKicker">Reservation</p>
+        <h3 id="resTitle">Reserve a Place</h3>
+      </div>
+      <button type="button" class="iconbtn" data-close aria-label="Close reservation dialog">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </header>
+    <div id="resBody">
+      <div class="field">
+        <label for="resName">Full Name</label>
+        <input id="resName" name="name" type="text" autocomplete="name" placeholder="e.g. Luca Giacometti…" aria-describedby="resNameErr">
+        <p class="err" id="resNameErr" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="resEmail">Email</label>
+        <input id="resEmail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="name@example.org…" aria-describedby="resEmailErr">
+        <p class="err" id="resEmailErr" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="resParty">Party Size</label>
+        <select id="resParty" name="party"></select>
+      </div>
+      <label class="check"><input type="checkbox" id="resFit" aria-describedby="resFitErr"><span>I can carry a 14&nbsp;kg pack over 1,000&nbsp;m of ascent on rough ground.</span></label>
+      <p class="err" id="resFitErr" aria-live="polite"></p>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn--ghost" data-close>Cancel</button>
+      <button type="submit" class="btn btn--primary" id="resSubmit" value="default">Confirm Reservation</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marea House, Mallorca</title>
+<meta name="description" content="A small coastal hideaway in Mallorca. Sea air, unhurried mornings, and space to do very little.">
+<meta name="theme-color" content="#f0bd5e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230d4236' d='M4 2h11v28H4zM17 2h11v28H17z'/%3E%3Cpath stroke='%23f0bd5e' stroke-width='2' d='M7 8h5M7 13h5M7 18h5M7 23h5M20 8h5M20 13h5M20 18h5M20 23h5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@400..700&display=swap" rel="stylesheet">
+<style>
+@property --open { syntax: "<number>"; inherits: false; initial-value: 1; }
+
+:root {
+  --wall: #f0bd5e;
+  --sill: #f8d891;
+  --shutter: #0d4236;
+  --shutter-lit: #1d6653;
+  --shutter-dim: #08302a;
+  --lime: #f4f7f3;
+  --pool: #18237a;
+  --pool-tint: #cdd5fb;
+  --edge: clamp(1.25rem, 5vw, 5rem);
+  --slow: cubic-bezier(.16, 1, .3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scrollbar-color: var(--shutter) var(--sill); }
+body {
+  font: 500 1.1875rem/1.55 Ysabeau, "Gill Sans", "Trebuchet MS", sans-serif;
+  color: var(--shutter);
+  background: var(--lime);
+}
+::selection { background: var(--shutter); color: var(--wall); }
+img { display: block; }
+a { color: inherit; text-underline-offset: .28em; text-decoration-thickness: 1.5px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+h1 { font-size: clamp(3.5rem, 7vw, 6rem); line-height: .94; letter-spacing: -.03em; }
+h2 { font-size: clamp(2.75rem, 5.4vw, 5rem); line-height: .98; letter-spacing: -.025em; }
+h3 { font-size: clamp(2rem, 3vw, 2.75rem); line-height: 1.05; letter-spacing: -.015em; }
+p { text-wrap: pretty; }
+
+.skip { position: absolute; left: var(--edge); top: -5rem; z-index: 5; padding: .7rem 1rem; background: var(--shutter); color: var(--lime); }
+.skip:focus { top: 1rem; }
+
+/* Facade */
+.facade {
+  background: var(--wall);
+  min-height: min(100svh, 62rem);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: clip;
+}
+.top {
+  position: relative; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.1rem var(--edge);
+}
+.brand { font-size: 1.5rem; font-weight: 700; letter-spacing: -.015em; text-decoration: none; white-space: nowrap; }
+nav { display: flex; gap: clamp(1rem, 2.6vw, 2.5rem); }
+nav a, .brand { display: inline-flex; align-items: center; min-height: 2.75rem; }
+nav a { font-weight: 600; text-decoration-color: transparent; transition: text-decoration-color .2s; }
+nav a:hover { text-decoration-color: currentColor; }
+
+.front {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 var(--edge) clamp(2.5rem, 7vh, 4.5rem);
+}
+.welcome { position: relative; z-index: 2; }
+.welcome p { max-width: 25rem; margin: 1.75rem 0 2.25rem; font-size: 1.375rem; line-height: 1.42; }
+.ways { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; }
+.ways a { display: inline-flex; align-items: center; min-height: 3.25rem; font-weight: 600; }
+.main-way { padding: 0 1.6rem; background: var(--shutter); color: var(--lime); text-decoration: none; transition: background .25s; }
+.main-way:hover { background: var(--pool); }
+.ways a:not(.main-way):hover { text-decoration-thickness: 3px; }
+
+.window {
+  --w: min(31vw, 30rem, 52svh);
+  position: relative;
+  width: var(--w);
+  height: calc(var(--w) * 1.5);
+  margin: 0 calc(var(--w) * .36);
+  perspective: 1700px;
+}
+.view { position: absolute; inset: 0 -1px; overflow: hidden; background: var(--pool); }
+.view img { width: 100%; height: 100%; object-fit: cover; object-position: 63% 50%; }
+.view::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 14px 22px -8px rgb(6 20 40 / .6), inset 10px 0 16px -8px rgb(6 20 40 / .45); }
+.sill { position: absolute; left: -3.5%; right: -3.5%; top: 100%; height: 1.1rem; background: var(--sill); box-shadow: 0 12px 16px -6px rgb(95 58 0 / .42); }
+
+.leaf {
+  --slat: calc(var(--w) * .042);
+  position: absolute; top: 0; bottom: 0; width: 50%;
+  padding: calc(var(--w) * .05) calc(var(--w) * .045);
+  display: grid; grid-template-rows: 1fr 1fr; gap: calc(var(--w) * .05);
+  background: var(--shutter);
+}
+.leaf i {
+  background: repeating-linear-gradient(#2f8069 0 calc(var(--slat) * .1), var(--shutter-lit) calc(var(--slat) * .16), var(--shutter) calc(var(--slat) * .72), var(--shutter-dim) calc(var(--slat) * .78) var(--slat));
+}
+.leaf.l { left: 0; transform-origin: 0 50%; transform: rotateY(-126deg); animation: swing-l 2.4s .35s var(--slow) backwards; }
+.leaf.r { right: 0; transform-origin: 100% 50%; transform: rotateY(126deg); animation: swing-r 2.6s .5s var(--slow) backwards; }
+@keyframes swing-l { from { transform: rotateY(0); } }
+@keyframes swing-r { from { transform: rotateY(0); } }
+
+/* House */
+.house {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+  align-items: end;
+  padding: clamp(5rem, 11vw, 10rem) var(--edge) clamp(5rem, 11vw, 10rem) 0;
+}
+.crop { position: relative; overflow: hidden; }
+.crop img { position: absolute; max-width: none; height: auto; }
+.evening { aspect-ratio: 7 / 5.6; }
+.evening img { width: 160%; left: 0; top: -42%; }
+.house p { max-width: 29rem; margin-top: 1.75rem; font-size: 1.375rem; line-height: 1.5; }
+
+/* Rooms */
+.rooms { background: var(--pool); color: var(--lime); padding: clamp(5rem, 9vw, 8.5rem) var(--edge) clamp(5.5rem, 10vw, 9.5rem); }
+.pair { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 7vw, 7.5rem); align-items: start; }
+.pair h2 { margin-bottom: clamp(3rem, 6vw, 5.5rem); }
+.room .crop { margin-bottom: 1.75rem; }
+.terrace .crop { aspect-ratio: 4 / 5; }
+.terrace .crop img { width: 262%; left: -58%; top: -22%; }
+.suite .crop { aspect-ratio: 1; }
+.suite .crop img { width: 252%; left: -138.5%; top: -56%; }
+.facts { font-variant-numeric: lining-nums; margin-top: .6rem; font-weight: 600; color: var(--wall); }
+.room p:not(.facts) { max-width: 30rem; margin-top: 1rem; color: var(--pool-tint); }
+.room a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .75rem; font-weight: 600; }
+.room a:hover { color: var(--wall); }
+
+/* Coast */
+.coast {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: max(100svh, 44rem);
+  padding: clamp(3.5rem, 8vw, 7rem) var(--edge) clamp(3rem, 6vw, 5.5rem);
+  overflow: clip;
+  isolation: isolate;
+}
+.coast > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.coast::before { content: ""; position: absolute; inset: 55% 0 0; z-index: -1; background: linear-gradient(transparent, rgb(3 32 42 / .78)); }
+.coast h2 { max-width: 9em; margin-left: auto; }
+.coast p { max-width: 31rem; font-size: 1.375rem; line-height: 1.5; color: #fff; }
+.louvres {
+  --h: 6.25%;
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(var(--shutter-lit), var(--shutter) 30% 82%, var(--shutter-dim)) 0 0 / 100% var(--h);
+  -webkit-mask: linear-gradient(#000 calc((1 - var(--open)) * 100%), transparent 0) 0 0 / 100% var(--h);
+  mask: linear-gradient(#000 calc((1 - var(--open)) * 100%), transparent 0) 0 0 / 100% var(--h);
+}
+@supports (animation-timeline: view()) {
+  .coast { view-timeline: --coast block; }
+  .louvres { animation: tilt linear both; animation-timeline: --coast; animation-range: entry 35% entry 100%; }
+  @keyframes tilt { from { --open: 0; } to { --open: 1; } }
+}
+
+footer {
+  background: var(--shutter); color: var(--lime);
+  display: grid; grid-template-columns: 1fr auto; gap: 3rem 2rem; align-items: end;
+  padding: clamp(3.5rem, 7vw, 6rem) var(--edge) 2rem;
+}
+footer .brand { font-size: clamp(2.75rem, 5.4vw, 5rem); line-height: 1; letter-spacing: -.025em; font-weight: 600; }
+footer address { font-style: normal; font-size: 1.375rem; margin-top: .5rem; color: var(--wall); }
+footer small { grid-column: 1 / -1; font-size: 1rem; color: #b9d3c9; }
+
+@media (max-width: 60rem) {
+  .brand { font-size: 1.375rem; }
+  .top { padding-block: .5rem; }
+  .front { grid-template-columns: 1fr; align-content: start; gap: max(2.25rem, 9vw); padding-top: 1.25rem; padding-bottom: 4rem; }
+  .welcome p { margin: 1.1rem 0 1.35rem; font-size: 1.25rem; }
+  .window { --w: min(54vw, 22rem); margin-inline: 0; justify-self: center; perspective: 1100px; }
+  .house { grid-template-columns: 1fr; padding: 0 0 5rem; }
+  .house > div:last-child { padding: 0 var(--edge); }
+  .house p { font-size: 1.25rem; }
+  .pair { grid-template-columns: 1fr; gap: 4rem; }
+  .pair h2 { margin-bottom: 2.5rem; }
+  .terrace .crop { margin-right: 12vw; }
+  .suite .crop { margin-left: 12vw; }
+  .coast h2 { margin-left: 0; }
+  .coast p { font-size: 1.25rem; }
+  .coast > img { object-position: 62% 50%; }
+  footer { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (max-width: 23rem) {
+  .top .brand { font-size: 1.1875rem; }
+  .top nav { gap: .8rem; font-size: 1.0625rem; }
+}
+@media (min-width: 60.01rem) {
+  .suite { padding-top: clamp(7rem, 15vw, 14rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .leaf.l, .leaf.r, .louvres { animation: none; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#rooms">Skip to the rooms</a>
+
+<div class="facade" id="top">
+  <header class="top">
+    <a class="brand" href="#top">Marea House</a>
+    <nav aria-label="Main">
+      <a href="#house">House</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#coast">Coast</a>
+    </nav>
+  </header>
+  <div class="front">
+    <div class="welcome">
+      <h1>A slower kind of stay.</h1>
+      <p>A small coastal hideaway in Mallorca. Sea air, unhurried mornings, and space to do very little.</p>
+      <div class="ways">
+        <a class="main-way" href="#rooms">Explore the rooms</a>
+        <a href="#house">Discover the house</a>
+      </div>
+    </div>
+    <div class="window">
+      <div class="view"><img src="pool.jpg" width="1800" height="1800" fetchpriority="high" alt="White gabled house and parasols reflected in a blue tiled pool at dusk"></div>
+      <div class="sill"></div>
+      <div class="leaf l" aria-hidden="true"><i></i><i></i></div>
+      <div class="leaf r" aria-hidden="true"><i></i><i></i></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="house" id="house" aria-labelledby="house-h">
+    <div class="crop evening"><img src="pool.jpg" width="1800" height="1800" loading="lazy" alt="Lamplit open-air dining terrace at the edge of the pool"></div>
+    <div>
+      <h2 id="house-h">Marea means tide.</h2>
+      <p>The house keeps the same easy rhythm. Drift out to the pool, drift back in for dinner, and stay at the table until the sky has gone fully blue.</p>
+    </div>
+  </section>
+
+  <section class="rooms" id="rooms" aria-labelledby="rooms-h">
+    <div class="pair">
+      <div>
+        <h2 id="rooms-h">Two rooms, each made for two.</h2>
+        <article class="room terrace">
+          <div class="crop"><img src="room.jpg" width="1800" height="1200" loading="lazy" alt="Writing desk beside sliding glass doors that open to a planted terrace"></div>
+          <h3>The Terrace Room</h3>
+          <p class="facts">Private terrace · King bed · 2 guests</p>
+          <p>Slide back the glass and the garden is right there, all broad leaves and shade. Take your coffee out and stay put.</p>
+        </article>
+      </div>
+      <article class="room suite">
+        <div class="crop"><img src="room.jpg" width="1800" height="1200" loading="lazy" alt="Low wooden bed with green cushions in warm lamplight"></div>
+        <h3>The Sea Suite</h3>
+        <p class="facts">Sea view · Separate living space · 2 guests</p>
+        <p>Wake up to the water. With a living space of its own, one of you can read while the other sleeps in.</p>
+        <a href="#coast">See the coast</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="coast" id="coast" aria-labelledby="coast-h">
+    <img src="sea.jpg" width="1800" height="1200" loading="lazy" alt="Smooth blue-green swell under a pale pink morning sky">
+    <h2 id="coast-h">Mornings start with the sea.</h2>
+    <p>Swim before breakfast, or sleep straight through it. The light comes up pink, the water stays calm a while, and nobody needs you anywhere.</p>
+    <div class="louvres" aria-hidden="true"></div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <a class="brand" href="#top">Marea House</a>
+    <address>Mallorca, Balearic Islands</address>
+  </div>
+  <nav aria-label="Footer">
+    <a href="#house">House</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#coast">Coast</a>
+  </nav>
+  <small>A fictional hotel. A design exploration.</small>
+</footer>
+</body>
+</html>

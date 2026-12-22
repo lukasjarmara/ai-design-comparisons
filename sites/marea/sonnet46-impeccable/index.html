@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marea House — Mallorca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── Design tokens ─────────────────────────────────────────────────── */
+:root {
+  --navy:       #0a1628;
+  --navy-mid:   #111f3a;
+  --navy-light: #192d52;
+  --salt:       #f5f0e8;
+  --salt-dim:   #c8bfb0;
+  --brass:      #c8a96e;
+  --brass-dim:  #8c7449;
+  --white:      #ffffff;
+
+  --ff-display: 'Spectral', Georgia, serif;
+  --ff-ui:      'Jost', system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background: var(--navy);
+  color: var(--salt);
+}
+
+body {
+  font-family: var(--ff-ui);
+  font-weight: 300;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ─── Custom scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--brass-dim); border-radius: 2px; }
+
+/* ─── Text selection ─────────────────────────────────────────────────── */
+::selection { background: var(--brass); color: var(--navy); }
+
+/* ─── Caret & underline ──────────────────────────────────────────────── */
+* { caret-color: var(--brass); }
+
+a { text-underline-offset: 0.2em; }
+
+
+:focus-visible {
+  outline: 1.5px solid var(--brass);
+  outline-offset: 3px;
+}
+
+/* ─── NAV ────────────────────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.75rem 3rem;
+  mix-blend-mode: normal;
+  transition: background 0.5s var(--ease-out), padding 0.4s var(--ease-out);
+}
+
+.nav.scrolled {
+  background: rgba(10, 22, 40, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 1rem 3rem;
+}
+
+.nav__brand {
+  font-family: var(--ff-display);
+  font-weight: 300;
+  font-style: italic;
+  font-size: 1.25rem;
+  letter-spacing: 0.01em;
+  color: var(--salt);
+}
+
+.nav__links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav__links a {
+  font-family: var(--ff-ui);
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--salt-dim);
+  transition: color 0.25s;
+}
+
+.nav__links a:hover { color: var(--salt); }
+
+.nav__cta {
+  font-family: var(--ff-ui);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: var(--brass);
+  padding: 0.6em 1.4em;
+  border-radius: 2px;
+  transition: background 0.25s, color 0.25s;
+}
+
+.nav__cta:hover {
+  background: var(--salt);
+  color: var(--navy);
+}
+
+/* ─── HERO ───────────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+  transform: scale(1.04);
+  animation: heroReveal 2.4s var(--ease-out) forwards;
+}
+
+@keyframes heroReveal {
+  from { transform: scale(1.1); opacity: 0.6; }
+  to   { transform: scale(1.0); opacity: 1; }
+}
+
+.hero__gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(10,22,40,0.92) 0%, rgba(10,22,40,0.4) 45%, transparent 70%),
+    linear-gradient(to right, rgba(10,22,40,0.3) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  padding: 0 3rem 5rem;
+  max-width: 68ch;
+}
+
+.hero__location {
+  font-family: var(--ff-ui);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fadeUp 0.8s 0.6s var(--ease-out) forwards;
+}
+
+.hero__heading {
+  font-family: var(--ff-display);
+  font-weight: 300;
+  font-size: clamp(2.75rem, 6vw, 5.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--salt);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeUp 0.9s 0.85s var(--ease-out) forwards;
+}
+
+.hero__subhead {
+  font-family: var(--ff-ui);
+  font-weight: 300;
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--salt-dim);
+  max-width: 46ch;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fadeUp 0.8s 1.1s var(--ease-out) forwards;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeUp 0.7s 1.3s var(--ease-out) forwards;
+}
+
+.btn-primary {
+  display: inline-block;
+  font-family: var(--ff-ui);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: var(--brass);
+  padding: 0.85em 2em;
+  border-radius: 2px;
+  transition: background 0.25s, transform 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--salt);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-block;
+  font-family: var(--ff-ui);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--salt-dim);
+  border-bottom: 1px solid var(--brass-dim);
+  padding-bottom: 2px;
+  transition: color 0.25s, border-color 0.25s;
+}
+
+.btn-ghost:hover {
+  color: var(--salt);
+  border-color: var(--brass);
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: none; }
+}
+
+/* ─── Scroll indicator ───────────────────────────────────────────────── */
+.hero__scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 3rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s 1.8s var(--ease-out) forwards;
+}
+
+.hero__scroll span {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass-dim);
+  writing-mode: vertical-rl;
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--brass-dim), transparent);
+  animation: scrollPulse 2s 2.4s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; height: 48px; }
+  50% { opacity: 0.9; height: 64px; }
+}
+
+/* ─── Section shell ──────────────────────────────────────────────────── */
+.section {
+  padding: 7rem 3rem;
+}
+
+.section--dark  { background: var(--navy); }
+.section--mid   { background: var(--navy-mid); }
+.section--accent { background: var(--navy-light); }
+
+/* ─── INTRO ──────────────────────────────────────────────────────────── */
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.intro__label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 1.75rem;
+}
+
+.intro__heading {
+  font-family: var(--ff-display);
+  font-weight: 300;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--salt);
+  margin-bottom: 2rem;
+}
+
+.intro__heading em {
+  font-style: italic;
+  color: var(--brass);
+}
+
+.intro__body {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--salt-dim);
+  max-width: 50ch;
+}
+
+.intro__body p + p { margin-top: 1.25em; }
+
+.intro__image {
+  position: relative;
+}
+
+.intro__image img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.intro__image-caption {
+  position: absolute;
+  bottom: -1.5rem;
+  left: 1.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass-dim);
+}
+
+/* ─── Reveal on scroll ───────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.22s; }
+.reveal-delay-3 { transition-delay: 0.36s; }
+
+/* ─── ROOMS ──────────────────────────────────────────────────────────── */
+#rooms.section {
+  padding-top: 7rem;
+  padding-bottom: 0;
+}
+
+.rooms__header {
+  max-width: 1200px;
+  margin: 0 auto 4rem;
+}
+
+.rooms__label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 1.25rem;
+}
+
+.rooms__title {
+  font-family: var(--ff-display);
+  font-weight: 300;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  letter-spacing: -0.01em;
+  color: var(--salt);
+}
+
+/* Room cards — large horizontal layout */
+.room {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 580px;
+}
+
+.room:nth-child(even) { direction: rtl; }
+.room:nth-child(even) > * { direction: ltr; }
+
+.room__image {
+  position: relative;
+  overflow: hidden;
+}
+
+.room__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.room:hover .room__image img {
+  transform: scale(1.03);
+}
+
+.room__content {
+  background: var(--navy-mid);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 4.5rem;
+}
+
+.room__number {
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass-dim);
+  margin-bottom: 1.5rem;
+}
+
+.room__name {
+  font-family: var(--ff-display);
+  font-weight: 300;
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--salt);
+  margin-bottom: 1.5rem;
+}
+
+.room__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+}
+
+.room__detail {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--salt-dim);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+
+.room__detail::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: var(--brass-dim);
+  flex-shrink: 0;
+}
+
+.room__desc {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--salt-dim);
+  max-width: 42ch;
+  margin-bottom: 2.5rem;
+}
+
+.room__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+  transition: gap 0.35s var(--ease-out), color 0.25s;
+}
+
+.room__link:hover {
+  gap: 1.2rem;
+  color: var(--salt);
+}
+
+.room__link svg {
+  overflow: visible;
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.room__link:hover svg {
+  transform: translateX(5px);
+}
+
+/* ─── COAST SECTION ──────────────────────────────────────────────────── */
+.coast {
+  position: relative;
+  overflow: hidden;
+}
+
+.coast__bg {
+  position: relative;
+  height: clamp(420px, 65vh, 680px);
+}
+
+.coast__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.coast__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10,22,40,0.1) 0%,
+    rgba(10,22,40,0.75) 65%,
+    rgba(10,22,40,1) 100%
+  );
+}
+
+.coast__content {
+  background: var(--navy);
+  padding: 5rem 3rem 7rem;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  margin-top: -4px;
+}
+
+.coast__eyeline {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 2rem;
+}
+
+.coast__heading {
+  font-family: var(--ff-display);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--salt);
+  margin-bottom: 2rem;
+}
+
+.coast__body {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--salt-dim);
+  max-width: 56ch;
+  margin: 0 auto 3rem;
+}
+
+/* ─── Divider ────────────────────────────────────────────────────────── */
+.divider {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--brass-dim), transparent);
+  margin: 0 auto 3rem;
+}
+
+/* ─── FOOTER ─────────────────────────────────────────────────────────── */
+footer {
+  background: var(--navy);
+  border-top: 1px solid rgba(200, 169, 110, 0.15);
+  padding: 4rem 3rem 3rem;
+}
+
+.footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3rem;
+  align-items: start;
+}
+
+.footer__brand {
+  font-family: var(--ff-display);
+  font-weight: 300;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--salt);
+  margin-bottom: 0.75rem;
+}
+
+.footer__location {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass-dim);
+  margin-bottom: 2rem;
+}
+
+.footer__note {
+  font-size: 0.8125rem;
+  color: var(--salt-dim);
+  opacity: 0.5;
+}
+
+.footer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.footer__nav a {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--salt-dim);
+  transition: color 0.25s;
+}
+
+.footer__nav a:hover { color: var(--brass); }
+
+.footer__bottom {
+  max-width: 1200px;
+  margin: 2.5rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--salt-dim);
+  opacity: 0.4;
+}
+
+/* ─── MOBILE ─────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .nav {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .nav.scrolled {
+    padding: 0.9rem 1.5rem;
+  }
+
+  .nav__links {
+    display: none;
+  }
+
+  .hero__content {
+    padding: 0 1.5rem 4rem;
+  }
+
+  .hero__scroll {
+    right: 1.5rem;
+    bottom: 2rem;
+  }
+
+  .section {
+    padding: 5rem 1.5rem;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .intro__image {
+    order: -1;
+  }
+
+  .intro__image img {
+    aspect-ratio: 16/10;
+  }
+
+  .room {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .room:nth-child(even) { direction: ltr; }
+
+  .room__image {
+    height: 56vw;
+    min-height: 260px;
+  }
+
+  .room__content {
+    padding: 2.5rem 1.75rem;
+  }
+
+  .footer__inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer__nav {
+    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem 1.75rem;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .coast__content {
+    padding: 3.5rem 1.5rem 5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__heading {
+    font-size: 2.5rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .room__name {
+    font-size: 1.75rem;
+  }
+}
+
+/* ─── Horizontal rule accent ─────────────────────────────────────────── */
+.hr-accent {
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--brass-dim);
+  margin: 2rem 0;
+}
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+*, *::before, *::after { animation: none !important; transition: none !important; }
+.reveal, .hero__location, .hero__heading, .hero__subhead, .hero__actions, .hero__scroll { opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAVIGATION ════════════════════════════════════════════════════════ -->
+<nav class="nav" id="nav" role="navigation" aria-label="Primary navigation">
+  <a class="nav__brand" href="#hero" aria-label="Marea House home">Marea House</a>
+  <ul class="nav__links" role="list">
+    <li><a href="#intro">The House</a></li>
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#coast">The Coast</a></li>
+  </ul>
+  <a class="nav__cta" href="#rooms">Explore the rooms</a>
+</nav>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero" aria-labelledby="hero-heading">
+  <div class="hero__bg" aria-hidden="true">
+    <img
+      src="assets/sea.jpg"
+      alt="The Mediterranean sea at Mallorca, still and open under a wide sky"
+      fetchpriority="high"
+    >
+  </div>
+  <div class="hero__gradient" aria-hidden="true"></div>
+  <div class="hero__content">
+    <p class="hero__location" aria-label="Location">Mallorca, Balearic Islands</p>
+    <h1 class="hero__heading" id="hero-heading">A slower<br><em>kind of stay.</em></h1>
+    <p class="hero__subhead">A small coastal hideaway in Mallorca. Sea air, unhurried mornings, and space to do very little.</p>
+    <div class="hero__actions">
+      <a class="btn-primary" href="#rooms">Explore the rooms</a>
+      <a class="btn-ghost" href="#intro">Discover the house</a>
+    </div>
+  </div>
+  <div class="hero__scroll" aria-hidden="true">
+    <div class="hero__scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ══ INTRO ══════════════════════════════════════════════════════════════ -->
+<section class="section section--dark" id="intro" aria-labelledby="intro-heading">
+  <div class="intro">
+    <div class="reveal">
+      <p class="intro__label">The house</p>
+      <h2 class="intro__heading" id="intro-heading">Where the sea sets<br>the <em>pace of things</em></h2>
+      <span class="hr-accent" aria-hidden="true"></span>
+      <div class="intro__body">
+        <p>Marea House is a small coastal retreat tucked into the quieter side of Mallorca. Eight rooms, a pool that meets the horizon, and mornings that belong entirely to you.</p>
+        <p>No itinerary, no programme. Just the sound of water, light moving across stone, and the kind of stillness that takes a few days to settle into.</p>
+      </div>
+    </div>
+    <div class="intro__image reveal reveal-delay-2">
+      <img
+        src="assets/pool.jpg"
+        alt="The infinity pool at Marea House, still water reflecting the morning sky"
+        loading="lazy"
+      >
+      <p class="intro__image-caption" aria-label="Location note">Mallorca, Balearic Islands</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ROOMS ══════════════════════════════════════════════════════════════ -->
+<section class="section section--mid" id="rooms" aria-labelledby="rooms-heading">
+  <div class="rooms__header reveal">
+    <p class="rooms__label">Accommodation</p>
+    <h2 class="rooms__title" id="rooms-heading">Two rooms.<br>Both face the water.</h2>
+  </div>
+
+  <!-- Room 1 -->
+  <article class="room reveal">
+    <div class="room__image">
+      <img
+        src="assets/room.jpg"
+        alt="The Terrace Room interior, light-filled with a private terrace opening to the garden"
+        loading="lazy"
+      >
+    </div>
+    <div class="room__content">
+      <p class="room__number">01 — Room</p>
+      <h3 class="room__name">The Terrace<br>Room</h3>
+      <ul class="room__details" aria-label="Room features">
+        <li class="room__detail">Private terrace</li>
+        <li class="room__detail">King bed</li>
+        <li class="room__detail">2 guests</li>
+      </ul>
+      <p class="room__desc">An unhurried room that opens onto a private terrace. Morning coffee, the sound of cicadas, and no reason to be anywhere else.</p>
+      <a class="room__link" href="#rooms">
+        Room details
+        <svg viewBox="0 -6 36 12" fill="none" aria-hidden="true" width="36" height="10" style="overflow:visible">
+          <line x1="0" y1="0" x2="34" y2="0" stroke="#c8a96e" stroke-width="1"/>
+          <polyline points="28,-4 34,0 28,4" fill="none" stroke="#c8a96e" stroke-width="1" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </article>
+
+  <!-- Room 2 -->
+  <article class="room reveal">
+    <div class="room__image">
+      <img
+        src="assets/sea.jpg"
+        alt="The sea view from The Sea Suite, wide and uninterrupted across the Mediterranean"
+        loading="lazy"
+      >
+    </div>
+    <div class="room__content">
+      <p class="room__number">02 — Suite</p>
+      <h3 class="room__name">The Sea<br>Suite</h3>
+      <ul class="room__details" aria-label="Suite features">
+        <li class="room__detail">Sea view</li>
+        <li class="room__detail">Separate living space</li>
+        <li class="room__detail">2 guests</li>
+      </ul>
+      <p class="room__desc">A suite that keeps the sea in view from every corner. A generous living space to spread out in, and long afternoons spent watching the light change.</p>
+      <a class="room__link" href="#rooms">
+        Suite details
+        <svg viewBox="0 -6 36 12" fill="none" aria-hidden="true" width="36" height="10" style="overflow:visible">
+          <line x1="0" y1="0" x2="34" y2="0" stroke="#c8a96e" stroke-width="1"/>
+          <polyline points="28,-4 34,0 28,4" fill="none" stroke="#c8a96e" stroke-width="1" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </article>
+</section>
+
+<!-- ══ COAST ══════════════════════════════════════════════════════════════ -->
+<section class="coast section--dark" id="coast" aria-labelledby="coast-heading">
+  <div class="coast__bg">
+    <img
+      src="assets/pool.jpg"
+      alt="The pool terrace at Marea House, meeting the sea horizon in golden light"
+      loading="lazy"
+    >
+    <div class="coast__overlay" aria-hidden="true"></div>
+  </div>
+  <div class="coast__content">
+    <div class="reveal">
+      <p class="coast__eyeline">The coast &amp; the mornings</p>
+      <div class="divider" aria-hidden="true"></div>
+      <h2 class="coast__heading" id="coast-heading">Still water.<br>Unscheduled days.</h2>
+      <p class="coast__body">The water here is clear enough to read the bottom. The mornings are long. There is a part of the coast that most visitors never reach, and we know the way. Evenings are for watching the sun lower itself into the sea without any hurry.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer__inner">
+    <div>
+      <p class="footer__brand">Marea House</p>
+      <p class="footer__location">Mallorca, Balearic Islands</p>
+      <p class="footer__note">A fictional hotel. A design exploration.</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer navigation">
+      <a href="#intro">The House</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#coast">The Coast</a>
+    </nav>
+  </div>
+  <div class="footer__bottom">
+    <span>Marea House — Mallorca</span>
+    <span>A design exploration</span>
+  </div>
+</footer>
+
+<!-- ══ SCRIPTS ════════════════════════════════════════════════════════════ -->
+<script>
+/* Nav scroll state */
+(function () {
+  var nav = document.getElementById('nav');
+  var ticking = false;
+
+  function onScroll() {
+    if (!ticking) {
+      window.requestAnimationFrame(function () {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+/* Scroll reveal */
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!els.length) return;
+
+  var observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.14, rootMargin: '0px 0px -48px 0px' }
+  );
+
+  els.forEach(function (el) { observer.observe(el); });
+})();
+</script>
+</body>
+</html>

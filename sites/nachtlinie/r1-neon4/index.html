@@ -1,0 +1,3345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nachtlinie — Alpine to Adriatic Overnight Sleeper Rail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Surfaces */
+      --bg-paper: #F5F1E8;
+      --bg-card: #FCFBF8;
+      --bg-subtle: #ECE6DA;
+      --bg-night: #0E1726;
+      --bg-night-elevated: #162338;
+      --bg-night-hover: #1E2E47;
+
+      /* Ink */
+      --ink-primary: #121A26;
+      --ink-secondary: #4A5568;
+      --ink-muted: #6C7686;
+      --ink-on-night: #F4EFE6;
+      --ink-on-night-muted: #9BAAC0;
+
+      /* Accents */
+      --signal-red: #C83A2B;
+      --signal-red-dark: #A52C1F;
+      --brass: #C78A32;
+      --brass-bright: #E5AC53;
+      --brass-soft: #FBF2E2;
+      --pine: #1B5E48;
+      --pine-soft: #E5F2ED;
+      --cobalt: #234E8E;
+      --cobalt-soft: #E8EFF9;
+
+      /* Borders */
+      --line: #D8D0C2;
+      --line-strong: #B9AE9C;
+      --line-night: rgba(244, 239, 230, 0.14);
+
+      /* Typography */
+      --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      /* Radii & Shadows */
+      --r-sm: 4px;
+      --r-md: 8px;
+      --r-lg: 12px;
+      --shadow-card: 0 1px 2px rgba(14, 23, 38, 0.05), 0 6px 20px rgba(14, 23, 38, 0.04);
+      --shadow-ticket: 0 12px 36px rgba(14, 23, 38, 0.12), 0 2px 6px rgba(14, 23, 38, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--signal-red);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= HEADER & NOCTURNAL TIMETABLE BAND ================= */
+    .night-band {
+      background: var(--bg-night);
+      color: var(--ink-on-night);
+      border-bottom: 1px solid #09101B;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line-night);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink-on-night);
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--signal-red);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: 0.01em;
+    }
+
+    .route-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .line-tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line-night);
+    }
+
+    .line-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-on-night-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .line-tab:hover {
+      color: var(--ink-on-night);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .line-tab[aria-selected="true"] {
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .line-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--ink-on-night);
+    }
+
+    .line-tab[aria-selected="true"] .line-code {
+      background: var(--signal-red);
+      color: #fff;
+    }
+
+    .reverse-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line-night);
+      background: var(--bg-night-elevated);
+      color: var(--ink-on-night);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    .reverse-btn:hover {
+      background: var(--bg-night-hover);
+      border-color: rgba(244, 239, 230, 0.32);
+    }
+
+    .reverse-btn[aria-pressed="true"] {
+      border-color: var(--brass-bright);
+      color: var(--brass-bright);
+    }
+
+    /* Route Hero */
+    .route-hero {
+      padding: 26px 0 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .route-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .route-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .train-badge {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: var(--r-sm);
+      background: var(--signal-red);
+      color: #fff;
+      align-self: center;
+    }
+
+    .route-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4.4vw, 48px);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+    }
+
+    .route-arrow {
+      color: var(--brass-bright);
+      margin: 0 6px;
+      font-family: var(--font-sans);
+      font-size: 0.72em;
+      vertical-align: 0.06em;
+    }
+
+    .route-metrics {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-on-night);
+      letter-spacing: -0.02em;
+    }
+
+    .metric-val .plus-day {
+      font-size: 12px;
+      color: var(--brass-bright);
+      vertical-align: super;
+      margin-left: 2px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--ink-on-night-muted);
+    }
+
+    /* Elevation & Overnight Arc SVG */
+    .profile-wrap {
+      background: var(--bg-night-elevated);
+      border: 1px solid var(--line-night);
+      border-radius: var(--r-lg);
+      padding: 16px 18px 14px;
+    }
+
+    .profile-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .stop-node {
+      cursor: pointer;
+    }
+
+    .stop-node circle {
+      transition: r 0.15s, fill 0.15s;
+    }
+
+    /* Scannable Timetable Strip */
+    .timetable-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+    }
+
+    .stop-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--line-night);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      text-align: left;
+      color: var(--ink-on-night);
+      transition: background 0.15s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .stop-card:hover,
+    .stop-card[aria-current="true"] {
+      background: rgba(229, 172, 83, 0.12);
+      border-color: rgba(229, 172, 83, 0.55);
+    }
+
+    .stop-time {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--brass-bright);
+    }
+
+    .stop-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .stop-note {
+      font-size: 12px;
+      color: var(--ink-on-night-muted);
+      line-height: 1.3;
+    }
+
+    /* ================= MAIN BOOKING WORKSPACE ================= */
+    .workspace {
+      padding: 28px 0 72px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 350px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .flow-column {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* Date Strip */
+    .date-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .date-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 10px 11px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line);
+      background: var(--bg-paper);
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    .date-btn:hover {
+      border-color: var(--ink-primary);
+      background: var(--bg-card);
+    }
+
+    .date-btn[aria-pressed="true"] {
+      background: var(--bg-night);
+      border-color: var(--bg-night);
+      color: var(--ink-on-night);
+    }
+
+    .date-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .date-day {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .date-btn[aria-pressed="true"] .date-day {
+      color: var(--ink-on-night-muted);
+    }
+
+    .date-num {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .date-price {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .date-status {
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--ink-secondary);
+    }
+
+    .date-btn[aria-pressed="true"] .date-status {
+      color: var(--ink-on-night-muted);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-quiet .status-dot { background: var(--cobalt); }
+    .status-avail .status-dot { background: var(--pine); }
+    .status-few .status-dot { background: var(--brass); }
+    .status-almost .status-dot { background: var(--signal-red); }
+
+    /* Travelers Row */
+    .traveler-bar {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stepper-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stepper-label {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stepper-name {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .stepper-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .stepper-controls {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-md);
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      font-size: 17px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      transition: background 0.12s;
+    }
+
+    .step-btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+    }
+
+    .step-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .step-val {
+      min-width: 28px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .traveler-cap-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Accommodation Tiers */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .tier-card {
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--bg-paper);
+      padding: 14px 15px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .tier-card:hover {
+      border-color: var(--ink-primary);
+      background: var(--bg-card);
+    }
+
+    .tier-card[aria-pressed="true"] {
+      border-color: var(--bg-night);
+      background: var(--bg-card);
+      box-shadow: inset 0 0 0 1px var(--bg-night);
+    }
+
+    .tier-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .tier-car {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tier-card[aria-pressed="true"] .tier-car {
+      color: var(--signal-red);
+    }
+
+    .tier-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .tier-price-col {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .tier-price {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .tier-unit {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .tier-specs {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .tier-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-muted);
+    }
+
+    .tier-avail-good { color: var(--pine); font-weight: 600; }
+    .tier-avail-low { color: var(--signal-red); font-weight: 600; }
+
+    /* ================= INTERACTIVE COACH & BERTH MAP ================= */
+    .coach-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .selection-pill {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--r-sm);
+      background: var(--brass-soft);
+      color: #7D5011;
+      border: 1px solid rgba(199, 138, 50, 0.35);
+    }
+
+    .selection-pill.ready {
+      background: var(--pine-soft);
+      color: var(--pine);
+      border-color: rgba(27, 94, 72, 0.3);
+    }
+
+    .filter-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line-strong);
+      background: var(--bg-card);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .filter-toggle[aria-pressed="true"] {
+      background: var(--cobalt-soft);
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      font-weight: 600;
+    }
+
+    .coach-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-bottom: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--bg-card);
+    }
+
+    .swatch.selected {
+      background: var(--pine);
+      border-color: var(--pine);
+    }
+
+    .swatch.occupied {
+      background: repeating-linear-gradient(
+        -45deg,
+        #DFD9CE,
+        #DFD9CE 3px,
+        #CFC7B8 3px,
+        #CFC7B8 6px
+      );
+      border-color: #BDB4A5;
+    }
+
+    .swatch.quiet {
+      background: var(--cobalt-soft);
+      border-color: rgba(35, 78, 142, 0.45);
+    }
+
+    .swatch.access {
+      background: var(--brass-soft);
+      border-color: var(--brass);
+    }
+
+    .coach-viewport {
+      overflow-x: auto;
+      padding-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .coach-shell {
+      min-width: 680px;
+      background: var(--bg-paper);
+      border: 2px solid var(--bg-night);
+      border-radius: 18px;
+      padding: 12px 14px;
+      position: relative;
+    }
+
+    .coach-rail-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0 4px;
+    }
+
+    .coach-rail-label.top {
+      margin-bottom: 8px;
+      border-bottom: 2px solid #8FA8C8;
+      padding-bottom: 5px;
+    }
+
+    .coach-rail-label.bottom {
+      margin-top: 8px;
+      border-top: 1px dashed var(--line-strong);
+      padding-top: 6px;
+    }
+
+    /* Coach Grid: Reclining Seat (Car 20) */
+    .saloon-grid {
+      display: grid;
+      grid-template-columns: 44px repeat(6, 1fr);
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .vestibule {
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--r-md);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-secondary);
+      text-align: center;
+    }
+
+    .saloon-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 6px;
+      border-radius: var(--r-md);
+      border: 1px solid transparent;
+    }
+
+    .saloon-row.quiet-zone {
+      background: rgba(35, 78, 142, 0.07);
+      border-color: rgba(35, 78, 142, 0.25);
+    }
+
+    .row-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    .aisle-gap {
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .table-bar {
+      height: 5px;
+      border-radius: 2px;
+      background: #C4B7A3;
+      margin: 0 6px;
+    }
+
+    /* Coach Grid: Compartments (Car 21, 22, 23) */
+    .compartments-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .compartments-grid.cols-6 {
+      grid-template-columns: 44px repeat(6, 1fr);
+    }
+
+    .compartments-grid.cols-3 {
+      grid-template-columns: 44px repeat(3, 1fr);
+    }
+
+    .compartment {
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--r-md);
+      background: var(--bg-card);
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: opacity 0.15s, border-color 0.15s;
+    }
+
+    .compartment.quiet-zone {
+      background: #F4F7FC;
+      border-color: rgba(35, 78, 142, 0.4);
+    }
+
+    .compartment.ladies-only {
+      border-color: var(--cobalt);
+    }
+
+    .compartment.dimmed {
+      opacity: 0.34;
+    }
+
+    .comp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .comp-badges {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .mini-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+    }
+
+    .mini-tag.acc { background: var(--brass-soft); color: #8A5710; }
+    .mini-tag.quiet { background: var(--cobalt-soft); color: var(--cobalt); }
+    .mini-tag.ladies { background: #F4E6F0; color: #7C2B63; }
+
+    .bunk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    /* Interactive Unit Button (Seat / Berth / Cabin / Suite) */
+    .unit-btn {
+      position: relative;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 5px;
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      padding: 7px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 44px;
+      transition: border-color 0.12s, background 0.12s, color 0.12s, transform 0.1s;
+    }
+
+    .unit-btn:hover:not(:disabled) {
+      border-color: var(--bg-night);
+      background: var(--bg-subtle);
+    }
+
+    .unit-btn.accessible:not(:disabled):not([aria-pressed="true"]) {
+      background: var(--brass-soft);
+      border-color: var(--brass);
+    }
+
+    .unit-btn[aria-pressed="true"] {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #fff;
+    }
+
+    .unit-btn:disabled {
+      background: repeating-linear-gradient(
+        -45deg,
+        #E4DFD5,
+        #E4DFD5 4px,
+        #D6CFC2 4px,
+        #D6CFC2 8px
+      );
+      border-color: #C2B9A9;
+      color: #7D766B;
+      cursor: not-allowed;
+    }
+
+    .unit-id {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .unit-sub {
+      font-size: 10px;
+      line-height: 1;
+      opacity: 0.85;
+    }
+
+    .unit-btn.cabin-btn {
+      min-height: 92px;
+      padding: 10px 8px;
+      gap: 5px;
+    }
+
+    .unit-btn.suite-btn {
+      min-height: 112px;
+      padding: 12px 10px;
+      gap: 6px;
+    }
+
+    .coach-inspector {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: var(--r-md);
+      background: var(--bg-subtle);
+      font-size: 13px;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 40px;
+    }
+
+    .inspector-empty {
+      color: var(--ink-muted);
+    }
+
+    /* ================= ADD-ONS ================= */
+    .addon-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .addon-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--bg-paper);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .addon-row.active {
+      background: var(--bg-card);
+      border-color: var(--bg-night);
+    }
+
+    .addon-row.disabled {
+      opacity: 0.62;
+      background: var(--bg-subtle);
+    }
+
+    .addon-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .addon-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .addon-desc {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .addon-reason {
+      font-size: 12px;
+      color: var(--signal-red);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .included-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: var(--pine-soft);
+      color: var(--pine);
+    }
+
+    .addon-action {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .addon-price {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toggle-check {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--bg-night);
+      cursor: pointer;
+    }
+
+    .toggle-check:disabled {
+      cursor: not-allowed;
+    }
+
+    /* ================= PASSENGER DETAILS FORM ================= */
+    .sample-btn {
+      padding: 6px 12px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line-strong);
+      background: var(--bg-paper);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .sample-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--bg-night);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .field input,
+    .field select {
+      padding: 10px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-md);
+      background: var(--bg-card);
+      font-size: 14.5px;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--bg-night);
+      box-shadow: 0 0 0 2px rgba(14, 23, 38, 0.12);
+    }
+
+    .field input.invalid {
+      border-color: var(--signal-red);
+    }
+
+    .field-error {
+      font-size: 12px;
+      color: var(--signal-red);
+      min-height: 16px;
+    }
+
+    .form-alert {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: var(--r-md);
+      background: #FDF0EE;
+      border: 1px solid rgba(200, 58, 43, 0.35);
+      color: var(--signal-red-dark);
+      font-size: 13.5px;
+      font-weight: 500;
+      display: none;
+    }
+
+    .form-alert.visible {
+      display: block;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: var(--r-md);
+      background: var(--signal-red);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: background 0.15s;
+      margin-top: 16px;
+    }
+
+    .primary-btn:hover {
+      background: var(--signal-red-dark);
+    }
+
+    /* ================= STICKY SUMMARY SIDEBAR ================= */
+    .summary-aside {
+      position: sticky;
+      top: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .summary-head {
+      background: var(--bg-night);
+      color: var(--ink-on-night);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .summary-route {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .summary-meta {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-on-night-muted);
+    }
+
+    .summary-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .summary-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .summary-line.muted {
+      color: var(--ink-secondary);
+    }
+
+    .summary-line.discount {
+      color: var(--pine);
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .summary-total .mono {
+      font-size: 22px;
+    }
+
+    .summary-cta {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: var(--r-md);
+      border: none;
+      background: var(--bg-night);
+      color: var(--ink-on-night);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .summary-cta:hover {
+      background: var(--bg-night-hover);
+    }
+
+    /* ================= DIGITAL SLEEPER TICKET ================= */
+    .ticket-view {
+      display: none;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .ticket-view.active {
+      display: block;
+    }
+
+    .ticket-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      box-shadow: var(--shadow-ticket);
+      overflow: hidden;
+    }
+
+    .ticket-banner {
+      background: var(--bg-night);
+      color: var(--ink-on-night);
+      padding: 22px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ticket-ref-label {
+      font-size: 11.5px;
+      color: var(--ink-on-night-muted);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .ticket-ref {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--brass-bright);
+      letter-spacing: 0.04em;
+    }
+
+    .ticket-confirmed {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(27, 94, 72, 0.35);
+      border: 1px solid rgba(100, 210, 170, 0.4);
+      color: #A8F0D4;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .ticket-body {
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .ticket-journey {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ticket-endpoint.right {
+      text-align: right;
+    }
+
+    .ticket-time {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .ticket-station {
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .ticket-platform {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+
+    .ticket-duration {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+    }
+
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .ticket-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ticket-k {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    .ticket-v {
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .ticket-perforation {
+      position: relative;
+      border-top: 2px dashed var(--line-strong);
+      margin: 4px -26px;
+    }
+
+    .ticket-perforation::before,
+    .ticket-perforation::after {
+      content: '';
+      position: absolute;
+      top: -11px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg-paper);
+      border: 1px solid var(--line-strong);
+    }
+
+    .ticket-perforation::before { left: -11px; }
+    .ticket-perforation::after { right: -11px; }
+
+    .ticket-stub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .barcode-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ticket-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      padding: 11px 18px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line-strong);
+      background: var(--bg-card);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--bg-night);
+    }
+
+    .btn-dark {
+      padding: 11px 18px;
+      border-radius: var(--r-md);
+      border: none;
+      background: var(--bg-night);
+      color: var(--ink-on-night);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .btn-dark:hover {
+      background: var(--bg-night-hover);
+    }
+
+    /* ================= MOBILE BOTTOM BAR ================= */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--bg-night);
+      color: var(--ink-on-night);
+      padding: 12px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 40;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mobile-bar-price {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .mobile-bar-sub {
+      font-size: 12px;
+      color: var(--ink-on-night-muted);
+    }
+
+    .mobile-bar-btn {
+      padding: 10px 16px;
+      border-radius: var(--r-md);
+      border: none;
+      background: var(--signal-red);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-aside {
+        position: static;
+      }
+
+      .mobile-bar.visible {
+        display: flex;
+      }
+
+      .workspace {
+        padding-bottom: 96px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .topbar {
+        padding: 12px 0;
+      }
+
+      .line-tabs {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      .route-hero {
+        padding: 18px 0 22px;
+      }
+
+      .route-metrics {
+        gap: 14px;
+      }
+
+      .metric-val {
+        font-size: 16px;
+      }
+
+      .timetable-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .panel {
+        padding: 18px 16px;
+      }
+
+      .date-strip {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        scroll-snap-type: x proximity;
+      }
+
+      .date-btn {
+        min-width: 112px;
+        flex-shrink: 0;
+        scroll-snap-align: start;
+      }
+
+      .tier-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ticket-journey {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .ticket-endpoint.right {
+        text-align: left;
+      }
+
+      .ticket-duration {
+        justify-self: start;
+      }
+
+      .ticket-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NOCTURNAL ROUTE & TIMETABLE BAND -->
+  <header class="night-band">
+    <div class="container">
+      <div class="topbar">
+        <a href="#top" class="brand" id="top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M11.5 2.2A5.8 5.8 0 1 0 13.8 11 4.6 4.6 0 0 1 11.5 2.2Z" fill="#FCFBF8"/>
+            </svg>
+          </span>
+          <span class="brand-name">Nachtlinie</span>
+        </a>
+
+        <div class="route-controls">
+          <div class="line-tabs" role="tablist" aria-label="Sleeper routes" id="line-tabs"></div>
+          <button type="button" class="reverse-btn" id="reverse-btn" aria-pressed="false">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2.5 5.5H13.5M13.5 5.5L10.5 2.5M13.5 5.5L10.5 8.5M13.5 10.5H2.5M2.5 10.5L5.5 7.5M2.5 10.5L5.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="reverse-label">Reverse</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="route-hero">
+        <div class="route-header">
+          <div class="route-title-group">
+            <span class="train-badge" id="hero-train-code">NL 14</span>
+            <h1 class="route-title" id="hero-route-title">Munich <span class="route-arrow">→</span> Trieste</h1>
+          </div>
+          <div class="route-metrics" id="hero-metrics"></div>
+        </div>
+
+        <div class="profile-wrap">
+          <svg class="profile-svg" id="elevation-svg" viewBox="0 0 1000 136" role="img" aria-label="Overnight route elevation and stop profile"></svg>
+        </div>
+
+        <div class="timetable-strip" id="timetable-strip" aria-label="Overnight stops"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace">
+    <div class="container">
+      <div id="live-announcer" class="sr-only" aria-live="polite"></div>
+
+      <!-- BOOKING FLOW -->
+      <div class="workspace-grid" id="booking-view">
+        <div class="flow-column">
+          <!-- 1. Departure Date & Travelers -->
+          <section class="panel" aria-labelledby="heading-date">
+            <div class="panel-head">
+              <h2 class="panel-title" id="heading-date">Departure &amp; travelers</h2>
+              <span class="traveler-cap-note" id="selected-date-readout"></span>
+            </div>
+
+            <div class="date-strip" id="date-strip" role="group" aria-label="10-day departure calendar"></div>
+
+            <div class="traveler-bar">
+              <div class="stepper-group">
+                <div class="stepper">
+                  <div class="stepper-label">
+                    <span class="stepper-name">Adults</span>
+                    <span class="stepper-meta">Standard fare</span>
+                  </div>
+                  <div class="stepper-controls">
+                    <button type="button" class="step-btn" id="adult-minus" aria-label="Decrease adults">−</button>
+                    <span class="step-val" id="adult-count">1</span>
+                    <button type="button" class="step-btn" id="adult-plus" aria-label="Increase adults">+</button>
+                  </div>
+                </div>
+
+                <div class="stepper">
+                  <div class="stepper-label">
+                    <span class="stepper-name">Under-26 Youth</span>
+                    <span class="stepper-meta">20% off rail fare</span>
+                  </div>
+                  <div class="stepper-controls">
+                    <button type="button" class="step-btn" id="youth-minus" aria-label="Decrease under-26 youth">−</button>
+                    <span class="step-val" id="youth-count">0</span>
+                    <button type="button" class="step-btn" id="youth-plus" aria-label="Increase under-26 youth">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <span class="traveler-cap-note" id="traveler-cap-note">1 of 4 max</span>
+            </div>
+          </section>
+
+          <!-- 2. Accommodation Tier -->
+          <section class="panel" aria-labelledby="heading-tier">
+            <div class="panel-head">
+              <h2 class="panel-title" id="heading-tier">Sleeper accommodation</h2>
+            </div>
+            <div class="tier-grid" id="tier-grid" role="group" aria-label="Accommodation tiers"></div>
+          </section>
+
+          <!-- 3. Interactive Coach & Berth Map -->
+          <section class="panel" id="coach-section" aria-labelledby="heading-coach">
+            <div class="panel-head">
+              <h2 class="panel-title" id="heading-coach">Car 21 · 4-Berth Couchette</h2>
+              <span class="selection-pill" id="selection-pill">Select 1 berth</span>
+            </div>
+
+            <div class="coach-toolbar">
+              <div class="coach-legend" id="coach-legend"></div>
+              <button type="button" class="filter-toggle" id="ladies-filter-btn" aria-pressed="false" hidden>
+                Ladies-only compartments
+              </button>
+            </div>
+
+            <div class="coach-viewport">
+              <div class="coach-shell" id="coach-shell"></div>
+            </div>
+
+            <div class="coach-inspector" id="coach-inspector" aria-live="polite">
+              <span class="inspector-empty">Hover or focus any seat, berth, or cabin to inspect details.</span>
+            </div>
+          </section>
+
+          <!-- 4. Onboard Add-ons -->
+          <section class="panel" aria-labelledby="heading-addons">
+            <div class="panel-head">
+              <h2 class="panel-title" id="heading-addons">Onboard extras</h2>
+            </div>
+            <div class="addon-list" id="addon-list"></div>
+          </section>
+
+          <!-- 5. Passenger Details & Checkout -->
+          <section class="panel" id="checkout-section" aria-labelledby="heading-checkout">
+            <div class="panel-head">
+              <h2 class="panel-title" id="heading-checkout">Passenger details</h2>
+              <button type="button" class="sample-btn" id="fill-sample-btn">Fill sample traveler</button>
+            </div>
+
+            <form id="checkout-form" novalidate>
+              <div class="form-grid" id="traveler-inputs"></div>
+
+              <div class="form-grid" style="margin-top: 14px;">
+                <div class="field full">
+                  <label for="email-input">Ticket delivery email</label>
+                  <input type="email" id="email-input" name="email" autocomplete="email" placeholder="name@example.com" required />
+                  <span class="field-error" id="email-error"></span>
+                </div>
+
+                <div class="field">
+                  <label for="wakeup-select">Wake-up knock</label>
+                  <select id="wakeup-select" name="wakeup">
+                    <option value="45 min before arrival">45 min before arrival</option>
+                    <option value="30 min before arrival">30 min before arrival</option>
+                    <option value="60 min before arrival">60 min before arrival</option>
+                    <option value="Do not disturb">Do not disturb</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="drink-select">Morning drink</label>
+                  <select id="drink-select" name="drink">
+                    <option value="Espresso">Espresso</option>
+                    <option value="Filter coffee">Filter coffee</option>
+                    <option value="Alpine herbal tea">Alpine herbal tea</option>
+                    <option value="None">None</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-alert" id="form-alert" role="alert"></div>
+
+              <button type="submit" class="primary-btn" id="submit-booking-btn">Issue digital sleeper ticket</button>
+            </form>
+          </section>
+        </div>
+
+        <!-- STICKY RESERVATION SUMMARY -->
+        <aside class="summary-aside" aria-label="Booking summary">
+          <div class="summary-head">
+            <div class="summary-route" id="sum-route">Munich → Trieste</div>
+            <div class="summary-meta" id="sum-meta">NL 14 · 21:18 → 06:42 +1</div>
+          </div>
+          <div class="summary-body">
+            <div class="summary-block" id="sum-selection-block"></div>
+            <div class="summary-block" id="sum-pricing-block"></div>
+            <div class="summary-total">
+              <span>Total</span>
+              <span class="mono" id="sum-total">€89</span>
+            </div>
+            <button type="button" class="summary-cta" id="sum-jump-btn">Continue to passenger details</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- DIGITAL SLEEPER TICKET VIEW -->
+      <section class="ticket-view" id="ticket-view" aria-labelledby="ticket-heading">
+        <div class="ticket-card" id="ticket-card"></div>
+        <div class="ticket-actions">
+          <button type="button" class="btn-secondary" id="modify-booking-btn">Modify booking</button>
+          <button type="button" class="btn-dark" id="new-booking-btn">Start new booking</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MOBILE STICKY SUMMARY BAR -->
+  <div class="mobile-bar visible" id="mobile-bar">
+    <div>
+      <div class="mobile-bar-price" id="mob-price">€89</div>
+      <div class="mobile-bar-sub" id="mob-sub">Car 21 · Select 1 berth</div>
+    </div>
+    <button type="button" class="mobile-bar-btn" id="mob-jump-btn">Checkout</button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= DATA MODEL ================= */
+      const ROUTES = {
+        nl14: {
+          id: 'nl14',
+          forward: {
+            code: 'NL 14',
+            origin: 'Munich',
+            originStation: 'Munich Hbf',
+            destination: 'Trieste',
+            destinationStation: 'Trieste Centrale',
+            distanceKm: 594,
+            duration: '9h 24m',
+            depart: '21:18',
+            arrive: '06:42',
+            boarding: '20:45',
+            platformOut: 'Platform 11',
+            platformIn: 'Platform 4',
+            stops: [
+              { time: '21:18', name: 'Munich Hbf', note: 'Platform 11 · Boarding 20:45', elev: 520, pos: 0 },
+              { time: '23:04', name: 'Innsbruck Hbf', note: 'Alpine valley ascent', elev: 582, pos: 0.24 },
+              { time: '23:46', name: 'Brenner Pass', note: '1,371 m · Border pass-through', elev: 1371, pos: 0.36, passThrough: true },
+              { time: '01:12 +1', name: 'Bolzano / Bozen', note: 'Quiet hours', elev: 262, pos: 0.52 },
+              { time: '02:58 +1', name: 'Verona Porta Nuova', note: 'Southbound night stop', elev: 59, pos: 0.70 },
+              { time: '05:45 +1', name: 'Karst Plateau', note: 'Adriatic sunrise', elev: 320, pos: 0.89, passThrough: true },
+              { time: '06:42 +1', name: 'Trieste Centrale', note: 'Platform 4 · Arrival', elev: 4, pos: 1.0 }
+            ]
+          },
+          reverse: {
+            code: 'NL 15',
+            origin: 'Trieste',
+            originStation: 'Trieste Centrale',
+            destination: 'Munich',
+            destinationStation: 'Munich Hbf',
+            distanceKm: 594,
+            duration: '9h 24m',
+            depart: '21:15',
+            arrive: '06:39',
+            boarding: '20:45',
+            platformOut: 'Platform 4',
+            platformIn: 'Platform 11',
+            stops: [
+              { time: '21:15', name: 'Trieste Centrale', note: 'Platform 4 · Boarding 20:45', elev: 4, pos: 0 },
+              { time: '22:12', name: 'Karst Plateau', note: 'Limestone ridge ascent', elev: 320, pos: 0.12, passThrough: true },
+              { time: '00:59 +1', name: 'Verona Porta Nuova', note: 'Quiet hours', elev: 59, pos: 0.32 },
+              { time: '02:45 +1', name: 'Bolzano / Bozen', note: 'Adige valley', elev: 262, pos: 0.50 },
+              { time: '04:11 +1', name: 'Brenner Pass', note: '1,371 m · Border pass-through', elev: 1371, pos: 0.65, passThrough: true },
+              { time: '04:53 +1', name: 'Innsbruck Hbf', note: 'Dawn coffee service', elev: 582, pos: 0.78 },
+              { time: '06:39 +1', name: 'Munich Hbf', note: 'Platform 11 · Arrival', elev: 520, pos: 1.0 }
+            ]
+          },
+          fares: { seat: 54, couchette: 89, sleeper: 158, suite: 235 }
+        },
+        nl22: {
+          id: 'nl22',
+          forward: {
+            code: 'NL 22',
+            origin: 'Zurich',
+            originStation: 'Zurich HB',
+            destination: 'Venice',
+            destinationStation: 'Venice Santa Lucia',
+            distanceKm: 468,
+            duration: '8h 25m',
+            depart: '21:40',
+            arrive: '06:05',
+            boarding: '21:10',
+            platformOut: 'Platform 8',
+            platformIn: 'Platform 2',
+            stops: [
+              { time: '21:40', name: 'Zurich HB', note: 'Platform 8 · Boarding 21:10', elev: 408, pos: 0 },
+              { time: '22:24', name: 'Arth-Goldau', note: 'Gotthard approach', elev: 510, pos: 0.16 },
+              { time: '00:18 +1', name: 'Lugano', note: 'South of Gotthard Base Tunnel', elev: 335, pos: 0.44 },
+              { time: '01:35 +1', name: 'Milan Rogoredo', note: 'Quiet hours', elev: 112, pos: 0.63 },
+              { time: '05:10 +1', name: 'Padua', note: 'Dawn coffee service', elev: 14, pos: 0.87 },
+              { time: '06:05 +1', name: 'Venice Santa Lucia', note: 'Platform 2 · Lagoon arrival', elev: 2, pos: 1.0 }
+            ]
+          },
+          reverse: {
+            code: 'NL 23',
+            origin: 'Venice',
+            originStation: 'Venice Santa Lucia',
+            destination: 'Zurich',
+            destinationStation: 'Zurich HB',
+            distanceKm: 468,
+            duration: '8h 45m',
+            depart: '21:30',
+            arrive: '06:15',
+            boarding: '21:00',
+            platformOut: 'Platform 2',
+            platformIn: 'Platform 8',
+            stops: [
+              { time: '21:30', name: 'Venice Santa Lucia', note: 'Platform 2 · Boarding 21:00', elev: 2, pos: 0 },
+              { time: '22:25', name: 'Padua', note: 'Mainland crossing', elev: 14, pos: 0.14 },
+              { time: '01:55 +1', name: 'Milan Rogoredo', note: 'Quiet hours', elev: 112, pos: 0.40 },
+              { time: '03:18 +1', name: 'Lugano', note: 'Gotthard Base Tunnel entry', elev: 335, pos: 0.60 },
+              { time: '05:25 +1', name: 'Arth-Goldau', note: 'Dawn coffee service', elev: 510, pos: 0.84 },
+              { time: '06:15 +1', name: 'Zurich HB', note: 'Platform 8 · Arrival', elev: 408, pos: 1.0 }
+            ]
+          },
+          fares: { seat: 59, couchette: 96, sleeper: 172, suite: 255 }
+        },
+        nl08: {
+          id: 'nl08',
+          forward: {
+            code: 'NL 08',
+            origin: 'Vienna',
+            originStation: 'Vienna Hbf',
+            destination: 'Trieste',
+            destinationStation: 'Trieste Centrale',
+            distanceKm: 492,
+            duration: '9h 33m',
+            depart: '20:55',
+            arrive: '06:28',
+            boarding: '20:25',
+            platformOut: 'Platform 7',
+            platformIn: 'Platform 2',
+            stops: [
+              { time: '20:55', name: 'Vienna Hbf', note: 'Platform 7 · Boarding 20:25', elev: 204, pos: 0 },
+              { time: '22:18', name: 'Semmering', note: '895 m viaduct crossing', elev: 895, pos: 0.20, passThrough: true },
+              { time: '23:44', name: 'Graz Hbf', note: 'Styrian valley', elev: 364, pos: 0.39 },
+              { time: '00:52 +1', name: 'Maribor', note: 'Border crossing · Quiet hours', elev: 274, pos: 0.54 },
+              { time: '03:15 +1', name: 'Ljubljana', note: 'Night stop', elev: 295, pos: 0.74 },
+              { time: '06:28 +1', name: 'Trieste Centrale', note: 'Platform 2 · Arrival', elev: 4, pos: 1.0 }
+            ]
+          },
+          reverse: {
+            code: 'NL 09',
+            origin: 'Trieste',
+            originStation: 'Trieste Centrale',
+            destination: 'Vienna',
+            destinationStation: 'Vienna Hbf',
+            distanceKm: 492,
+            duration: '9h 33m',
+            depart: '21:10',
+            arrive: '06:43',
+            boarding: '20:40',
+            platformOut: 'Platform 2',
+            platformIn: 'Platform 7',
+            stops: [
+              { time: '21:10', name: 'Trieste Centrale', note: 'Platform 2 · Boarding 20:40', elev: 4, pos: 0 },
+              { time: '00:23 +1', name: 'Ljubljana', note: 'Quiet hours', elev: 295, pos: 0.28 },
+              { time: '02:46 +1', name: 'Maribor', note: 'Border crossing', elev: 274, pos: 0.48 },
+              { time: '03:54 +1', name: 'Graz Hbf', note: 'Styrian valley', elev: 364, pos: 0.63 },
+              { time: '05:20 +1', name: 'Semmering', note: '895 m viaduct sunrise', elev: 895, pos: 0.82, passThrough: true },
+              { time: '06:43 +1', name: 'Vienna Hbf', note: 'Platform 7 · Arrival', elev: 204, pos: 1.0 }
+            ]
+          },
+          fares: { seat: 49, couchette: 82, sleeper: 146, suite: 220 }
+        }
+      };
+
+      const TIERS = [
+        {
+          id: 'seat',
+          car: 'Car 20',
+          name: 'Reclining Seat',
+          pricingMode: 'per-traveler',
+          unitLabel: 'seat',
+          specs: '125° recline, footrest, reading lamp, USB-C & power, shared luggage rack'
+        },
+        {
+          id: 'couchette',
+          car: 'Car 21',
+          name: '4-Berth Couchette',
+          pricingMode: 'per-traveler',
+          unitLabel: 'berth',
+          specs: 'Lockable 4-bunk compartment, fresh linen, blanket, fold-down table, outlet per berth'
+        },
+        {
+          id: 'sleeper',
+          car: 'Car 22',
+          name: 'Private Sleeper Cabin',
+          pricingMode: 'per-cabin',
+          unitLabel: 'cabin',
+          specs: 'Private 1–2 person compartment, real mattress, washbasin, wake-up espresso, climate dial'
+        },
+        {
+          id: 'suite',
+          car: 'Car 23',
+          name: 'Panorama Suite',
+          pricingMode: 'per-cabin',
+          unitLabel: 'suite',
+          specs: 'En-suite shower & WC, double or twin beds, full-height window, aperitif & breakfast included'
+        }
+      ];
+
+      /* Deterministic PRNG */
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function hashStr(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      /* Build 10 consecutive departure dates starting tomorrow */
+      function buildDates() {
+        const out = [];
+        const base = new Date();
+        base.setHours(12, 0, 0, 0);
+        base.setDate(base.getDate() + 1);
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        for (let i = 0; i < 10; i++) {
+          const d = new Date(base);
+          d.setDate(base.getDate() + i);
+          out.push({
+            index: i,
+            iso: d.toISOString().slice(0, 10),
+            dow: dayNames[d.getDay()],
+            dayNum: d.getDate(),
+            month: monthNames[d.getMonth()],
+            label: `${dayNames[d.getDay()]}, ${d.getDate()} ${monthNames[d.getMonth()]} ${d.getFullYear()}`,
+            isWeekend: d.getDay() === 5 || d.getDay() === 6 || d.getDay() === 0
+          });
+        }
+        return out;
+      }
+
+      const DATES = buildDates();
+
+      /* ================= STATE ================= */
+      const state = {
+        routeId: 'nl14',
+        reversed: false,
+        dateIndex: 1,
+        adults: 1,
+        youth: 0,
+        tierId: 'couchette',
+        ladiesOnly: false,
+        selectedUnits: [],
+        activeStopIndex: 0,
+        addons: {
+          breakfast: false,
+          bikes: 0,
+          flexCancel: false,
+          petPass: false
+        },
+        travelerNames: [''],
+        email: '',
+        wakeup: '45 min before arrival',
+        drink: 'Espresso',
+        ticketRef: null
+      };
+
+      /* ================= HELPERS ================= */
+      function getRoute() {
+        const r = ROUTES[state.routeId];
+        return state.reversed ? r.reverse : r.forward;
+      }
+
+      function totalTravelers() {
+        return state.adults + state.youth;
+      }
+
+      function requiredUnits(tierId) {
+        const t = totalTravelers();
+        if (tierId === 'sleeper' || tierId === 'suite') {
+          return Math.ceil(t / 2);
+        }
+        return t;
+      }
+
+      function getDateProfile(routeId, reversed, dateIndex) {
+        const d = DATES[dateIndex];
+        const rng = mulberry32(hashStr(`${routeId}-${reversed ? 'R' : 'F'}-${dateIndex}`));
+        const roll = rng();
+        let status, statusClass, multiplier, occRate;
+        if (d.isWeekend && roll > 0.35) {
+          status = roll > 0.72 ? 'Almost full' : 'Few berths';
+          statusClass = roll > 0.72 ? 'status-almost' : 'status-few';
+          multiplier = roll > 0.72 ? 1.18 : 1.10;
+          occRate = roll > 0.72 ? 0.62 : 0.46;
+        } else if (roll < 0.28) {
+          status = 'Quiet night';
+          statusClass = 'status-quiet';
+          multiplier = 0.92;
+          occRate = 0.18;
+        } else if (roll < 0.72) {
+          status = 'Available';
+          statusClass = 'status-avail';
+          multiplier = 1.00;
+          occRate = 0.32;
+        } else {
+          status = 'Few berths';
+          statusClass = 'status-few';
+          multiplier = 1.08;
+          occRate = 0.48;
+        }
+        return { status, statusClass, multiplier, occRate };
+      }
+
+      function getTierFare(tierId, dateIndex = state.dateIndex) {
+        const base = ROUTES[state.routeId].fares[tierId];
+        const { multiplier } = getDateProfile(state.routeId, state.reversed, dateIndex);
+        return Math.round(base * multiplier);
+      }
+
+      /* Coach Unit Layouts */
+      function buildCoachInventory(tierId) {
+        const { occRate } = getDateProfile(state.routeId, state.reversed, state.dateIndex);
+        const rng = mulberry32(hashStr(`${state.routeId}-${state.reversed}-${state.dateIndex}-${tierId}`));
+
+        if (tierId === 'seat') {
+          const seats = [];
+          const letters = ['A', 'B', 'C']; // A=Window, B=Aisle, C=Solo Window
+          for (let row = 1; row <= 6; row++) {
+            const quiet = row >= 5;
+            const table = row <= 4;
+            for (const col of letters) {
+              const id = `${row}${col}`;
+              const pos = col === 'A' ? 'Window' : col === 'B' ? 'Aisle' : 'Solo window';
+              const accessible = id === '1B';
+              seats.push({
+                id,
+                row,
+                col,
+                label: `Seat ${id}`,
+                short: pos === 'Solo window' ? 'Solo' : pos,
+                detail: `Seat ${id} · ${pos}${table ? ' · Table bay' : ''}${quiet ? ' · Quiet Zone' : ''}${accessible ? ' · Step-free near vestibule' : ''}`,
+                quiet,
+                accessible,
+                occupied: false
+              });
+            }
+          }
+          // Deterministically occupy seats while keeping at least 6 free
+          const indices = seats.map((_, i) => i).sort(() => rng() - 0.5);
+          const targetOcc = Math.min(seats.length - 6, Math.round(seats.length * occRate));
+          for (let i = 0; i < targetOcc; i++) {
+            seats[indices[i]].occupied = true;
+          }
+          return seats;
+        }
+
+        if (tierId === 'couchette') {
+          const berths = [];
+          for (let c = 1; c <= 6; c++) {
+            const quiet = c >= 5;
+            const ladies = c === 3 || c === 4;
+            const defs = [
+              { num: `${c}1`, level: 'Lower', side: 'Window' },
+              { num: `${c}2`, level: 'Upper', side: 'Window' },
+              { num: `${c}3`, level: 'Lower', side: 'Corridor' },
+              { num: `${c}4`, level: 'Upper', side: 'Corridor' }
+            ];
+            for (const d of defs) {
+              const accessible = d.num === '11';
+              berths.push({
+                id: d.num,
+                compartment: `C${c}`,
+                compIndex: c,
+                level: d.level,
+                side: d.side,
+                label: `Berth ${d.num}`,
+                short: d.level === 'Lower' ? 'Low' : 'Up',
+                detail: `Berth ${d.num} · ${d.level} bunk · Compartment C${c} (${d.side} side)${accessible ? ' · Step-free accessible' : ''}${ladies ? ' · Ladies-only' : ''}${quiet ? ' · Quiet Zone' : ''}`,
+                quiet,
+                ladies,
+                accessible,
+                occupied: false
+              });
+            }
+          }
+          const indices = berths.map((_, i) => i).sort(() => rng() - 0.5);
+          const targetOcc = Math.min(berths.length - 8, Math.round(berths.length * occRate));
+          let count = 0;
+          let ladiesFree = berths.filter(b => b.ladies).length;
+          for (const idx of indices) {
+            if (count >= targetOcc) break;
+            if (berths[idx].id === '11') continue;
+            if (berths[idx].ladies && ladiesFree <= 4) continue;
+            berths[idx].occupied = true;
+            if (berths[idx].ladies) ladiesFree--;
+            count++;
+          }
+          return berths;
+        }
+
+        if (tierId === 'sleeper') {
+          const cabins = [];
+          for (let s = 1; s <= 6; s++) {
+            const accessible = s === 1;
+            const quiet = s >= 5;
+            cabins.push({
+              id: `S${s}`,
+              label: `Cabin S${s}`,
+              short: accessible ? 'Step-free' : quiet ? 'Quiet' : '1–2 pers',
+              detail: `Private Sleeper S${s} · 1–2 travelers · Real mattress, washbasin, wake-up espresso${accessible ? ' · Step-free accessible' : ''}${quiet ? ' · Quiet Zone' : ''}`,
+              quiet,
+              accessible,
+              occupied: false
+            });
+          }
+          const indices = cabins.map((_, i) => i).sort(() => rng() - 0.5);
+          const targetOcc = Math.min(3, Math.round(cabins.length * occRate));
+          for (let i = 0; i < targetOcc; i++) {
+            cabins[indices[i]].occupied = true;
+          }
+          return cabins;
+        }
+
+        // Panorama Suite (P1-P3)
+        const suites = [
+          {
+            id: 'P1',
+            label: 'Suite P1',
+            short: 'Double / Twin',
+            detail: 'Panorama Suite P1 · En-suite shower & WC · Full-height alpine window · Aperitif & breakfast included',
+            quiet: false,
+            accessible: false,
+            occupied: false
+          },
+          {
+            id: 'P2',
+            label: 'Suite P2',
+            short: 'Double / Twin',
+            detail: 'Panorama Suite P2 · Mid-car smooth ride · En-suite shower & WC · Full-height window · Breakfast included',
+            quiet: false,
+            accessible: false,
+            occupied: false
+          },
+          {
+            id: 'P3',
+            label: 'Suite P3',
+            short: 'Quiet Suite',
+            detail: 'Panorama Suite P3 · Quiet end of car · En-suite shower & WC · Full-height window · Breakfast included',
+            quiet: true,
+            accessible: false,
+            occupied: false
+          }
+        ];
+        // Occupy at most 1 suite so 3-4 travelers can always book 2 suites
+        if (occRate >= 0.45) {
+          const idx = Math.floor(rng() * 3);
+          suites[idx].occupied = true;
+        }
+        return suites;
+      }
+
+      function pruneSelectionForCurrentCoach() {
+        const inv = buildCoachInventory(state.tierId);
+        const validSet = new Set(inv.filter(u => !u.occupied && (!state.ladiesOnly || state.tierId !== 'couchette' || u.ladies)).map(u => u.id));
+        const req = requiredUnits(state.tierId);
+        state.selectedUnits = state.selectedUnits.filter(id => validSet.has(id)).slice(0, req);
+      }
+
+      function enforceAddonRules() {
+        if (state.tierId === 'seat' || state.tierId === 'couchette') {
+          state.addons.petPass = false;
+        }
+      }
+
+      function syncTravelerNamesLength() {
+        const n = totalTravelers();
+        while (state.travelerNames.length < n) state.travelerNames.push('');
+        if (state.travelerNames.length > n) state.travelerNames = state.travelerNames.slice(0, n);
+      }
+
+      function calculatePricing() {
+        const tier = TIERS.find(t => t.id === state.tierId);
+        const fare = getTierFare(state.tierId);
+        const n = totalTravelers();
+        const req = requiredUnits(state.tierId);
+        let baseTotal = 0;
+        let youthDiscount = 0;
+
+        if (tier.pricingMode === 'per-traveler') {
+          baseTotal = n * fare;
+          youthDiscount = state.youth * Math.round(fare * 0.2);
+        } else {
+          baseTotal = req * fare;
+          youthDiscount = state.youth > 0 ? Math.round((state.youth / n) * baseTotal * 0.2) : 0;
+        }
+
+        const railSubtotal = baseTotal - youthDiscount;
+        const breakfastIncluded = state.tierId === 'suite';
+        const breakfastTotal = breakfastIncluded ? 0 : (state.addons.breakfast ? 14 * n : 0);
+        const bikesTotal = state.addons.bikes * 16;
+        const flexTotal = state.addons.flexCancel ? 12 : 0;
+        const petTotal = (state.addons.petPass && (state.tierId === 'sleeper' || state.tierId === 'suite')) ? 22 : 0;
+
+        const grandTotal = railSubtotal + breakfastTotal + bikesTotal + flexTotal + petTotal;
+        return {
+          tier,
+          fare,
+          req,
+          baseTotal,
+          youthDiscount,
+          railSubtotal,
+          breakfastIncluded,
+          breakfastTotal,
+          bikesTotal,
+          flexTotal,
+          petTotal,
+          grandTotal
+        };
+      }
+
+      function announce(msg) {
+        const el = document.getElementById('live-announcer');
+        el.textContent = '';
+        requestAnimationFrame(() => { el.textContent = msg; });
+      }
+
+      /* ================= RENDERERS ================= */
+      function renderRouteHeader() {
+        const tabsEl = document.getElementById('line-tabs');
+        tabsEl.innerHTML = Object.values(ROUTES).map(r => {
+          const dir = state.reversed ? r.reverse : r.forward;
+          const active = r.id === state.routeId;
+          return `
+            <button type="button" class="line-tab" role="tab" aria-selected="${active}" data-route="${r.id}">
+              <span class="line-code">${dir.code}</span>
+              <span>${dir.origin}–${dir.destination}</span>
+            </button>
+          `;
+        }).join('');
+
+        const revBtn = document.getElementById('reverse-btn');
+        revBtn.setAttribute('aria-pressed', String(state.reversed));
+        const route = getRoute();
+        document.getElementById('reverse-label').textContent = `${route.destination} → ${route.origin}`;
+
+        document.getElementById('hero-train-code').textContent = route.code;
+        document.getElementById('hero-route-title').innerHTML =
+          `${route.origin} <span class="route-arrow" aria-hidden="true">→</span> ${route.destination}`;
+
+        document.getElementById('hero-metrics').innerHTML = `
+          <div class="metric">
+            <span class="metric-val">${route.depart} → ${route.arrive}<span class="plus-day">+1</span></span>
+            <span class="metric-label">${route.duration} · ${route.distanceKm} km</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">${route.platformOut}</span>
+            <span class="metric-label">Boarding ${route.boarding}</span>
+          </div>
+        `;
+      }
+
+      function renderElevationProfile() {
+        const route = getRoute();
+        const svg = document.getElementById('elevation-svg');
+        const W = 1000, H = 136;
+        const padL = 36, padR = 36, topY = 24, baseY = 106;
+        const maxElev = 1450;
+
+        const pts = route.stops.map((s, idx) => {
+          const x = padL + s.pos * (W - padL - padR);
+          const y = baseY - (s.elev / maxElev) * (baseY - topY);
+          return { ...s, x, y, idx };
+        });
+
+        // Smooth polyline path
+        let lineD = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+        for (let i = 1; i < pts.length; i++) {
+          const prev = pts[i - 1];
+          const curr = pts[i];
+          const mx = ((prev.x + curr.x) / 2).toFixed(1);
+          lineD += ` C ${mx} ${prev.y.toFixed(1)}, ${mx} ${curr.y.toFixed(1)}, ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
+        }
+        const areaD = `${lineD} L ${pts[pts.length - 1].x.toFixed(1)} ${baseY} L ${pts[0].x.toFixed(1)} ${baseY} Z`;
+
+        // Find approximate midnight X between last pre-midnight and first +1 stop
+        let midnightX = W * 0.38;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const isBefore = !pts[i].time.includes('+1');
+          const isAfter = pts[i + 1].time.includes('+1');
+          if (isBefore && isAfter) {
+            midnightX = (pts[i].x + pts[i + 1].x) / 2;
+            break;
+          }
+        }
+
+        const nodesMarkup = pts.map(p => {
+          const active = p.idx === state.activeStopIndex;
+          const r = active ? 6.5 : (p.passThrough ? 4 : 5);
+          const fill = active ? '#E5AC53' : (p.passThrough ? '#162338' : '#F4EFE6');
+          const stroke = active ? '#FCFBF8' : '#E5AC53';
+          return `
+            <g class="stop-node" data-stop-idx="${p.idx}" tabindex="0" role="button" aria-label="${p.time} ${p.name}, ${p.elev} meters">
+              <line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${p.x.toFixed(1)}" y2="${baseY}" stroke="rgba(244,239,230,0.12)" stroke-dasharray="2 3" />
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2" />
+              <text x="${p.x.toFixed(1)}" y="${baseY + 18}" text-anchor="${p.idx === 0 ? 'start' : p.idx === pts.length - 1 ? 'end' : 'middle'}" fill="${active ? '#E5AC53' : '#9BAAC0'}" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="${active ? '600' : '400'}">${p.time.replace(' +1', '')}</text>
+              ${p.elev >= 800 ? `<text x="${p.x.toFixed(1)}" y="${Math.max(13, p.y - 10).toFixed(1)}" text-anchor="middle" fill="#E5AC53" font-family="IBM Plex Mono, monospace" font-size="10.5">${p.elev.toLocaleString()} m</text>` : ''}
+            </g>
+          `;
+        }).join('');
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="nightSkyGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#223759" stop-opacity="0.35" />
+              <stop offset="45%" stop-color="#13223A" stop-opacity="0.2" />
+              <stop offset="85%" stop-color="#574137" stop-opacity="0.25" />
+              <stop offset="100%" stop-color="#C78A32" stop-opacity="0.35" />
+            </linearGradient>
+            <linearGradient id="ridgeStroke" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#9BAAC0" />
+              <stop offset="55%" stop-color="#E5AC53" />
+              <stop offset="100%" stop-color="#F2C272" />
+            </linearGradient>
+          </defs>
+          <line x1="${midnightX.toFixed(1)}" y1="8" x2="${midnightX.toFixed(1)}" y2="${baseY}" stroke="rgba(229,172,83,0.35)" stroke-dasharray="3 4" />
+          <text x="${(midnightX + 6).toFixed(1)}" y="16" fill="#9BAAC0" font-family="IBM Plex Mono, monospace" font-size="10">00:00</text>
+          <path d="${areaD}" fill="url(#nightSkyGrad)" />
+          <path d="${lineD}" fill="none" stroke="url(#ridgeStroke)" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="rgba(244,239,230,0.18)" />
+          ${nodesMarkup}
+        `;
+
+        const strip = document.getElementById('timetable-strip');
+        strip.innerHTML = route.stops.map((s, idx) => `
+          <button type="button" class="stop-card" data-stop-idx="${idx}" aria-current="${idx === state.activeStopIndex ? 'true' : 'false'}">
+            <span class="stop-time">${s.time}</span>
+            <span class="stop-name">${s.name}</span>
+            <span class="stop-note">${s.note}</span>
+          </button>
+        `).join('');
+      }
+
+      function renderDateAndTravelers() {
+        const d = DATES[state.dateIndex];
+        document.getElementById('selected-date-readout').textContent = d.label;
+
+        const strip = document.getElementById('date-strip');
+        strip.innerHTML = DATES.map((item, idx) => {
+          const prof = getDateProfile(state.routeId, state.reversed, idx);
+          const fromPrice = getTierFare('seat', idx);
+          const selected = idx === state.dateIndex;
+          return `
+            <button type="button" class="date-btn ${prof.statusClass}" aria-pressed="${selected}" data-date-idx="${idx}">
+              <span class="date-top">
+                <span class="date-day">${item.dow}</span>
+                <span class="date-price">€${fromPrice}</span>
+              </span>
+              <span class="date-num">${item.dayNum} ${item.month}</span>
+              <span class="date-status"><span class="status-dot" aria-hidden="true"></span>${prof.status}</span>
+            </button>
+          `;
+        }).join('');
+
+        const total = totalTravelers();
+        document.getElementById('adult-count').textContent = state.adults;
+        document.getElementById('youth-count').textContent = state.youth;
+        document.getElementById('adult-minus').disabled = state.adults === 0 || total <= 1;
+        document.getElementById('adult-plus').disabled = total >= 4;
+        document.getElementById('youth-minus').disabled = state.youth === 0 || total <= 1;
+        document.getElementById('youth-plus').disabled = total >= 4;
+        document.getElementById('traveler-cap-note').textContent = `${total} of 4 travelers`;
+      }
+
+      function renderTiers() {
+        const grid = document.getElementById('tier-grid');
+        grid.innerHTML = TIERS.map(t => {
+          const price = getTierFare(t.id);
+          const inv = buildCoachInventory(t.id);
+          const freeCount = inv.filter(u => !u.occupied).length;
+          const active = t.id === state.tierId;
+          const unitWord = t.pricingMode === 'per-traveler' ? 'per traveler' : 'per private cabin (1–2)';
+          const availWord = `${freeCount} ${freeCount === 1 ? t.unitLabel : t.unitLabel + 's'} free`;
+          const low = freeCount <= (t.id === 'suite' ? 2 : 4);
+          return `
+            <button type="button" class="tier-card" aria-pressed="${active}" data-tier="${t.id}">
+              <div class="tier-top">
+                <div>
+                  <div class="tier-car">${t.car}</div>
+                  <div class="tier-name">${t.name}</div>
+                </div>
+                <div class="tier-price-col">
+                  <div class="tier-price">€${price}</div>
+                  <div class="tier-unit">${unitWord}</div>
+                </div>
+              </div>
+              <div class="tier-specs">${t.specs}</div>
+              <div class="tier-foot">
+                <span class="${low ? 'tier-avail-low' : 'tier-avail-good'}">${availWord}</span>
+                <span>${t.pricingMode === 'per-cabin' ? `${requiredUnits(t.id)} needed` : `${totalTravelers()} needed`}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderCoachMap() {
+        const tier = TIERS.find(t => t.id === state.tierId);
+        const inv = buildCoachInventory(state.tierId);
+        const req = requiredUnits(state.tierId);
+        const selCount = state.selectedUnits.length;
+        const ready = selCount === req;
+
+        document.getElementById('heading-coach').textContent = `${tier.car} · ${tier.name}`;
+
+        const pill = document.getElementById('selection-pill');
+        pill.className = `selection-pill${ready ? ' ready' : ''}`;
+        if (ready) {
+          pill.textContent = `Selected: ${state.selectedUnits.join(', ')}`;
+        } else {
+          const rem = req - selCount;
+          const unitPlural = rem === 1 ? tier.unitLabel : `${tier.unitLabel}s`;
+          pill.textContent = `Select ${rem} more ${unitPlural} (${selCount}/${req})`;
+        }
+
+        const ladiesBtn = document.getElementById('ladies-filter-btn');
+        ladiesBtn.hidden = state.tierId !== 'couchette';
+        ladiesBtn.setAttribute('aria-pressed', String(state.ladiesOnly));
+
+        // Legend
+        const legendItems = [
+          `<span class="legend-item"><span class="swatch"></span>Available</span>`,
+          `<span class="legend-item"><span class="swatch selected"></span>Selected</span>`,
+          `<span class="legend-item"><span class="swatch occupied"></span>Occupied</span>`
+        ];
+        if (state.tierId !== 'suite') {
+          legendItems.push(`<span class="legend-item"><span class="swatch access"></span>Step-free</span>`);
+        }
+        legendItems.push(`<span class="legend-item"><span class="swatch quiet"></span>Quiet Zone</span>`);
+        document.getElementById('coach-legend').innerHTML = legendItems.join('');
+
+        const shell = document.getElementById('coach-shell');
+
+        if (state.tierId === 'seat') {
+          let colsHtml = '';
+          for (let row = 1; row <= 6; row++) {
+            const rowSeats = inv.filter(s => s.row === row);
+            const sA = rowSeats.find(s => s.col === 'A');
+            const sB = rowSeats.find(s => s.col === 'B');
+            const sC = rowSeats.find(s => s.col === 'C');
+            const quiet = row >= 5;
+            const table = row <= 4;
+            colsHtml += `
+              <div class="saloon-row ${quiet ? 'quiet-zone' : ''}">
+                <div class="row-tag">R${row}${quiet ? ' · Q' : ''}</div>
+                ${renderUnitBtn(sA)}
+                ${renderUnitBtn(sB)}
+                <div class="aisle-gap">${table ? 'TABLE' : 'AISLE'}</div>
+                ${renderUnitBtn(sC)}
+              </div>
+            `;
+          }
+          shell.innerHTML = `
+            <div class="coach-rail-label top"><span>Window side · Alpine view</span><span>Quiet Zone: Rows 5–6</span></div>
+            <div class="saloon-grid">
+              <div class="vestibule">
+                <span>WC</span>
+                <span>BIKE<br/>RACK</span>
+                <span>DOOR</span>
+              </div>
+              ${colsHtml}
+            </div>
+            <div class="coach-rail-label bottom"><span>Solo window seats (C)</span><span>Car 20 · Open Saloon</span></div>
+          `;
+        } else if (state.tierId === 'couchette') {
+          let compsHtml = '';
+          for (let c = 1; c <= 6; c++) {
+            const items = inv.filter(b => b.compIndex === c);
+            const quiet = c >= 5;
+            const ladies = c === 3 || c === 4;
+            const dimmed = state.ladiesOnly && !ladies;
+            compsHtml += `
+              <div class="compartment ${quiet ? 'quiet-zone' : ''} ${ladies ? 'ladies-only' : ''} ${dimmed ? 'dimmed' : ''}">
+                <div class="comp-head">
+                  <span>C${c}</span>
+                  <span class="comp-badges">
+                    ${c === 1 ? '<span class="mini-tag acc" title="Step-free lower berth">♿</span>' : ''}
+                    ${ladies ? '<span class="mini-tag ladies" title="Ladies-only compartment">L</span>' : ''}
+                    ${quiet ? '<span class="mini-tag quiet" title="Quiet Zone">Q</span>' : ''}
+                  </span>
+                </div>
+                <div class="bunk-grid">
+                  ${items.map(b => renderUnitBtn(b, dimmed)).join('')}
+                </div>
+              </div>
+            `;
+          }
+          shell.innerHTML = `
+            <div class="coach-rail-label top"><span>Window side · Upper &amp; Lower bunks</span><span>L = Ladies-only · Q = Quiet Zone</span></div>
+            <div class="compartments-grid cols-6">
+              <div class="vestibule">
+                <span>WC</span>
+                <span>STEP<br/>FREE</span>
+                <span>DOOR</span>
+              </div>
+              ${compsHtml}
+            </div>
+            <div class="coach-rail-label bottom"><span>Side corridor · Lockable compartment doors</span><span>Car 21 · 4-Berth Couchette</span></div>
+          `;
+        } else if (state.tierId === 'sleeper') {
+          const compsHtml = inv.map(c => `
+            <div class="compartment ${c.quiet ? 'quiet-zone' : ''}">
+              <div class="comp-head">
+                <span>${c.id}</span>
+                <span class="comp-badges">
+                  ${c.accessible ? '<span class="mini-tag acc" title="Step-free accessible">♿</span>' : ''}
+                  ${c.quiet ? '<span class="mini-tag quiet" title="Quiet Zone">Q</span>' : ''}
+                </span>
+              </div>
+              ${renderUnitBtn(c, false, 'cabin-btn')}
+            </div>
+          `).join('');
+          shell.innerHTML = `
+            <div class="coach-rail-label top"><span>Window side · Private washbasin &amp; climate dial</span><span>1 cabin = 1–2 travelers</span></div>
+            <div class="compartments-grid cols-6">
+              <div class="vestibule">
+                <span>HOST</span>
+                <span>STEP<br/>FREE</span>
+                <span>WC</span>
+              </div>
+              ${compsHtml}
+            </div>
+            <div class="coach-rail-label bottom"><span>Side corridor · Keycard access</span><span>Car 22 · Private Sleeper</span></div>
+          `;
+        } else {
+          const compsHtml = inv.map(p => `
+            <div class="compartment ${p.quiet ? 'quiet-zone' : ''}">
+              <div class="comp-head">
+                <span>${p.id} · En-suite Shower &amp; WC</span>
+                <span class="comp-badges">
+                  ${p.quiet ? '<span class="mini-tag quiet">Q</span>' : ''}
+                </span>
+              </div>
+              ${renderUnitBtn(p, false, 'suite-btn')}
+            </div>
+          `).join('');
+          shell.innerHTML = `
+            <div class="coach-rail-label top"><span>Full-height panoramic window wall</span><span>1 suite = 1–2 travelers · Breakfast included</span></div>
+            <div class="compartments-grid cols-3">
+              <div class="vestibule">
+                <span>LOUNGE</span>
+                <span>BAR</span>
+                <span>DOOR</span>
+              </div>
+              ${compsHtml}
+            </div>
+            <div class="coach-rail-label bottom"><span>Private corridor</span><span>Car 23 · Panorama Suite</span></div>
+          `;
+        }
+      }
+
+      function renderUnitBtn(unit, extraDisabled = false, extraClass = '') {
+        const selected = state.selectedUnits.includes(unit.id);
+        const disabled = unit.occupied || extraDisabled;
+        const accClass = unit.accessible ? 'accessible' : '';
+        return `
+          <button
+            type="button"
+            class="unit-btn ${accClass} ${extraClass}"
+            data-unit-id="${unit.id}"
+            data-unit-detail="${unit.detail.replace(/"/g, '&quot;')}"
+            aria-pressed="${selected}"
+            aria-label="${unit.detail}${unit.occupied ? ' (Occupied)' : selected ? ' (Selected)' : ' (Available)'}"
+            ${disabled ? 'disabled' : ''}
+          >
+            <span class="unit-id">${unit.id}</span>
+            <span class="unit-sub">${unit.occupied ? 'Taken' : unit.short}</span>
+          </button>
+        `;
+      }
+
+      function renderAddons() {
+        const isSuite = state.tierId === 'suite';
+        const petAllowed = state.tierId === 'sleeper' || state.tierId === 'suite';
+        const n = totalTravelers();
+        const list = document.getElementById('addon-list');
+
+        list.innerHTML = `
+          <div class="addon-row ${isSuite || state.addons.breakfast ? 'active' : ''}">
+            <div class="addon-info">
+              <div class="addon-title">
+                Alpine Breakfast Tray
+                ${isSuite ? '<span class="included-badge">Included</span>' : ''}
+              </div>
+              <div class="addon-desc">Croissant, alpine cheese, jam, espresso or tea delivered 45 min before arrival</div>
+            </div>
+            <div class="addon-action">
+              <span class="addon-price">${isSuite ? '€0' : `+€${14 * n}`}</span>
+              <input
+                type="checkbox"
+                class="toggle-check"
+                id="addon-breakfast"
+                aria-label="Alpine Breakfast Tray"
+                ${isSuite || state.addons.breakfast ? 'checked' : ''}
+                ${isSuite ? 'disabled' : ''}
+              />
+            </div>
+          </div>
+
+          <div class="addon-row ${state.addons.bikes > 0 ? 'active' : ''}">
+            <div class="addon-info">
+              <div class="addon-title">Bicycle Hook</div>
+              <div class="addon-desc">Reserved vertical hook in Car 20 vestibule rack (€16 / bike)</div>
+            </div>
+            <div class="addon-action">
+              <span class="addon-price">${state.addons.bikes > 0 ? `+€${state.addons.bikes * 16}` : '€0'}</span>
+              <div class="stepper-controls">
+                <button type="button" class="step-btn" id="bike-minus" aria-label="Decrease bicycles" ${state.addons.bikes === 0 ? 'disabled' : ''}>−</button>
+                <span class="step-val">${state.addons.bikes}</span>
+                <button type="button" class="step-btn" id="bike-plus" aria-label="Increase bicycles" ${state.addons.bikes >= 2 ? 'disabled' : ''}>+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="addon-row ${state.addons.flexCancel ? 'active' : ''}">
+            <div class="addon-info">
+              <div class="addon-title">Flexible Cancellation</div>
+              <div class="addon-desc">Full refund up to 6 hours before departure</div>
+            </div>
+            <div class="addon-action">
+              <span class="addon-price">+€12</span>
+              <input type="checkbox" class="toggle-check" id="addon-flex" aria-label="Flexible Cancellation" ${state.addons.flexCancel ? 'checked' : ''} />
+            </div>
+          </div>
+
+          <div class="addon-row ${!petAllowed ? 'disabled' : state.addons.petPass ? 'active' : ''}">
+            <div class="addon-info">
+              <div class="addon-title">Pet Cabin Pass</div>
+              <div class="addon-desc">Bring a dog or cat in your private compartment</div>
+              ${!petAllowed ? '<div class="addon-reason">Requires Private Sleeper or Panorama Suite</div>' : ''}
+            </div>
+            <div class="addon-action">
+              <span class="addon-price">+€22</span>
+              <input
+                type="checkbox"
+                class="toggle-check"
+                id="addon-pet"
+                aria-label="Pet Cabin Pass"
+                ${state.addons.petPass && petAllowed ? 'checked' : ''}
+                ${!petAllowed ? 'disabled' : ''}
+              />
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTravelerInputs() {
+        syncTravelerNamesLength();
+        const container = document.getElementById('traveler-inputs');
+        const labels = [];
+        for (let i = 0; i < state.adults; i++) labels.push(`Traveler ${labels.length + 1} (Adult)`);
+        for (let i = 0; i < state.youth; i++) labels.push(`Traveler ${labels.length + 1} (Under-26)`);
+
+        container.innerHTML = labels.map((lbl, idx) => `
+          <div class="field ${labels.length === 1 ? 'full' : ''}">
+            <label for="trav-name-${idx}">${lbl}</label>
+            <input
+              type="text"
+              id="trav-name-${idx}"
+              data-trav-idx="${idx}"
+              value="${(state.travelerNames[idx] || '').replace(/"/g, '&quot;')}"
+              placeholder="Full name as on ID"
+              autocomplete="name"
+              required
+            />
+            <span class="field-error" id="trav-err-${idx}"></span>
+          </div>
+        `).join('');
+
+        document.getElementById('email-input').value = state.email;
+        document.getElementById('wakeup-select').value = state.wakeup;
+        document.getElementById('drink-select').value = state.drink;
+      }
+
+      function renderSummary() {
+        const route = getRoute();
+        const date = DATES[state.dateIndex];
+        const p = calculatePricing();
+        const req = p.req;
+        const selCount = state.selectedUnits.length;
+
+        document.getElementById('sum-route').textContent = `${route.origin} → ${route.destination}`;
+        document.getElementById('sum-meta').textContent = `${route.code} · ${date.dow} ${date.dayNum} ${date.month} · ${route.depart} → ${route.arrive} +1`;
+
+        const berthDisplay = selCount > 0
+          ? state.selectedUnits.join(', ')
+          : `Select ${req} ${req === 1 ? p.tier.unitLabel : p.tier.unitLabel + 's'}`;
+
+        document.getElementById('sum-selection-block').innerHTML = `
+          <div class="summary-line">
+            <span>${p.tier.car} · ${p.tier.name}</span>
+          </div>
+          <div class="summary-line muted">
+            <span>Assigned</span>
+            <span class="mono">${berthDisplay}</span>
+          </div>
+          <div class="summary-line muted">
+            <span>Travelers</span>
+            <span>${state.adults > 0 ? `${state.adults} Adult${state.adults > 1 ? 's' : ''}` : ''}${state.adults > 0 && state.youth > 0 ? ', ' : ''}${state.youth > 0 ? `${state.youth} Youth` : ''}</span>
+          </div>
+        `;
+
+        const lines = [];
+        const baseDesc = p.tier.pricingMode === 'per-traveler'
+          ? `${totalTravelers()} × €${p.fare}`
+          : `${req} ${req === 1 ? p.tier.unitLabel : p.tier.unitLabel + 's'} × €${p.fare}`;
+        lines.push(`<div class="summary-line"><span>Rail fare (${baseDesc})</span><span class="mono">€${p.baseTotal}</span></div>`);
+
+        if (p.youthDiscount > 0) {
+          lines.push(`<div class="summary-line discount"><span>Under-26 discount (−20%)</span><span class="mono">−€${p.youthDiscount}</span></div>`);
+        }
+        if (p.breakfastIncluded) {
+          lines.push(`<div class="summary-line muted"><span>Alpine Breakfast Tray</span><span class="mono">Included</span></div>`);
+        } else if (p.breakfastTotal > 0) {
+          lines.push(`<div class="summary-line muted"><span>Alpine Breakfast (${totalTravelers()})</span><span class="mono">+€${p.breakfastTotal}</span></div>`);
+        }
+        if (p.bikesTotal > 0) {
+          lines.push(`<div class="summary-line muted"><span>Bicycle Hook (${state.addons.bikes})</span><span class="mono">+€${p.bikesTotal}</span></div>`);
+        }
+        if (p.flexTotal > 0) {
+          lines.push(`<div class="summary-line muted"><span>Flexible Cancellation</span><span class="mono">+€${p.flexTotal}</span></div>`);
+        }
+        if (p.petTotal > 0) {
+          lines.push(`<div class="summary-line muted"><span>Pet Cabin Pass</span><span class="mono">+€${p.petTotal}</span></div>`);
+        }
+
+        document.getElementById('sum-pricing-block').innerHTML = lines.join('');
+        document.getElementById('sum-total').textContent = `€${p.grandTotal}`;
+
+        // Mobile sticky bar
+        document.getElementById('mob-price').textContent = `€${p.grandTotal}`;
+        document.getElementById('mob-sub').textContent = selCount === req
+          ? `${p.tier.car} · ${state.selectedUnits.join(', ')}`
+          : `${p.tier.car} · Select ${req - selCount} more`;
+      }
+
+      function generateBarcodeSvg(code) {
+        const rng = mulberry32(hashStr(code));
+        let bars = '';
+        let x = 0;
+        for (let i = 0; i < 46; i++) {
+          const w = rng() > 0.58 ? 3 : (rng() > 0.3 ? 2 : 1);
+          const gap = rng() > 0.5 ? 2 : 1;
+          bars += `<rect x="${x}" y="0" width="${w}" height="44" fill="#121A26"/>`;
+          x += w + gap;
+        }
+        return `<svg width="${x}" height="44" viewBox="0 0 ${x} 44" role="img" aria-label="Boarding barcode ${code}">${bars}</svg>`;
+      }
+
+      function renderTicket() {
+        const route = getRoute();
+        const date = DATES[state.dateIndex];
+        const p = calculatePricing();
+
+        const addonsSummary = [];
+        if (p.breakfastIncluded) addonsSummary.push('Alpine Breakfast (Included)');
+        else if (state.addons.breakfast) addonsSummary.push(`Alpine Breakfast ×${totalTravelers()}`);
+        if (state.addons.bikes > 0) addonsSummary.push(`Bicycle Hook ×${state.addons.bikes}`);
+        if (state.addons.flexCancel) addonsSummary.push('Flexible Cancellation');
+        if (state.addons.petPass && (state.tierId === 'sleeper' || state.tierId === 'suite')) addonsSummary.push('Pet Cabin Pass');
+
+        const card = document.getElementById('ticket-card');
+        card.innerHTML = `
+          <div class="ticket-banner">
+            <div>
+              <div class="ticket-ref-label">Booking reference</div>
+              <div class="ticket-ref" id="ticket-heading">${state.ticketRef}</div>
+            </div>
+            <span class="ticket-confirmed">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Confirmed sleeper pass
+            </span>
+          </div>
+
+          <div class="ticket-body">
+            <div class="ticket-journey">
+              <div class="ticket-endpoint">
+                <div class="ticket-time">${route.depart}</div>
+                <div class="ticket-station">${route.originStation}</div>
+                <div class="ticket-platform">${route.platformOut} · Boarding ${route.boarding}</div>
+              </div>
+              <div class="ticket-duration">${route.code} · ${route.duration}</div>
+              <div class="ticket-endpoint right">
+                <div class="ticket-time">${route.arrive} <span style="font-size:14px;color:var(--signal-red)">+1</span></div>
+                <div class="ticket-station">${route.destinationStation}</div>
+                <div class="ticket-platform">${route.platformIn}</div>
+              </div>
+            </div>
+
+            <div class="ticket-grid">
+              <div class="ticket-cell">
+                <span class="ticket-k">Departure date</span>
+                <span class="ticket-v">${date.label}</span>
+              </div>
+              <div class="ticket-cell">
+                <span class="ticket-k">Car &amp; accommodation</span>
+                <span class="ticket-v">${p.tier.car} · ${p.tier.name}</span>
+              </div>
+              <div class="ticket-cell">
+                <span class="ticket-k">Assigned ${p.tier.unitLabel}${state.selectedUnits.length > 1 ? 's' : ''}</span>
+                <span class="ticket-v mono">${state.selectedUnits.join(', ')}</span>
+              </div>
+              <div class="ticket-cell">
+                <span class="ticket-k">Traveler${state.travelerNames.length > 1 ? 's' : ''}</span>
+                <span class="ticket-v">${state.travelerNames.join(', ')}</span>
+              </div>
+              <div class="ticket-cell">
+                <span class="ticket-k">Morning service</span>
+                <span class="ticket-v">${state.wakeup} · ${state.drink}</span>
+              </div>
+              <div class="ticket-cell">
+                <span class="ticket-k">Add-ons</span>
+                <span class="ticket-v">${addonsSummary.length ? addonsSummary.join(', ') : 'None'}</span>
+              </div>
+            </div>
+
+            <div class="ticket-perforation" aria-hidden="true"></div>
+
+            <div class="ticket-stub">
+              <div class="barcode-box">
+                ${generateBarcodeSvg(state.ticketRef)}
+                <span class="mono" style="font-size:11.5px;color:var(--ink-muted)">${state.ticketRef} · ${state.email}</span>
+              </div>
+              <div style="text-align:right">
+                <div class="ticket-k">Total paid</div>
+                <div class="mono" style="font-size:26px;font-weight:700">€${p.grandTotal}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAll() {
+        enforceAddonRules();
+        pruneSelectionForCurrentCoach();
+        renderRouteHeader();
+        renderElevationProfile();
+        renderDateAndTravelers();
+        renderTiers();
+        renderCoachMap();
+        renderAddons();
+        renderTravelerInputs();
+        renderSummary();
+      }
+
+      /* ================= INTERACTIONS ================= */
+      function ensureBookingViewVisible() {
+        const ticketView = document.getElementById('ticket-view');
+        if (ticketView.classList.contains('active')) {
+          ticketView.classList.remove('active');
+          document.getElementById('booking-view').style.display = '';
+          document.getElementById('mobile-bar').classList.add('visible');
+        }
+      }
+
+      document.getElementById('line-tabs').addEventListener('click', e => {
+        const btn = e.target.closest('[data-route]');
+        if (!btn) return;
+        ensureBookingViewVisible();
+        state.routeId = btn.dataset.route;
+        state.activeStopIndex = 0;
+        state.selectedUnits = [];
+        renderAll();
+        announce(`Selected ${getRoute().code} ${getRoute().origin} to ${getRoute().destination}`);
+      });
+
+      document.getElementById('reverse-btn').addEventListener('click', () => {
+        ensureBookingViewVisible();
+        state.reversed = !state.reversed;
+        state.activeStopIndex = 0;
+        state.selectedUnits = [];
+        renderAll();
+        announce(`Direction reversed: ${getRoute().origin} to ${getRoute().destination}`);
+      });
+
+      function handleStopSelect(e) {
+        const node = e.target.closest('[data-stop-idx]');
+        if (!node) return;
+        state.activeStopIndex = Number(node.dataset.stopIdx);
+        renderElevationProfile();
+      }
+
+      document.getElementById('elevation-svg').addEventListener('click', handleStopSelect);
+      document.getElementById('elevation-svg').addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleStopSelect(e);
+        }
+      });
+      document.getElementById('timetable-strip').addEventListener('click', handleStopSelect);
+
+      document.getElementById('date-strip').addEventListener('click', e => {
+        const btn = e.target.closest('[data-date-idx]');
+        if (!btn) return;
+        state.dateIndex = Number(btn.dataset.dateIdx);
+        renderDateAndTravelers();
+        renderTiers();
+        pruneSelectionForCurrentCoach();
+        renderCoachMap();
+        renderSummary();
+        announce(`Departure set to ${DATES[state.dateIndex].label}`);
+      });
+
+      function updateTravelers(deltaAdult, deltaYouth) {
+        const nextAdults = state.adults + deltaAdult;
+        const nextYouth = state.youth + deltaYouth;
+        const total = nextAdults + nextYouth;
+        if (nextAdults < 0 || nextYouth < 0 || total < 1 || total > 4) return;
+        state.adults = nextAdults;
+        state.youth = nextYouth;
+        renderDateAndTravelers();
+        renderTiers();
+        pruneSelectionForCurrentCoach();
+        renderCoachMap();
+        renderAddons();
+        renderTravelerInputs();
+        renderSummary();
+      }
+
+      document.getElementById('adult-minus').addEventListener('click', () => updateTravelers(-1, 0));
+      document.getElementById('adult-plus').addEventListener('click', () => updateTravelers(1, 0));
+      document.getElementById('youth-minus').addEventListener('click', () => updateTravelers(0, -1));
+      document.getElementById('youth-plus').addEventListener('click', () => updateTravelers(0, 1));
+
+      document.getElementById('tier-grid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-tier]');
+        if (!btn) return;
+        if (state.tierId === btn.dataset.tier) return;
+        state.tierId = btn.dataset.tier;
+        state.selectedUnits = [];
+        state.ladiesOnly = false;
+        enforceAddonRules();
+        renderTiers();
+        renderCoachMap();
+        renderAddons();
+        renderSummary();
+        announce(`Switched to ${TIERS.find(t => t.id === state.tierId).name}`);
+      });
+
+      document.getElementById('ladies-filter-btn').addEventListener('click', () => {
+        state.ladiesOnly = !state.ladiesOnly;
+        pruneSelectionForCurrentCoach();
+        renderCoachMap();
+        renderSummary();
+      });
+
+      const coachShell = document.getElementById('coach-shell');
+      const inspector = document.getElementById('coach-inspector');
+
+      function showUnitDetail(target) {
+        const btn = target.closest('.unit-btn');
+        if (!btn) return;
+        const detail = btn.dataset.unitDetail;
+        const occupied = btn.disabled && !state.ladiesOnly;
+        inspector.innerHTML = `<span>${detail}</span><span class="mono" style="font-size:12px;color:var(--ink-muted)">${btn.getAttribute('aria-pressed') === 'true' ? 'Selected' : (btn.disabled ? 'Unavailable' : 'Available')}</span>`;
+      }
+
+      coachShell.addEventListener('mouseover', e => showUnitDetail(e.target));
+      coachShell.addEventListener('focusin', e => showUnitDetail(e.target));
+      coachShell.addEventListener('click', e => {
+        const btn = e.target.closest('.unit-btn');
+        if (!btn || btn.disabled) return;
+        const id = btn.dataset.unitId;
+        const req = requiredUnits(state.tierId);
+        const idx = state.selectedUnits.indexOf(id);
+        if (idx >= 0) {
+          state.selectedUnits.splice(idx, 1);
+        } else {
+          if (state.selectedUnits.length >= req) {
+            state.selectedUnits.shift();
+          }
+          state.selectedUnits.push(id);
+        }
+        renderCoachMap();
+        renderSummary();
+        clearFormAlert();
+        announce(`${id} ${idx >= 0 ? 'deselected' : 'selected'}. ${state.selectedUnits.length} of ${req} selected.`);
+      });
+
+      document.getElementById('addon-list').addEventListener('change', e => {
+        if (e.target.id === 'addon-breakfast') state.addons.breakfast = e.target.checked;
+        if (e.target.id === 'addon-flex') state.addons.flexCancel = e.target.checked;
+        if (e.target.id === 'addon-pet') state.addons.petPass = e.target.checked;
+        renderAddons();
+        renderSummary();
+      });
+
+      document.getElementById('addon-list').addEventListener('click', e => {
+        if (e.target.id === 'bike-minus' && state.addons.bikes > 0) {
+          state.addons.bikes--;
+          renderAddons();
+          renderSummary();
+        }
+        if (e.target.id === 'bike-plus' && state.addons.bikes < 2) {
+          state.addons.bikes++;
+          renderAddons();
+          renderSummary();
+        }
+      });
+
+      document.getElementById('traveler-inputs').addEventListener('input', e => {
+        if (e.target.dataset.travIdx !== undefined) {
+          const idx = Number(e.target.dataset.travIdx);
+          state.travelerNames[idx] = e.target.value;
+          e.target.classList.remove('invalid');
+          const err = document.getElementById(`trav-err-${idx}`);
+          if (err) err.textContent = '';
+        }
+      });
+
+      document.getElementById('email-input').addEventListener('input', e => {
+        state.email = e.target.value;
+        e.target.classList.remove('invalid');
+        document.getElementById('email-error').textContent = '';
+      });
+
+      document.getElementById('wakeup-select').addEventListener('change', e => {
+        state.wakeup = e.target.value;
+      });
+
+      document.getElementById('drink-select').addEventListener('change', e => {
+        state.drink = e.target.value;
+      });
+
+      document.getElementById('fill-sample-btn').addEventListener('click', () => {
+        const samples = ['Elena Novak', 'Lukas Weber', 'Clara Lindner', 'Marco Rossi'];
+        const n = totalTravelers();
+        state.travelerNames = samples.slice(0, n);
+        state.email = 'elena.novak@example.eu';
+        state.wakeup = '45 min before arrival';
+        state.drink = 'Espresso';
+
+        // Also auto-pick required available berths if none selected yet
+        const req = requiredUnits(state.tierId);
+        if (state.selectedUnits.length < req) {
+          const inv = buildCoachInventory(state.tierId).filter(u => !u.occupied && (!state.ladiesOnly || state.tierId !== 'couchette' || u.ladies));
+          for (const u of inv) {
+            if (state.selectedUnits.length >= req) break;
+            if (!state.selectedUnits.includes(u.id)) state.selectedUnits.push(u.id);
+          }
+          renderCoachMap();
+          renderSummary();
+        }
+
+        renderTravelerInputs();
+        clearFormAlert();
+        announce('Sample traveler details filled');
+      });
+
+      function showFormAlert(msg) {
+        const el = document.getElementById('form-alert');
+        el.textContent = msg;
+        el.classList.add('visible');
+      }
+
+      function clearFormAlert() {
+        const el = document.getElementById('form-alert');
+        el.textContent = '';
+        el.classList.remove('visible');
+      }
+
+      function scrollToCheckout() {
+        const req = requiredUnits(state.tierId);
+        if (state.selectedUnits.length < req) {
+          document.getElementById('coach-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        document.getElementById('checkout-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      document.getElementById('sum-jump-btn').addEventListener('click', scrollToCheckout);
+      document.getElementById('mob-jump-btn').addEventListener('click', scrollToCheckout);
+
+      document.getElementById('checkout-form').addEventListener('submit', e => {
+        e.preventDefault();
+        clearFormAlert();
+
+        const req = requiredUnits(state.tierId);
+        if (state.selectedUnits.length < req) {
+          const tier = TIERS.find(t => t.id === state.tierId);
+          showFormAlert(`Select ${req - state.selectedUnits.length} more ${tier.unitLabel} on the ${tier.car} floorplan before issuing your ticket.`);
+          document.getElementById('coach-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+
+        let valid = true;
+        state.travelerNames.forEach((name, idx) => {
+          const input = document.getElementById(`trav-name-${idx}`);
+          const err = document.getElementById(`trav-err-${idx}`);
+          if (!name || name.trim().length < 2) {
+            valid = false;
+            input.classList.add('invalid');
+            err.textContent = 'Enter traveler full name';
+          }
+        });
+
+        const emailInput = document.getElementById('email-input');
+        const emailErr = document.getElementById('email-error');
+        if (!state.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email.trim())) {
+          valid = false;
+          emailInput.classList.add('invalid');
+          emailErr.textContent = 'Enter a valid email address';
+        }
+
+        if (!valid) {
+          showFormAlert('Complete the highlighted passenger fields to issue your ticket.');
+          return;
+        }
+
+        const route = getRoute();
+        const numCode = route.code.replace(/\s+/g, '-');
+        const suffix = String(1000 + (hashStr(`${numCode}-${state.dateIndex}-${state.selectedUnits.join('')}-${state.email}`) % 8999));
+        state.ticketRef = `${numCode}-${suffix}`;
+
+        renderTicket();
+        document.getElementById('booking-view').style.display = 'none';
+        document.getElementById('mobile-bar').classList.remove('visible');
+        document.getElementById('ticket-view').classList.add('active');
+        document.getElementById('ticket-view').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        announce(`Ticket ${state.ticketRef} issued`);
+      });
+
+      document.getElementById('modify-booking-btn').addEventListener('click', () => {
+        document.getElementById('ticket-view').classList.remove('active');
+        document.getElementById('booking-view').style.display = '';
+        document.getElementById('mobile-bar').classList.add('visible');
+        document.getElementById('coach-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('new-booking-btn').addEventListener('click', () => {
+        state.adults = 1;
+        state.youth = 0;
+        state.tierId = 'couchette';
+        state.ladiesOnly = false;
+        state.selectedUnits = [];
+        state.addons = { breakfast: false, bikes: 0, flexCancel: false, petPass: false };
+        state.travelerNames = [''];
+        state.email = '';
+        state.wakeup = '45 min before arrival';
+        state.drink = 'Espresso';
+        state.ticketRef = null;
+        document.getElementById('ticket-view').classList.remove('active');
+        document.getElementById('booking-view').style.display = '';
+        document.getElementById('mobile-bar').classList.add('visible');
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* Initial Render */
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

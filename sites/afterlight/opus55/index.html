@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en" data-view="fri">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Afterlight, Prague, 16–18 April 2027</title>
+<meta name="description" content="Programme and planner for Afterlight, three nights of independent film in Prague.">
+<meta name="theme-color" content="#F2B541">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Schibsted;src:url(assets/fonts/schibsted-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Schibsted;src:url(assets/fonts/schibsted-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:Grenze;src:url(assets/fonts/grenze-ext.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Grenze;src:url(assets/fonts/grenze-latin.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+
+:root{
+  --ink:#2A1033;--amber:#F2B541;--rose:#F3A19A;--celadon:#93CFC3;--glaze:#FFF9F0;
+  --bg:var(--amber);--f1:#F9D07A;--f2:#F5C05A;--f3:#E9A52F;--f4:#DF9526;--line:#DB9A2C;
+  --wa:var(--ink);--wb:#63275C;--wc:#8C3B68;--text:var(--ink);
+  --display:Grenze,Georgia,serif;--pad:clamp(16px,3vw,44px);--cut:10px;
+  --chamfer:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
+  --out:cubic-bezier(.16,1,.3,1);
+  --zig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M0 0h14v14H0z' fill='%232A1033'/%3E%3Cpath d='M3 0l8 7-8 7' fill='none' stroke='%23FFF9F0' stroke-width='2.6'/%3E%3C/svg%3E");
+}
+html[data-view=sat]{--bg:var(--rose);--f1:#FAC8C0;--f2:#F7B5AC;--f3:#EA8E8A;--f4:#E27F80;--line:#DD8583}
+html[data-view=sun]{--bg:var(--celadon);--f1:#BFE5DA;--f2:#A9DACE;--f3:#7CBDB3;--f4:#6CB0A8;--line:#74B5AB}
+html[data-view=plan]{--bg:var(--ink);--f1:#55285F;--f2:#43204D;--f3:#351640;--f4:#1F0A27;--line:#55285F;--wa:var(--amber);--wb:var(--rose);--wc:var(--celadon);--text:var(--glaze)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);transition:background-color .7s var(--out);scrollbar-color:var(--text) var(--bg);-webkit-text-size-adjust:100%}
+html.locked{overflow:hidden}
+body{font:500 16px/1.45 Schibsted,system-ui,sans-serif;color:var(--text);min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ul,ol{list-style:none}
+::selection{background:var(--text);color:var(--bg)}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+main:focus{outline:0}
+h2,h3{font-family:var(--display);font-weight:800;line-height:1;text-wrap:balance}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:8px;top:8px;clip-path:inset(50%);z-index:50;background:var(--ink);color:var(--glaze);padding:12px 18px}
+.skip:focus{clip-path:none}
+#defs{position:absolute}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Facade */
+.top{position:relative;padding:clamp(20px,2.6vw,40px) var(--pad) clamp(18px,2vw,30px);isolation:isolate}
+#facade{position:absolute;inset:0 0 -46px;z-index:-1;overflow:hidden}
+.facade{width:100%;height:100%;display:block}
+.facade path,#word path{transition:fill .55s var(--out);transition-delay:calc(var(--i)*32ms)}
+.f1{fill:var(--f1)}.f2{fill:var(--f2)}.f3{fill:var(--f3)}.f4{fill:var(--f4)}
+.wa{fill:var(--wa)}.wb{fill:var(--wb)}.wc{fill:var(--wc)}
+#word{display:grid;grid-template-columns:492fr 474fr;gap:1.3%}
+#word svg{display:block;width:100%}
+.lede{font-size:clamp(17px,1.6vw,23px);font-weight:600;margin-top:clamp(14px,1.5vw,22px);text-wrap:balance}
+
+/* Nights and plan */
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;padding:10px var(--pad);}
+.stuck .tabs{background:var(--bg)}
+.tabs button{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;font:800 25px/1 var(--display);background:var(--tb);color:var(--ink);clip-path:var(--chamfer);transition:background-color .3s,color .3s}
+.tabs button:hover{background:color-mix(in srgb,var(--tb) 78%,var(--glaze))}
+[data-view=fri]{--tb:#F9D07A;--day:var(--amber)}[data-view=sat]{--tb:#FAC8C0;--day:var(--rose)}[data-view=sun]{--tb:#BFE5DA;--day:var(--celadon)}[data-view=plan]{--tb:#63275C;--day:var(--glaze)}
+.tabs .plan-tab{color:var(--glaze)}
+.tabs button:focus-visible{outline-offset:-5px}
+.tabs [aria-current],.tabs .plan-tab[aria-current]{background:var(--text)!important;color:var(--bg)}
+.tabs b{font-weight:800}
+.tabs i{font:700 14px/24px Schibsted,sans-serif;min-width:24px;padding:0 6px;text-align:center;background:var(--ink);color:var(--glaze)}
+.plan-tab i{background:var(--glaze);color:var(--ink)}
+.tabs [aria-current] i{background:var(--bg);color:var(--text)}
+.plan-tab{margin-left:auto}
+.short{display:none}
+.genres{display:flex;gap:4px 6px;padding:8px var(--pad) 18px;overflow-x:auto;scrollbar-width:none}
+.genres::-webkit-scrollbar{display:none}
+.genres button{flex:none;min-height:44px;padding:0 14px;font-weight:600;border-bottom:3px solid transparent;transition:border-color .2s,background-color .2s}
+.genres button:hover{border-color:var(--f4)}
+.genres [aria-pressed=true]{border-color:var(--text);background:var(--f1)}
+.genres button:focus-visible{outline-offset:-4px}
+
+/* Timetable */
+.grid{--axis:58px;--gap:14px;padding:0 var(--pad)}
+.heads{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-left:var(--axis);position:sticky;top:70px;z-index:10;background:var(--bg);padding:8px 0 10px;transition:background-color .7s}
+.heads h2{font-size:25px}
+.heads span{font:500 16px Schibsted,sans-serif;margin-left:4px}
+.board{position:relative;height:var(--len)}
+.hours span{position:absolute;left:0;right:0;border-top:1px solid var(--line);font-weight:600;font-size:15px;line-height:1;padding-top:6px}
+.film{--w:calc((100% - var(--axis) - 2*var(--gap))/3);position:absolute;top:var(--t);left:calc(var(--axis) + var(--c)*(var(--w) + var(--gap)));width:var(--w);height:calc(var(--h) - 3px);display:flex;background:var(--fb);color:var(--ff);clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
+.pic{position:relative;overflow:hidden;background:var(--fb)}
+.art{position:absolute;inset:0;width:100%;height:100%;transition:transform .7s var(--out)}
+.film .pic{flex:0 0 43%;clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%)}
+.film:hover .art{transform:scale(1.06)}
+.info{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:13px 14px 13px 8px}
+.time{font-weight:700;font-size:16px;line-height:1.2}
+.where{display:none}
+.film h3{font-size:clamp(23px,2vw,29px);line-height:.96;margin:6px 0 5px}
+.open{text-align:left;font:inherit;text-wrap:balance}
+.open::after{content:"";position:absolute;inset:0;z-index:1}
+.film .open:hover,.pick .open:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.open:focus-visible{outline:0}
+.open:focus-visible::after{outline:4px solid currentColor;outline-offset:-7px}
+.meta{font-size:15px;line-height:1.25}
+.note{display:flex;gap:6px;align-items:flex-start;font-size:14px;line-height:1.2;font-weight:600;margin-top:5px;text-wrap:balance}
+.hot{background:var(--ink);color:var(--glaze);padding:5px 9px 5px 7px;--cut:5px;clip-path:var(--chamfer)}
+.note .ico{width:16px;height:16px}
+.film .note span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.save{position:relative;z-index:2;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 15px 0 11px;font-weight:700;background:color-mix(in srgb,var(--ff) 17%,var(--fb));color:var(--ff);--cut:7px;clip-path:var(--chamfer);transition:background-color .2s,color .2s}
+.info .save{margin-top:auto}
+.save:hover{background:color-mix(in srgb,var(--ff) 32%,var(--fb))}
+.save:focus-visible{outline-offset:-4px}
+.save[aria-pressed=true]{background:var(--ff);color:var(--fb)}
+.gem path{stroke:none;fill:currentColor;opacity:0}
+.gem .line{fill:none;stroke:currentColor;stroke-width:2;opacity:1}
+[aria-pressed=true]>.gem .g1{opacity:.45}[aria-pressed=true]>.gem .g2{opacity:.75}[aria-pressed=true]>.gem .g3{opacity:.75}[aria-pressed=true]>.gem .g4{opacity:1}
+.just .gem path:not(.line){animation:facet .45s var(--out) backwards}
+.just .gem .g2{animation-delay:.07s}.just .gem .g4{animation-delay:.14s}.just .gem .g3{animation-delay:.21s}
+@keyframes facet{from{opacity:0;transform:translateY(-5px)}}
+.bite{position:absolute;left:0;width:14px;background:var(--zig);z-index:1}
+.enter{animation:unfold .65s var(--out) backwards;animation-delay:calc(var(--n)*45ms)}
+@keyframes unfold{from{clip-path:polygon(0 0,38% 0,38% 0,12% 100%,0 100%);filter:brightness(1.35)}}
+
+.none{padding:48px var(--pad) 72px}
+.none h2{font-size:clamp(32px,4vw,52px);margin-bottom:22px}
+.btn{min-height:44px;padding:10px 18px;font-weight:700;line-height:1.15;text-align:left;background:var(--text);color:var(--bg);--cut:8px;clip-path:var(--chamfer);transition:background-color .2s}
+.btn:hover{background:color-mix(in srgb,var(--text) 82%,var(--bg))}
+.btn:focus-visible{outline-offset:-5px}
+.btn.quiet{background:var(--f1);color:var(--text)}
+.btn.quiet:hover{background:var(--f3)}
+.foot{display:flex;justify-content:space-between;align-items:stretch;gap:32px;margin-top:56px;background:var(--f3);transition:background-color .7s}
+.foot>div{padding:34px var(--pad)}
+.foot h2{font-size:25px;margin-bottom:12px}
+.next{display:flex;align-items:center;justify-content:flex-end;gap:20px;flex:0 1 48%;padding:34px var(--pad) 34px 80px;font:800 clamp(34px,5vw,68px)/.95 var(--display);background:var(--ink);color:var(--day);clip-path:polygon(60px 0,100% 0,100% 100%,0 100%);text-align:right}
+.next .ico{width:.7em;height:.7em;transition:transform .4s var(--out)}
+.next:hover .ico{transform:translateX(8px)}
+.next:focus-visible{outline-offset:-8px}
+
+/* Plan */
+.crew{display:flex;flex-wrap:wrap;align-items:flex-start;gap:22px 48px;padding:20px var(--pad) 26px}
+.crew h2{font-size:25px;margin-bottom:10px}
+.crew ul{display:flex;flex-wrap:wrap;gap:6px}
+.crew li{display:flex;align-items:center;min-height:44px;padding:0 14px;background:var(--f1);font-weight:600}
+.crew li:has(button){padding-right:0}
+.crew li button{width:44px;height:44px;display:grid;place-items:center}
+.crew li button:hover{background:var(--f2)}
+.crew li .ico{width:14px;height:14px}
+.crew label{display:block;font-weight:600;line-height:25px;margin-bottom:10px}
+.crew form div{display:flex;gap:8px}
+.crew input{width:200px;min-width:0;min-height:44px;padding:0 12px;background:var(--glaze);color:var(--ink);border:0;caret-color:var(--wc);font-weight:600}
+.crew input{caret-color:#8C3B68}
+.crew input:focus-visible{outline-color:var(--amber)}
+#crew-err{color:var(--amber);font-weight:600}
+#crew-err:not(:empty){margin-top:8px}
+.copy{margin:35px 0 0 auto}
+#manual:not(:empty){padding:0 var(--pad) 24px}
+#manual textarea{display:block;width:100%;margin-top:8px;padding:12px;background:var(--glaze);color:var(--ink);border:0;font-size:16px}
+.nights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 var(--pad) 64px;align-items:start}
+.night{--text:var(--ink);color:var(--ink);background:var(--bg);padding:20px 20px 26px;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,0 100%)}
+.n-fri{--bg:var(--amber);--f1:#F9D07A;--line:#B97A17}
+.n-sat{--bg:var(--rose);--f1:#FAC8C0;--line:#C06A6C}
+.n-sun{--bg:var(--celadon);--f1:#BFE5DA;--line:#4D968D}
+.night h2{font-size:38px}
+.night header p{font-weight:600;margin-top:4px}
+.empty{margin:14px 0 16px}
+.strip{position:relative;height:calc(var(--lanes)*16px + 26px);margin:16px 0 18px}
+.strip i{position:absolute;top:calc(var(--r)*16px);height:13px}
+.strip em{position:absolute;top:0;height:calc(var(--lanes)*16px - 3px);background:var(--zig)}
+.strip span{position:absolute;bottom:0;font-size:14px;line-height:1;font-weight:600;transform:translateX(-50%)}
+.strip span::before{content:"";position:absolute;left:50%;bottom:17px;height:5px;border-left:1.5px solid}
+.night li{margin-top:12px}
+.pick{position:relative;display:grid;grid-template-columns:76px 1fr 44px;gap:12px}
+.pick .pic{height:100px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.pick h3{font-size:25px;margin:3px 0 4px}
+.pick .open:focus-visible::after{outline-offset:0;outline-width:3px}
+.drop{position:relative;z-index:2;width:44px;height:44px;display:grid;place-items:center}
+.drop:hover{background:var(--f1)}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.who button{min-height:44px;padding:0 13px;font-weight:600;font-size:15px;background:var(--f1);text-decoration:line-through;text-decoration-thickness:1.5px}
+.who button:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.who [aria-pressed=true]{background:var(--ink);color:var(--bg);text-decoration:none}
+.gap{margin:14px 0;font-size:15px;line-height:1.3}
+.late{font-weight:500;background:var(--f1);padding:10px 12px}
+.clash{display:flex;gap:12px;margin:14px 0;padding:14px 14px 16px 28px;background:var(--zig) repeat-y left,var(--ink);color:var(--glaze);line-height:1.3}
+.clash>.ico{display:none}
+.clash b{font-size:17px}
+.clash p+p{margin-top:3px}
+.clash .row{margin-top:12px}
+.clash .btn{font-size:15px;color:var(--ink);background:var(--bg)}
+.clash .btn:hover{background:var(--f1)}
+
+/* Film */
+dialog{width:min(1120px,94vw);max-width:none;max-height:none;height:min(800px,92vh);margin:auto;border:0;background:var(--fb);color:var(--ff);overflow:hidden;clip-path:polygon(0 0,calc(100% - 64px) 0,100% 64px,100% 100%,0 100%)}
+dialog[open]{display:flex}
+dialog::backdrop{background:rgb(42 16 51/.72)}
+dialog ::selection{background:var(--ff);color:var(--fb)}
+.poster{position:relative;height:100%;aspect-ratio:2/3;flex:none;overflow:hidden}
+.letter{position:absolute;inset:0;width:100%;height:100%;font:800 60px var(--display);letter-spacing:-.01em}
+.about{flex:1;min-width:0;overflow-y:auto;padding:44px 48px 36px;scrollbar-color:var(--ff) transparent}
+.about h2{font-size:clamp(38px,4.6vw,62px);line-height:.92;padding-right:56px;letter-spacing:-.01em}
+.facts{font-size:18px;font-weight:600;margin:12px 0 20px}
+.syn{font-size:18px;line-height:1.5;max-width:60ch;text-wrap:pretty}
+.about dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;margin:22px 0 30px}
+.about dl div{display:contents}
+.about dt{font-weight:700}
+.about h3{font-size:27px;margin-bottom:8px}
+.rows li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ff) 35%,var(--fb))}
+.rows .save{min-height:44px;flex:none}
+.close{position:absolute;right:26px;top:58px;z-index:3;width:48px;height:48px;display:grid;place-items:center;background:var(--fb)}
+.close:hover{background:color-mix(in srgb,var(--ff) 20%,var(--fb))}
+.close:focus-visible{outline-offset:-3px}
+.close .ico{width:22px;height:22px}
+::view-transition-group(poster){animation-duration:.5s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+::view-transition-old(poster),::view-transition-new(poster){height:100%;width:100%;object-fit:cover}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+
+.toast{position:fixed;z-index:30;left:50%;bottom:24px;display:flex;align-items:center;gap:8px;max-width:min(560px,calc(100vw - 32px));background:var(--glaze);color:var(--ink);padding:6px 8px 6px 20px;min-height:56px;font-weight:600;line-height:1.25;--cut:10px;clip-path:var(--chamfer);transform:translate(-50%,140px);visibility:hidden;transition:transform .45s var(--out),visibility 0s .45s}
+.toast.up{transform:translate(-50%,0);visibility:visible;transition-delay:0s}
+.toast p{padding-right:12px}
+.toast button{flex:none;min-height:44px;padding:0 14px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.toast button:hover{background:#F3E4D6}
+.toast button:focus-visible{outline-offset:-4px}
+
+@media (max-width:1180px){.nights{grid-template-columns:1fr}.night h2{font-size:34px}}
+@media (min-width:700px) and (max-width:1180px){.strip{max-width:560px}}
+
+/* Phones and small tablets: the night becomes a running order */
+@media (max-width:999px){
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .heads,.hours,.bite{display:none}
+  .board{height:auto;display:grid;gap:10px}
+  .film{position:relative;top:auto;left:auto;width:auto;height:auto;min-height:196px}
+  .film .pic{flex-basis:40%}
+  .film h3{font-size:28px}
+  .info{padding:14px 14px 14px 8px}
+  .info .note{margin-bottom:10px}
+  .meta{margin-bottom:10px}
+  .where{display:block;font-weight:500}
+  .save{min-height:44px}
+  .tabs{position:fixed;inset:auto 0 0;gap:0;padding:0 0 env(safe-area-inset-bottom);background:var(--ink)!important}
+  .tabs button{flex:1;justify-content:center;min-height:62px;padding:0 4px;gap:5px;font-size:23px;background:none;color:var(--day)!important;clip-path:none}
+  .tabs button:hover{background:none}
+  .tabs [aria-current]{background:var(--day)!important;color:var(--ink)!important}
+  .tabs i,.tabs [aria-current] i{font-size:13px;line-height:20px;min-width:20px;padding:0 4px;background:var(--glaze);color:var(--ink)}
+  .tabs [aria-current] i{background:var(--ink);color:var(--glaze)}
+  .plan-tab{margin:0}
+  .long{display:none}.short{display:inline}
+  .toast{bottom:calc(76px + env(safe-area-inset-bottom));width:calc(100vw - 32px);justify-content:space-between}
+  .foot{flex-direction:column;gap:0;margin-top:36px}
+  .next{min-height:130px;padding:34px var(--pad);clip-path:polygon(0 30px,100% 0,100% 100%,0 100%);justify-content:space-between;text-align:left;font-size:44px}
+}
+@media (max-width:699px){
+  #word{grid-template-columns:1fr;gap:10px}
+  #word svg:last-child{width:96.5%}
+  #facade{bottom:-30px}
+  .genres{padding-top:14px}
+  .crew{gap:22px}.crew>*{width:100%}.crew input{flex:1}.copy{margin:0;text-align:center}
+  .night{margin:0 calc(var(--pad)*-1);padding:22px var(--pad) 28px;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,0 100%)}
+  .nights{gap:10px;padding-bottom:0}
+  dialog{width:100%;height:100%;height:100dvh;clip-path:none;overflow-y:auto}
+  dialog[open]{display:block}
+  .poster{width:100%;height:52vh;aspect-ratio:auto;clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),0 100%)}
+  .letter{display:none}
+  .about{overflow:visible;padding:14px 18px 40px}
+  .about h2{font-size:44px;padding:0}
+  .close{position:fixed;right:12px;top:12px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to programme</a>
+<svg id="defs" width="0" height="0" aria-hidden="true"></svg>
+<header class="top">
+  <div id="facade"></div>
+  <h1><span class="sr">Afterlight</span><span id="word" aria-hidden="true"></span></h1>
+  <p class="lede">Independent films in three Prague cinemas, 16–18 April 2027</p>
+</header>
+<nav class="tabs" id="tabs" aria-label="Nights and plan"></nav>
+<main id="main" tabindex="-1"></main>
+<dialog id="film" aria-labelledby="film-title"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript>The programme needs JavaScript to run.</noscript>
+<script>
+/* Poster artwork and lettering. Every plane is a flat polygon shaded from one light at upper left. */
+window.AfterlightArt = (() => {
+  const P = (pts, fill) =>
+    `<path d="M${pts.map(p => p.map(n => Math.round(n * 10) / 10).join(' ')).join('L')}Z" fill="${fill}" stroke="${fill}" stroke-width=".7" stroke-linejoin="round"/>`;
+  const R = (x, y, w, h, f) => P([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], f);
+  const ring = (cx, cy, r, n, rot = 0, sx = 1, sy = 1) =>
+    Array.from({ length: n }, (_, i) => {
+      const a = (rot + (i * 360) / n) * Math.PI / 180;
+      return [cx + Math.cos(a) * r * sx, cy + Math.sin(a) * r * sy];
+    });
+  const tone = (dx, dy, ramp) => {
+    const l = Math.hypot(dx, dy) || 1;
+    const b = (-dx * 0.62 - dy * 0.78) / l; // -1 shadow .. 1 lit
+    return ramp[Math.max(0, Math.min(ramp.length - 1, Math.floor(((b + 1) / 2) * ramp.length)))];
+  };
+  // Pyramid: shape rising to an apex. Ramp runs dark to light.
+  const solid = (pts, apex, ramp) => pts.map((p, i) => {
+    const q = pts[(i + 1) % pts.length];
+    return P([apex, p, q], tone((p[0] + q[0]) / 2 - apex[0], (p[1] + q[1]) / 2 - apex[1], ramp));
+  }).join('');
+  // Cut gem: sloped rim around a flat table.
+  const gem = (cx, cy, r, n, ramp, table, rot = 0, k = 0.52) => {
+    const o = ring(cx, cy, r, n, rot), t = ring(cx - r * .06, cy - r * .08, r * k, n, rot + 180 / n);
+    let s = '';
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      const m = [(o[i][0] + o[j][0]) / 2 - cx, (o[i][1] + o[j][1]) / 2 - cy];
+      s += P([o[i], o[j], t[i]], tone(m[0], m[1], ramp));
+      s += P([o[j], t[i], t[j]], tone(o[j][0] - cx, o[j][1] - cy, ramp));
+    }
+    return s + P(t, table);
+  };
+  // Standing crystal: left lit, right shaded, with a split cap.
+  const prism = (x, base, w, top, c, lean = 0) => {
+    const m = x + w * .42 + lean, cap = w * .75;
+    return P([[x, base], [x + lean, top + cap], [m, top + cap * 1.35], [x + w * .42, base]], c[1]) +
+      P([[x + w * .42, base], [m, top + cap * 1.35], [x + w + lean, top + cap * .8], [x + w, base]], c[0]) +
+      P([[x + lean, top + cap], [m + w * .06, top], [m, top + cap * 1.35]], c[2]) +
+      P([[m + w * .06, top], [x + w + lean, top + cap * .8], [m, top + cap * 1.35]], c[1]);
+  };
+  const zig = (y, amp, n, w = 400, off = 0) => {
+    const s = w / n, o = [];
+    for (let i = -1; i <= n + 1; i++) o.push([i * s + off, y + (i % 2 ? amp : -amp)]);
+    return o;
+  };
+  const rot = (pts, a, cx, cy) => {
+    const r = a * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+    return pts.map(([x, y]) => [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]);
+  };
+
+  const art = {
+    salt() {
+      let s = R(0, 0, 400, 600, '#6B1533') + P([[0, 0], [400, 0], [400, 150], [200, 330], [0, 190]], '#84203F') +
+        P([[0, 0], [250, 0], [200, 330], [0, 190]], '#9B2E4C');
+      const back = ['#B0506A', '#CB7286', '#E39BA5'], front = ['#E7A7A4', '#F9D5CB', '#FFF4EC'];
+      [[8, 300], [72, 235], [136, 175], [204, 150], [268, 215], [334, 280]].forEach(([x, t]) => { s += prism(x, 600, 66, t, back, 4); });
+      [[-18, 420], [52, 372], [118, 318], [190, 292], [256, 352], [318, 408]].forEach(([x, t], i) => {
+        s += prism(x, 600, 76, t, front, i < 3 ? -4 : 4);
+        const mx = x + 34, my = t + 118;
+        s += solid([[mx - 13, my], [mx, my - 17], [mx + 13, my], [mx, my + 24]], [mx - 2, my + 2], ['#3A0A1E', '#4B0F28', '#6B1533']);
+      });
+      return s;
+    },
+    stair() {
+      let s = R(0, 0, 400, 600, '#17323A');
+      const cx = 205, cy = 285, cols = ['#F1E3B8', '#DCCB98', '#BBB084', '#95967A', '#71807A', '#527071', '#3B6065', '#E23D2E', '#23474F'];
+      for (let i = 0; i < 9; i++) {
+        const a = -150 + i * 40, b = a + 40, r1 = 470 - i * 14;
+        const pt = (ang, r) => [cx + Math.cos(ang * Math.PI / 180) * r, cy + Math.sin(ang * Math.PI / 180) * r];
+        s += P([pt(a, 58), pt(a, r1), pt(b, r1), pt(b, 58)], cols[i]);
+        const c = i === 7 ? '#A81F1F' : i < 4 ? '#A89868' : '#12282F';
+        s += P([pt(a, 58), pt(a, r1), pt(a + 8, r1), pt(a + 5, 58)], c);
+      }
+      return s + solid(ring(cx, cy, 66, 9, -150), [cx - 12, cy - 12], ['#0B1B20', '#10252C', '#17323A', '#23474F', '#3B6065']) +
+        P(ring(cx, cy, 24, 9, -150), '#E23D2E');
+    },
+    kilowatt() {
+      let s = R(0, 0, 400, 600, '#1D4FC4');
+      for (let i = 0; i < 12; i++) {
+        const a = (i * 30 - 8) * Math.PI / 180, b = a + 15 * Math.PI / 180;
+        s += P([[200, 250], [200 + Math.cos(a) * 560, 250 + Math.sin(a) * 560], [200 + Math.cos(b) * 560, 250 + Math.sin(b) * 560]], i % 2 ? '#2F6BE3' : '#163FA6');
+      }
+      const y = ['#E08A00', '#F2A90A', '#FFC72E', '#FFDC6B', '#FFF0B3'];
+      s += solid([[130, 110], [270, 110], [345, 200], [325, 310], [255, 385], [145, 385], [75, 310], [55, 200]], [165, 215], y);
+      s += P([[225, 130], [140, 262], [196, 262], [172, 372], [270, 226], [208, 226], [252, 130]], '#1B1440') +
+        P([[225, 130], [140, 262], [196, 262], [208, 226]], '#3C2F86');
+      [[385, 140, 260], [420, 148, 252], [455, 158, 242]].forEach(([t, l, r]) => {
+        s += P([[l, t + 4], [186, t + 10], [186, t + 34], [l + 4, t + 28]], '#F6EBDD') + P([[186, t + 10], [r, t + 4], [r - 4, t + 28], [186, t + 34]], '#A59AC2');
+      });
+      return s + solid([[166, 490], [234, 490], [216, 520], [184, 520]], [195, 500], ['#1B1440', '#3C2F86', '#6F60B8']);
+    },
+    sleep() {
+      let s = '';
+      const n = 5, w = 80;
+      for (let i = 0; i < n; i++) {
+        const up = i % 2, a = up ? 34 : 0, b = up ? 0 : 34, x = i * w;
+        const lit = !up, sky = lit ? '#7F8FE0' : '#5A68BE';
+        s += P([[x, 0], [x + w, 0], [x + w, 600], [x, 600]], sky);
+        const land = (o, cl, cs) => P([[x, o + a], [x + w, o + b], [x + w, 600], [x, 600]], lit ? cl : cs);
+        s += land(330, '#A9E0CF', '#74B9AC') + land(405, '#F8D9C0', '#D9A891') + land(470, '#EE8F80', '#C46468') + land(535, '#3B3A86', '#2A2967');
+      }
+      // moon, sliced by the folds
+      const m = ring(200, 190, 108, 14, 6), clipX = (pts, x0, x1) => {
+        const cut = (ps, x, keep) => { const o = []; ps.forEach((p, i) => { const q = ps[(i + 1) % ps.length], A = keep(p[0]), B = keep(q[0]); if (A) o.push(p); if (A !== B) { const t = (x - p[0]) / (q[0] - p[0]); o.push([x, p[1] + t * (q[1] - p[1])]); } }); return o; };
+        return cut(cut(pts, x0, v => v >= x0), x1, v => v <= x1);
+      };
+      for (let i = 1; i < 4; i++) {
+        const c = clipX(m, i * w, (i + 1) * w).map(([x, y]) => [x, y + (i % 2 ? 34 * (1 - (x - i * w) / w) : 34 * ((x - i * w) / w)) - 10]);
+        s += P(c, i % 2 ? '#E9D58E' : '#FFF6CF');
+      }
+      const path = [[40, 470], [80, 452], [160, 418], [240, 455], [320, 372], [360, 350]];
+      path.forEach(([x, y]) => { s += solid(ring(x, y, 9, 4), [x - 2, y - 2], ['#171650', '#2A2967', '#4F4EA8']); });
+      return s;
+    },
+    orchard() {
+      let s = R(0, 0, 400, 600, '#0F4A3C') + P([[0, 0], [400, 0], [0, 420]], '#17604C') + P([[0, 600], [400, 470], [400, 600]], '#0A362D');
+      const g = ['#16705A', '#1F8F70', '#46B08A', '#86D1A9', '#CFF0D0'], r = ['#8E1230', '#B91E3C', '#E04050', '#F58078', '#FFC9B4'];
+      const tree = (x, y, k, fruit) => {
+        let t = P([[x - 9 * k, y + 40 * k], [x, y + 40 * k], [x, y + 230 * k], [x - 13 * k, y + 230 * k]], '#E8C48C') + P([[x, y + 40 * k], [x + 9 * k, y + 40 * k], [x + 13 * k, y + 230 * k], [x, y + 230 * k]], '#9C6A44');
+        t += solid([[x, y - 125 * k], [x + 78 * k, y - 60 * k], [x + 92 * k, y + 30 * k], [x + 40 * k, y + 90 * k], [x - 42 * k, y + 90 * k], [x - 92 * k, y + 30 * k], [x - 78 * k, y - 60 * k]], [x - 20 * k, y - 22 * k], g);
+        fruit.forEach(([a, b]) => { t += gem(x + a * k, y + b * k, 21 * k, 6, r, '#FF9C8E', 12); });
+        return t;
+      };
+      s += tree(318, 190, .8, [[-35, -20], [30, 20]]) + tree(80, 210, .8, [[30, -35], [-30, 25]]);
+      return s + tree(205, 320, 1.32, [[-38, -48], [38, -18], [-12, 38], [52, 48]]);
+    },
+    swim() {
+      let s = R(0, 0, 400, 600, '#FFB7A0') + P([[0, 0], [400, 0], [400, 90], [0, 190]], '#FFCDB8');
+      s += gem(305, 105, 52, 8, ['#D94A2B', '#EA6238', '#F78550', '#FFA873', '#FFD0A0'], '#FFC08A');
+      const c = [['#128C93', '#3DB5B4'], ['#0E7480', '#2E9FA6'], ['#0B5F70', '#1F8694'], ['#094D60', '#176F80'], ['#073C4F', '#115A6D'], ['#052E40', '#0C485A']];
+      const swimmer = (x, y, cap) => solid([[x - 20, y - 8], [x - 6, y - 26], [x + 16, y - 20], [x + 22, y], [x + 8, y + 20], [x - 14, y + 16]], [x - 3, y - 6], cap) +
+        P([[x + 18, y + 14], [x + 62, y - 50], [x + 72, y - 4], [x + 60, y + 30]], '#F39A72') + P([[x + 62, y - 50], [x + 104, y + 20], [x + 72, y - 4]], '#B9543F');
+      const caps = [['#B01E4A', '#D9365F', '#F0607C', '#FF9AA2'], ['#D99000', '#F2B01C', '#FFCC4A', '#FFE594'], ['#E9E0F5', '#F5EEFF', '#FFFFFF', '#FFFFFF']];
+      for (let i = 0; i < 6; i++) {
+        const y = 215 + i * 68, z = zig(y, 22, 8, 400, i % 2 ? 25 : 0);
+        s += P([...z, [460, 600], [-60, 600]], c[i][0]);
+        for (let j = 0; j < z.length - 1; j++) if (z[j][1] > z[j + 1][1]) s += P([z[j], z[j + 1], [z[j + 1][0], z[j + 1][1] + 68], [z[j][0], z[j][1] + 40]], c[i][1]);
+        if (i === 0) s += swimmer(88, 262, caps[0]);
+        if (i === 2) s += swimmer(232, 394, caps[1]);
+        if (i === 4) s += swimmer(70, 530, caps[2]);
+      }
+      return s;
+    },
+    perihelion() {
+      let s = R(0, 0, 400, 600, '#2B1A5E');
+      [[430, '#36227A'], [345, '#4A2C90'], [268, '#6A37A0']].forEach(([r, c], i) => { s += P(ring(200, 440, r, 12, 15 * i), c); });
+      s += gem(200, 440, 196, 12, ['#C32A1C', '#E2451F', '#F56A22', '#FF9536', '#FFC55C'], '#FFE08A', 0, .58);
+      s += solid(ring(188, 424, 112, 12, 15), [160, 385], ['#FFC247', '#FFD26B', '#FFE08A', '#FFEDB5', '#FFF9E2']);
+      s += P([[286, 178], [420, 60], [420, 130]], '#1D1145');
+      s += solid(ring(262, 196, 46, 8, 10), [246, 214], ['#8FE3E0', '#4FB4C4', '#2A7FA3', '#1B4F80', '#120A33'].reverse().reverse());
+      [[24, 116], [128, 138], [232, 112], [44, 210]].forEach(([x, y], i) => { s += solid(ring(x, y, 7 + i % 2 * 4, 4), [x - 2, y - 2], ['#B79BE8', '#E3D4FF', '#FFFFFF']); });
+      return s;
+    },
+    fox() {
+      let s = R(0, 0, 400, 600, '#BFE0C2') + P([[0, 0], [400, 0], [400, 260]], '#D8EFD2');
+      s += P([[0, 600], [160, 360], [240, 360], [400, 600]], '#4E8A78');
+      for (let i = 0; i < 6; i++) { const y = 420 + i * i * 7.5 + i * 2, k = (y - 360) / 240; s += P([[200 - 40 - 150 * k, y], [200 + 40 + 150 * k, y], [200 + 40 + 160 * k, y + 5 + 9 * k], [200 - 40 - 160 * k, y + 5 + 9 * k]], '#2C5A52'); }
+      s += P([[176, 360], [184, 360], [104, 600], [80, 600]], '#F6F2DC') + P([[216, 360], [224, 360], [320, 600], [296, 600]], '#8FB9A4');
+      const o = ['#A8330F', '#C9470F', '#E8651B', '#FA8A34', '#FFB25E'];
+      const x = 200, f = (a, b, c, d) => P([a, b, c].map(([u, v]) => [x + u, v]), d);
+      // ears
+      s += f([-140, 70], [-128, 235], [-84, 168], o[3]) + f([-140, 70], [-84, 168], [-34, 178], o[1]) + f([-118, 112], [-100, 180], [-66, 168], '#3A1420');
+      s += f([140, 70], [128, 235], [84, 168], o[0]) + f([140, 70], [84, 168], [34, 178], o[2]) + f([118, 112], [100, 180], [66, 168], '#3A1420');
+      // head
+      s += f([-34, 178], [34, 178], [0, 270], o[4]) + f([-34, 178], [-128, 235], [0, 270], o[3]) + f([34, 178], [128, 235], [0, 270], o[2]);
+      s += f([-128, 235], [-150, 310], [-62, 300], '#FFF3DF') + f([-128, 235], [-62, 300], [0, 270], o[2]) + f([128, 235], [150, 310], [62, 300], '#D9C4B4') + f([128, 235], [62, 300], [0, 270], o[1]);
+      s += f([-150, 310], [-62, 300], [-34, 408], '#F2DCC4') + f([150, 310], [62, 300], [34, 408], '#B99C92');
+      s += f([0, 270], [-62, 300], [-34, 408], o[3]) + f([0, 270], [62, 300], [34, 408], o[0]) + f([0, 270], [-34, 408], [0, 440], o[4]) + f([0, 270], [34, 408], [0, 440], o[2]);
+      s += f([-26, 404], [26, 404], [0, 446], '#2A0E1C') + f([-26, 404], [0, 396], [26, 404], '#5B2A3A');
+      s += f([-88, 262], [-34, 284], [-58, 296], '#2A0E1C') + f([88, 262], [34, 284], [58, 296], '#2A0E1C');
+      return s;
+    },
+    bell() {
+      let s = R(0, 0, 400, 600, '#B7C23A') + P([[0, 0], [200, 0], [60, 600], [0, 600]], '#CDD65A') + P([[400, 0], [400, 600], [340, 600], [250, 0]], '#98A52A');
+      const b = (k, cy) => [[-34, -190], [34, -190], [78, -120], [96, 40], [160, 150], [-160, 150], [-96, 40], [-78, -120]].map(([x, y]) => [200 + x * k, cy + y * k]);
+      s += P([[186, 0], [200, 0], [200, 110], [186, 110]], '#4C3A5A') + P([[200, 0], [214, 0], [214, 110], [200, 110]], '#241430');
+      s += solid(b(1.06, 310), [150, 250], ['#1F0F2C', '#33193F', '#4A2656', '#6C3D74', '#9A6797']);
+      s += solid(b(.76, 338), [226, 330], ['#7A5A84', '#4A2656', '#33193F', '#1F0F2C', '#120719']);
+      s += solid(b(.46, 362), [180, 340], ['#D8391E', '#F0592A', '#FF8547', '#FFB36E', '#FFE0A6']);
+      s += P([[158, 372], [200, 350], [242, 372], [200, 394]], '#FFF7DC') + solid(ring(200, 372, 17, 6, 30), [195, 366], ['#120719', '#1F0F2C', '#4A2656']);
+      s += P([[18, 469], [382, 469], [366, 505], [34, 505]], '#241430') + P([[18, 469], [200, 469], [200, 505], [34, 505]], '#6C3D74');
+      return s;
+    },
+    river() {
+      let s = R(0, 0, 400, 600, '#C98A4B');
+      const L = [[150, 0], [250, 90], [130, 200], [265, 320], [110, 440], [200, 600]], W = [86, 92, 104, 118, 140, 180];
+      for (let i = 0; i < 5; i++) {
+        const [a, b] = [L[i], L[i + 1]], lit = i % 2;
+        s += P([[0, a[1]], a, b, [0, b[1]]], lit ? '#E2AC6C' : '#D69A58') + P([[400, a[1]], a, b, [400, b[1]]], lit ? '#A96A35' : '#B8783F');
+        s += P([[0, a[1]], [a[0] * .5, (a[1] + b[1]) / 2], [0, b[1]]], '#EDC188') + P([[400, a[1]], [400 - 70, (a[1] + b[1]) / 2], [400, b[1]]], '#8E5429');
+      }
+      for (let i = 0; i < 5; i++) {
+        const [a, b, w, v] = [L[i], L[i + 1], W[i], W[i + 1]], d = i % 2;
+        s += P([a, [a[0] + w * .5, a[1]], [b[0] + v * .5, b[1]], b], d ? '#2C6FA8' : '#5FA5CF') + P([[a[0] + w * .5, a[1]], [a[0] + w, a[1]], [b[0] + v, b[1]], [b[0] + v * .5, b[1]]], d ? '#1D4F84' : '#357FB4');
+      }
+      // kept things: key, cup, ring, boot-shaped wedge, coin
+      const ink = ['#5A1B16', '#8F2B1E', '#D0492B', '#F2794A', '#FFC08E'], pale = ['#B4A88E', '#D6CBB0', '#EFE6CC', '#FFF9E8'];
+      s += gem(246, 92, 25, 6, ink, '#FFB07A') + solid([[196, 196], [236, 186], [228, 236], [204, 240]], [212, 204], pale) +
+        gem(300, 322, 29, 8, pale, '#1D4F84', 0, .5) + solid([[160, 420], [196, 412], [204, 452], [242, 462], [238, 484], [166, 478]], [184, 448], ink) +
+        solid(ring(292, 548, 24, 5, -20), [286, 540], pale);
+      return s;
+    },
+    moons() {
+      let s = R(0, 0, 400, 600, '#F4C7C9') + P([[0, 0], [400, 0], [400, 210], [0, 330]], '#F9DAD6');
+      const A = ring(152, 225, 118, 12, 0), n = 12;
+      s += solid(A, [118, 180], ['#B23A5E', '#CC5070', '#E26E84', '#F0929C', '#FBB9B6']);
+      s += solid(ring(262, 265, 118, n, 0), [290, 225], ['#1C5C8C', '#2F78A8', '#4C97C0', '#79B5D3', '#AFD6E6']);
+      s += solid([[207, 141], [244, 170], [268, 232], [256, 290], [207, 349], [168, 318], [146, 262], [158, 200]], [200, 235], ['#3B1650', '#54226A', '#703585', '#9355A2']);
+      const roofs = [[-30, 470, 130], [70, 430, 120], [160, 480, 110], [240, 440, 130], [330, 475, 110]];
+      roofs.forEach(([x, y, w], i) => {
+        s += P([[x, y + 60], [x + w * .4, y - 30], [x + w * .55, y + 60], [x + w * .55, 600], [x, 600]], i % 2 ? '#7A2E55' : '#93406A') + P([[x + w * .4, y - 30], [x + w, y + 50], [x + w, 600], [x + w * .55, 600], [x + w * .55, y + 60]], i % 2 ? '#3F1238' : '#531C47');
+        s += P([[x + w * .18, y + 88], [x + w * .34, y + 80], [x + w * .34, y + 112], [x + w * .18, y + 112]], i === 1 ? '#FBB9B6' : i === 3 ? '#AFD6E6' : '#3F1238');
+      });
+      return s;
+    },
+    cutlery() {
+      let s = R(0, 0, 400, 600, '#F25C3B') + P([[0, 0], [400, 0], [0, 600]], '#FF7A52');
+      s += solid(ring(200, 300, 186, 10, 18), [190, 290], ['#D9CFEA', '#E8E0F4', '#F4EEFA', '#FFFFFF']) + P(ring(200, 300, 128, 10, 0), '#CFC2E4') + P(ring(194, 292, 122, 10, 0), '#F7F2FC');
+      const a = '#F6C945', b = '#C78A12', c = '#FFE694';
+      const tr = (pts, ang) => rot(pts, ang, 200, 300);
+      // fork
+      const F = 32; [[168, 178], [190, 200], [212, 222]].forEach(([l, r]) => { s += P(tr([[l, 70], [l + 5, 60], [l + 5, 190], [l, 190]], F), c) + P(tr([[l + 5, 60], [r, 72], [r, 190], [l + 5, 190]], F), b); });
+      s += P(tr([[168, 180], [195, 180], [195, 270], [186, 250]], F), a) + P(tr([[195, 180], [222, 180], [204, 250], [195, 270]], F), b) + P(tr([[186, 245], [195, 250], [195, 560], [180, 545]], F), c) + P(tr([[195, 250], [204, 245], [210, 545], [195, 560]], F), b);
+      // knife
+      const K = -32; s += P(tr([[200, 40], [200, 330], [176, 320], [176, 120]], K), '#7B5FB0') + P(tr([[200, 40], [212, 60], [212, 330], [200, 330]], K), '#33205E') + P(tr([[184, 326], [200, 330], [200, 560], [182, 545]], K), '#F9B3C2') + P(tr([[200, 330], [214, 326], [218, 545], [200, 560]], K), '#A93A63');
+      s += gem(200, 300, 34, 8, ['#4E8F3E', '#6DB04F', '#95CC6A', '#C6E89A'], '#B5DE85', 10);
+      return s;
+    },
+    telephone() {
+      const q = (k, dx = 0, dy = 0) => [[200 - 260 * k + dx, 270 - 380 * k + dy], [200 + 260 * k + dx, 270 - 380 * k + dy], [200 + 260 * k + dx, 270 + 380 * k + dy], [200 - 260 * k + dx, 270 + 380 * k + dy]];
+      let s = '';
+      const lv = [1.1, .8, .58, .42, .3], c = [['#3E7BD0', '#2B5FB4', '#16336F', '#1F4A93'], ['#4B8BDD', '#3269C0', '#193B7D', '#2454A2'], ['#6BA4E8', '#4379CC', '#1F478E', '#2D62B2'], ['#93C0F2', '#5C90DA', '#2A58A2', '#3D74C2']];
+      for (let i = 0; i < 4; i++) { const o = q(lv[i]), n = q(lv[i + 1], 0, 0); for (let j = 0; j < 4; j++) s += P([o[j], o[(j + 1) % 4], n[(j + 1) % 4], n[j]], c[i][[1, 2, 2, 0][j]] && c[i][[0, 3, 2, 1][j]]); }
+      s += P(q(.3), '#D5E8FB');
+      const r = ['#7E0D1E', '#A81526', '#D32A30', '#F04E46', '#FF8A74'], T = p => rot(p, -18, 200, 330);
+      s += P([[110, 600], [200, 400], [330, 600]], '#12295C');
+      s += solid(T([[70, 270], [135, 262], [150, 300], [250, 300], [265, 262], [330, 270], [338, 340], [310, 362], [262, 356], [250, 338], [150, 338], [138, 356], [90, 362], [62, 340]]), T([[200, 318]])[0], r);
+      s += gem(...T([[101, 312]])[0], 34, 8, r, '#4A0712') + gem(...T([[299, 312]])[0], 34, 8, r, '#4A0712');
+      let z = T([[318, 360]])[0]; const pts = [z]; for (let i = 1; i < 11; i++) pts.push([z[0] - 4 + (i % 2 ? 24 : -18) - i * 5, z[1] + i * 27]);
+      for (let i = 0; i < pts.length - 1; i++) s += P([pts[i], [pts[i][0] + 11, pts[i][1]], [pts[i + 1][0] + 11, pts[i + 1][1]], pts[i + 1]], i % 2 ? '#F04E46' : '#A81526');
+      return s;
+    },
+    antenna() {
+      let s = R(0, 0, 400, 600, '#0E6E63');
+      [[420, '#13806F'], [340, '#1E967E'], [262, '#37AE8E'], [188, '#66C6A0'], [120, '#A4DEB5'], [62, '#E4F4C8']].forEach(([r, c], i) => {
+        const o = ring(200, 190, r, 9, i * 9 - 90); s += P(o, c); s += P([[200, 190], o[0], o[1], o[2], o[3]], ['#0F7466', '#188A76', '#2DA286', '#52B894', '#8BD1AA', '#D3EBB4'][i]);
+      });
+      const l = '#F7B5C8', d = '#8D2A5C', m = '#D5628E';
+      for (let i = 0; i < 7; i++) {
+        const y = 190 + i * 60, w = 12 + i * 12, v = w + 12;
+        s += P([[200 - w, y], [200 - w + 9, y], [200 + v, y + 60], [200 + v - 12, y + 60]], i % 2 ? m : l) + P([[200 + w, y], [200 + w - 9, y], [200 - v, y + 60], [200 - v + 12, y + 60]], d);
+        s += P([[200 - v, y + 54], [200 + v, y + 54], [200 + v, y + 62], [200 - v, y + 62]], m);
+      }
+      s += P([[186, 190], [196, 190], [112, 612], [92, 612]], l) + P([[204, 190], [214, 190], [308, 612], [288, 612]], d);
+      return s + solid([[200, 118], [232, 178], [200, 214], [168, 178]], [192, 168], ['#B4231F', '#E2452F', '#FF7D4D', '#FFC08A']);
+    }
+  };
+
+  // Wordmark: straight-sided letters, each plane one of three tones (a, b, c).
+  const L = {
+    A: [100, 'a0 140,36 0,50 0,50 50,44 84,50 84,50 112,38 112,32 140', 'b100 140,64 0,50 0,50 50,56 84,50 84,50 112,62 112,68 140'],
+    F: [90, 'a0 0,30 30,30 140,0 140', 'b0 0,92 0,80 30,30 30', 'c30 58,74 58,62 86,30 86'],
+    T: [98, 'b0 0,49 0,49 30,12 30', 'c49 0,98 0,86 30,49 30', 'a33 30,49 30,49 140,33 126', 'b49 30,65 30,65 126,49 140'],
+    E: [88, 'a0 0,30 30,30 110,0 140', 'b0 0,90 0,78 30,30 30', 'c30 56,70 56,58 84,30 84', 'b0 140,30 110,78 110,90 140'],
+    R: [98, 'a0 0,30 30,30 140,0 140', 'b0 0,72 0,62 30,30 30', 'c72 0,98 26,98 58,72 84,62 56,68 50,68 36,62 30', 'b30 56,62 56,72 84,30 84', 'a42 84,72 84,100 140,66 140'],
+    L: [84, 'a0 0,30 0,30 110,0 140', 'b0 140,30 110,76 110,88 140'],
+    I: [34, 'a0 0,17 14,17 140,0 126', 'c17 14,34 0,34 126,17 140'],
+    G: [100, 'a26 0,38 30,30 40,30 100,38 110,26 140,0 112,0 28', 'b26 0,74 0,98 28,72 42,62 30,38 30', 'c26 140,38 110,62 110,70 102,98 112,74 140', 'a52 64,98 64,98 112,70 102,70 88,52 88'],
+    H: [100, 'a0 0,30 0,30 140,0 126', 'c30 56,70 56,70 84,30 84', 'b70 0,100 0,100 126,70 140']
+  };
+  const word = w => {
+    let x = 0, s = '';
+    for (const ch of w) {
+      const [adv, ...ps] = L[ch];
+      s += ps.map(p => `<path class="w${p[0]}" style="--i:${Math.round(x / 40)}" d="M${p.slice(1).split(',').map(q => { const [a, b] = q.split(' '); return `${+a + x} ${b}`; }).join('L')}Z"/>`).join('');
+      x += adv + 14;
+    }
+    return `<svg viewBox="0 0 ${x - 12} 140" aria-hidden="true">${s}</svg>`;
+  };
+
+  // Facade: hanging prisms, each with a lit and a shaded side.
+  const facade = () => {
+    const ws = [70, 110, 84, 130, 76, 104, 120, 66, 112, 90, 126, 72, 108, 132], ds = [300, 356, 268, 330, 380, 284, 342, 310, 372, 276, 350, 296, 364, 320];
+    let x = -20, s = '';
+    ws.forEach((w, i) => {
+      const m = x + w * (i % 3 === 0 ? .36 : i % 3 === 1 ? .5 : .62), d = ds[i], t = 70 + (i * 53) % 90;
+      const p = (c, pts) => `<path class="f${c}" style="--i:${i}" d="M${pts.map(q => q.join(' ')).join('L')}Z"/>`;
+      s += p(2, [[x, 0], [m, 0], [m, d], [x, d - 46]]) + p(4, [[m, 0], [x + w, 0], [x + w, d - 46], [m, d]]);
+      s += p(1, [[x, 0], [x + w, 0], [m, t]]) + p(3, [[x + w, 0], [x + w, t + 50], [m, t]]);
+      x += w;
+    });
+    return `<svg class="facade" viewBox="0 0 1380 380" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`;
+  };
+  return { art, word, facade };
+})();
+</script>
+<script>
+window.AfterlightData = (() => {
+  const days = {
+    fri: { name: 'Friday', short: 'Fri', date: 16 },
+    sat: { name: 'Saturday', short: 'Sat', date: 17 },
+    sun: { name: 'Sunday', short: 'Sun', date: 18 }
+  };
+  const cinemas = {
+    hranol: { name: 'Kino Hranol', area: 'Vyšehrad' },
+    klin: { name: 'Kino Klín', area: 'Nové Město' },
+    zlom: { name: 'Kino Zlom', area: 'Karlín' }
+  };
+  const tram = { 'hranol-klin': 10, 'klin-zlom': 12, 'hranol-zlom': 18 };
+  // letter: poster lettering as [line, x, baseline], size, colour, anchor
+  const films = {
+    salt: { title: 'Salt Choir', genre: 'Documentary', min: 84, by: 'Halina Wrzos', from: 'Poland, 2026', lang: 'Polish, English subtitles', bg: '#6B1533', fg: '#FFF0E6',
+      text: 'Twelve retired miners meet every Thursday, 130 metres down, to sing in a chamber they dug themselves. The mine is closing the lift in spring. They have one concert left and cannot agree on the last song.',
+      letter: [[['Salt', 24, 82], ['Choir', 24, 152]], 88, '#FFF4EC'] },
+    stair: { title: 'The Ninth Stair', genre: 'Thriller', min: 97, by: 'Radek Osička', from: 'Czechia, 2027', lang: 'Czech, English subtitles', bg: '#17323A', fg: '#F1E3B8',
+      text: 'A surveyor measures a Žižkov apartment house for demolition and counts one step too many. Each time she goes back, the tenants remember a different neighbour.',
+      letter: [[['The Ninth', 22, 508], ['Stair', 22, 574]], 80, '#F1E3B8'] },
+    kilowatt: { title: 'Kilowatt', genre: 'Comedy', min: 88, by: 'Bence Tarnai', from: 'Hungary, 2026', lang: 'Hungarian, English subtitles', bg: '#1D4FC4', fg: '#FFF0B3',
+      text: 'A village of 211 people wins a year of free electricity and decides to use all of it. By August they have a ski slope, a lighthouse and a visit from the grid inspector.',
+      letter: [[['Kilowatt', 200, 584]], 92, '#FFDC6B', 'middle'] },
+    sleep: { title: 'A Map of Sleep', genre: 'Animation', min: 72, by: 'Inês Valadares', from: 'Portugal, 2027', lang: 'No dialogue', bg: '#2A2967', fg: '#FFF6CF',
+      text: 'A cartographer who has not slept for a month starts charting the place everyone else goes at night. Drawn on folded paper, with every crease left in.',
+      letter: [[['A Map of Sleep', 200, 591]], 58, '#FFF6CF', 'middle'] },
+    orchard: { title: 'Glass Orchard', genre: 'Drama', min: 112, by: 'Maren Solheim', from: 'Norway, 2026', lang: 'Norwegian, English subtitles', bg: '#0F4A3C', fg: '#D6F3D6',
+      text: 'Two sisters inherit a glassworks and the apple farm next door, along with a debt that only one of them knows about. The first frost gives them nine days to choose which to save.',
+      letter: [[['Glass Orchard', 200, 66]], 64, '#CFF0D0', 'middle'] },
+    swim: { title: 'Night Swimmers’ Union', genre: 'Comedy', min: 94, by: 'Cosmin Bălan', from: 'Romania, 2027', lang: 'Romanian, English subtitles', bg: '#073C4F', fg: '#FFD3C0',
+      text: 'When the city locks the outdoor pool after dark, five regulars form a trade union to get back in. Their demands begin with warm towels and end with the mayor in the deep end.',
+      letter: [[['Night', 20, 56], ['Swimmers’', 20, 106], ['Union', 20, 156]], 58, '#073C4F'] },
+    perihelion: { title: 'Perihelion', genre: 'Sci-fi', min: 126, by: 'Tereza Holanová', from: 'Czechia, Germany, 2027', lang: 'English, Czech subtitles', bg: '#2B1A5E', fg: '#FFE08A',
+      text: 'A maintenance crew of three has eleven days at the closest point to the sun. On the fourth, they receive a distress call in their own voices.',
+      letter: [[['Perihelion', 200, 78]], 82, '#FFE9A8', 'middle'] },
+    fox: { title: 'The Fox at Platform 4', genre: 'Animation', min: 76, by: 'Yuna Harada', from: 'Japan, 2026', lang: 'Japanese, English subtitles', bg: '#C7E5C8', fg: '#1D3F39',
+      text: 'The last stationmaster on a mountain line has one daily passenger: a fox who always buys a return ticket. One winter evening the fox does not come back, and she follows the rails to find out why.',
+      letter: [[['The Fox at Platform 4', 200, 50]], 45, '#1D3F39', 'middle'] },
+    bell: { title: 'Hollow Bell', genre: 'Horror', min: 101, by: 'Aoife Garrigan', from: 'Ireland, 2026', lang: 'English, Czech subtitles', bg: '#C1CC48', fg: '#1F0F2C',
+      text: 'An island parish raises its drowned church bell for a television crew. It has no clapper. It rings anyway, once for each person who helped pull it up.',
+      letter: [[['Hollow Bell', 200, 576]], 76, '#241430', 'middle'] },
+    river: { title: 'Everything the River Kept', genre: 'Documentary', min: 90, by: 'Samir Deeb', from: 'Jordan, France, 2027', lang: 'Arabic, English subtitles', bg: '#E8B97E', fg: '#3F1710',
+      text: 'For thirty years a ferryman has labelled what washes up on his bank: keys, cups, a wedding ring, one boot at a time. The film sets out to return eight of them.',
+      letter: [[['Everything', 14, 300], ['the River', 14, 348], ['Kept', 14, 396]], 54, '#3F1710'] },
+    moons: { title: 'Two Moons for Irena', genre: 'Drama', min: 104, by: 'Luka Perišić', from: 'Croatia, 2026', lang: 'Croatian, English subtitles', bg: '#F9DAD6', fg: '#4A1540',
+      text: 'Irena works nights at the observatory and days at the bakery below it. Two men are in love with her, and each has only met half of her life. Then the clocks change.',
+      letter: [[['Two Moons', 200, 50], ['for Irena', 200, 96]], 54, '#4A1540', 'middle'] },
+    cutlery: { title: 'Cutlery', genre: 'Comedy', min: 79, by: 'Delphine Arcand', from: 'Belgium, 2027', lang: 'French, English subtitles', bg: '#F97F5A', fg: '#2C0C22',
+      text: 'Eight guests, seven forks. The host refuses to mention it, the guests refuse to leave, and dinner enters its second day.',
+      letter: [[['Cutlery', 200, 582]], 88, '#33103A', 'middle'] },
+    telephone: { title: 'Red Telephone, Blue Room', genre: 'Thriller', min: 108, by: 'Ignacio Llorente', from: 'Spain, 2026', lang: 'Spanish, English subtitles', bg: '#16336F', fg: '#DCEBFC',
+      text: 'A hotel night clerk keeps getting calls from room 40. The hotel has 39. At ten past three, the caller starts describing what the clerk is wearing.',
+      letter: [[['Red Telephone,', 200, 54], ['Blue Room', 200, 106]], 58, '#FFFFFF', 'middle'] },
+    antenna: { title: 'Antenna Season', genre: 'Sci-fi', min: 98, by: 'Kaisa Rautio', from: 'Finland, 2027', lang: 'Finnish, English subtitles', bg: '#AEE3BC', fg: '#0A3B36',
+      text: 'Every June, a Lapland radio station picks up broadcasts from the following winter. The new trainee hears her own name in the weather report.',
+      letter: [[['Antenna Season', 200, 60]], 59, '#0A3B36', 'middle'] }
+  };
+  const raw = `fri klin 17:30 kilowatt|fri zlom 17:45 fox|fri hranol 18:15 orchard|fri klin 19:30 telephone|fri zlom 20:00 perihelion|fri hranol 21:00 bell|fri klin 22:00 sleep
+sat hranol 17:30 river|sat zlom 18:00 antenna|sat klin 18:30 salt|sat hranol 19:45 moons|sat zlom 20:15 swim|sat klin 20:45 stair|sat hranol 22:15 cutlery|sat zlom 22:30 bell
+sun klin 17:00 fox|sun hranol 17:30 kilowatt|sun zlom 18:15 cutlery|sun klin 19:00 salt|sun hranol 19:45 stair|sun zlom 20:15 moons|sun klin 21:00 perihelion`;
+  const shows = raw.split(/[|\n]/).map(r => {
+    const [day, cinema, t, film] = r.trim().split(' ');
+    const [h, m] = t.split(':').map(Number), start = h * 60 + m;
+    return { id: `${day}-${film}`, day, cinema, film, start, end: start + films[film].min };
+  }).sort((a, b) => a.start - b.start);
+  return { days, cinemas, tram, films, shows };
+})();
+</script>
+<script>
+(() => {
+  const { days, cinemas, tram, films, shows } = AfterlightData, Art = AfterlightArt;
+  const $ = s => document.querySelector(s), root = document.documentElement;
+  const byId = Object.fromEntries(shows.map(s => [s.id, s]));
+  const genres = [...new Set(Object.values(films).map(f => f.genre))].sort();
+  const KEY = 'afterlight:' + location.pathname.replace(/[^/]*$/, '');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* State */
+  const S = { view: 'fri', genres: new Set(), people: ['You'], plan: {} }; // plan[id] = names not going
+  try {
+    const v = JSON.parse(localStorage.getItem(KEY));
+    if (Array.isArray(v?.people) && v.people[0] === 'You') S.people = v.people.filter(p => typeof p === 'string').slice(0, 8);
+    for (const id in v?.plan || {}) if (byId[id] && Array.isArray(v.plan[id])) S.plan[id] = v.plan[id].filter(p => S.people.includes(p));
+  } catch { /* storage unavailable or unreadable: start empty */ }
+  const store = () => { try { localStorage.setItem(KEY, JSON.stringify({ people: S.people, plan: S.plan })); } catch { /* in-memory only */ } };
+
+  /* Helpers */
+  const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const clock = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  const span = s => `${clock(s.start)}–${clock(s.end)}`;
+  const title = s => films[s.film].title;
+  const saved = id => id in S.plan;
+  const going = id => S.people.filter(p => !S.plan[id].includes(p));
+  const list = a => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+  const overlap = (a, b) => a.day === b.day && a.id !== b.id ? Math.max(0, Math.min(a.end, b.end) - Math.max(a.start, b.start)) : 0;
+  const planned = day => shows.filter(s => saved(s.id) && (!day || s.day === day));
+  const both = (a, b) => going(a.id).filter(p => going(b.id).includes(p));
+  // Saved screenings that collide with s. For a saved s, only where somebody is booked into both.
+  const clashes = s => planned(s.day).filter(o => overlap(s, o) && (!saved(s.id) || both(s, o).length));
+  const clashPairs = day => planned(day).flatMap((a, i, l) => l.slice(i + 1).filter(b => overlap(a, b) && both(a, b).length).map(b => [a, b]));
+  const ride = (a, b) => a === b ? 0 : tram[`${a}-${b}`] ?? tram[`${b}-${a}`];
+  const shown = s => !S.genres.size || S.genres.has(films[s.film].genre);
+
+  const icon = {
+    save: '<svg class="ico gem" viewBox="0 0 20 20" aria-hidden="true"><path class="g1" d="M10 1 2 8l8 3z"/><path class="g2" d="m10 1 8 7-8 3z"/><path class="g3" d="m2 8 8 3v8z"/><path class="g4" d="m18 8-8 3v8z"/><path class="line" d="m10 1.5 7.5 6.6L10 18.5 2.5 8.1z"/></svg>',
+    zig: '<svg class="ico zig" viewBox="0 0 20 20" aria-hidden="true"><path d="m1 13 4.5-7 4.5 7 4.5-7L19 13"/></svg>',
+    x: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>',
+    next: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-6 6 6-6 6"/></svg>'
+  };
+  const art = k => `<svg class="art" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art-${k}"/></svg>`;
+  const tint = k => `--fb:${films[k].bg};--ff:${films[k].fg}`;
+  const saveBtn = s => {
+    const on = saved(s.id), d = days[s.day];
+    return `<button class="save" data-k="save-${s.id}" data-save="${s.id}" aria-pressed="${on}" aria-label="Save ${esc(title(s))}, ${d.name} ${clock(s.start)}">${icon.save}<span>${on ? 'Saved' : 'Save'}</span></button>`;
+  };
+  const clashNote = s => {
+    const c = clashes(s);
+    if (!c.length) return '';
+    const text = c.length === 1 ? `Overlaps ${title(c[0])} by ${overlap(s, c[0])} min` : `Overlaps ${c.length} saved films`;
+    return `<p class="note${saved(s.id) ? ' hot' : ''}" title="${esc(c.map(title).join(', '))}">${icon.zig}<span>${esc(text)}</span></p>`;
+  };
+
+  /* Navigation */
+  const tabs = () => {
+    const n = planned().length, hot = clashPairs().length;
+    $('#tabs').innerHTML = Object.entries(days).map(([k, d]) => {
+      const c = shows.filter(s => s.day === k && shown(s)).length;
+      return `<button data-k="tab-${k}" data-view="${k}" ${S.view === k ? 'aria-current="page"' : ''}><span class="long">${d.name}</span><span class="short">${d.short}</span> <b>${d.date}</b>${S.genres.size ? `<i>${c}<span class="sr"> matching</span></i>` : ''}</button>`;
+    }).join('') + `<button class="plan-tab" data-k="tab-plan" data-view="plan" ${S.view === 'plan' ? 'aria-current="page"' : ''}><span><span class="long">Your plan</span><span class="short">Plan</span></span>${n ? `<i>${n}<span class="sr"> saved</span></i>` : ''}${hot ? `${icon.zig}<span class="sr">${hot} ${hot > 1 ? 'overlaps' : 'overlap'}</span>` : ''}</button>`;
+  };
+
+  /* Programme for one night */
+  const PX = 2.75;
+  const programme = enter => {
+    const all = shows.filter(s => s.day === S.view), vis = all.filter(shown), d = days[S.view];
+    const t0 = all[0].start - 12, t1 = Math.max(...all.map(s => s.end)) + 12;
+    const cs = Object.keys(cinemas);
+    let hours = '';
+    for (let h = Math.ceil(t0 / 60) * 60; h < t1; h += 60) hours += `<span style="top:${(h - t0) * PX}px">${clock(h)}</span>`;
+    const block = (s, i) => {
+      const f = films[s.film], hit = saved(s.id) ? clashes(s) : [];
+      const bars = hit.map(o => { const a = Math.max(s.start, o.start); return `<em class="bite" style="top:${(a - s.start) * PX}px;height:${overlap(s, o) * PX}px"></em>`; }).join('');
+      return `<article class="film${saved(s.id) ? ' on' : ''}${enter ? ' enter' : ''}" style="${tint(s.film)};--c:${cs.indexOf(s.cinema)};--t:${(s.start - t0) * PX}px;--h:${f.min * PX}px;--n:${i}">
+        <div class="pic">${art(s.film)}</div>${bars}
+        <div class="info">
+          <p class="time">${span(s)}<span class="where">${cinemas[s.cinema].name}</span></p>
+          <h3><button class="open" data-k="open-${s.id}" data-open="${s.id}">${esc(f.title)}</button></h3>
+          <p class="meta">${f.genre}, ${f.min} min</p>
+          ${clashNote(s)}${saveBtn(s)}
+        </div></article>`;
+    };
+    const chips = `<div class="genres" role="group" aria-label="Filter by genre"><button data-k="g-all" data-genre="" aria-pressed="${!S.genres.size}">All genres</button>${genres.map(g => `<button data-k="g-${g}" data-genre="${g}" aria-pressed="${S.genres.has(g)}">${g}</button>`).join('')}</div>`;
+    let body;
+    if (vis.length) {
+      body = `<div class="grid" style="--len:${(t1 - t0) * PX}px"><div class="heads">${cs.map(c => `<h2 style="--c:${cs.indexOf(c)}">${cinemas[c].name} <span>${cinemas[c].area}</span></h2>`).join('')}</div><div class="board"><div class="hours" aria-hidden="true">${hours}</div>${vis.map(block).join('')}</div></div>`;
+    } else {
+      const other = Object.keys(days).map(k => [k, shows.filter(s => s.day === k && shown(s)).length]).filter(x => x[1]);
+      body = `<div class="none"><h2>No ${list([...S.genres]).toLowerCase().replace(' and ', ' or ')} on ${d.name}</h2><div class="row">${other.map(([k, n]) => `<button class="btn" data-k="alt-${k}" data-view="${k}">See ${n} on ${days[k].name}</button>`).join('')}<button class="btn quiet" data-k="clear" data-genre="">Show all genres</button></div></div>`;
+    }
+    const ks = Object.keys(days), nx = ks[ks.indexOf(S.view) + 1];
+    return `<h2 class="sr">${d.name} ${d.date} April</h2>${chips}${body}
+      <footer class="foot"><div><h2>Trams between cinemas</h2><ul>${Object.entries(tram).map(([k, m]) => { const [a, b] = k.split('-'); return `<li>${cinemas[a].name} to ${cinemas[b].name} <b>${m} min</b></li>`; }).join('')}</ul></div>
+      <button class="next" data-k="next" data-view="${nx || 'plan'}" data-top="1"><span>${nx ? `${days[nx].name} ${days[nx].date}` : 'Your plan'}</span>${icon.next}</button></footer>`;
+  };
+
+  /* Plan */
+  const alternative = s => shows.find(o => o.film === s.film && o.id !== s.id && !saved(o.id) && !planned(o.day).some(p => p.id !== s.id && overlap(o, p)));
+  const fixes = (a, b) => {
+    const out = [a, b].map(s => [s, alternative(s)]).filter(x => x[1]).map(([s, o]) => `<button class="btn" data-k="move-${s.id}" data-move="${s.id}" data-to="${o.id}">Move ${esc(title(s))} to ${days[o.day].name} ${clock(o.start)}</button>`);
+    return out.length ? `<div class="row">${out.join('')}</div>` : '';
+  };
+  const link = (s, before) => {
+    const over = before.filter(o => overlap(s, o));
+    if (over.length) return over.map(o => {
+      const who = both(o, s), from = Math.max(o.start, s.start), m = overlap(o, s);
+      if (who.length) return `<div class="clash">${icon.zig}<div><p><b>${m} min overlap, ${clock(from)}–${clock(from + m)}</b></p><p>${esc(list(who))} can’t be at both ${esc(title(o))} and ${esc(title(s))}.${S.people.length > 1 ? ' Split up below, or drop one.' : ''}</p>${fixes(o, s)}</div></div>`;
+      const a = going(o.id), b = going(s.id);
+      return a.length && b.length ? `<p class="gap">You split up: ${esc(list(a))} at ${esc(title(o))}, ${esc(list(b))} at ${esc(title(s))}</p>` : '';
+    }).join('');
+    const prev = [...before].sort((a, b) => b.end - a.end)[0];
+    if (!prev) return '';
+    const free = s.start - prev.end, need = ride(prev.cinema, s.cinema);
+    const trip = need ? `${need} min tram to ${cinemas[s.cinema].name}` : 'same cinema';
+    return free < need ? `<p class="gap late"><b>${free} min break, ${trip}.</b> You’d arrive ${need - free} min late.</p>` : `<p class="gap">${free} min break, ${trip}</p>`;
+  };
+  const strip = l => {
+    const t0 = 17 * 60, len = 7.5 * 60, pc = m => (m / len) * 100, lanes = [];
+    const bars = l.map(s => {
+      let r = lanes.findIndex(e => e <= s.start); if (r < 0) r = lanes.length; lanes[r] = s.end;
+      return `<i style="left:${pc(s.start - t0)}%;width:${pc(s.end - s.start)}%;--r:${r};background:${films[s.film].bg}"></i>`;
+    }).join('');
+    const bites = clashPairs(l[0].day).map(([a, b]) => `<em style="left:${pc(Math.max(a.start, b.start) - t0)}%;width:${pc(overlap(a, b))}%"></em>`).join('');
+    const ticks = [18, 20, 22, 24].map(h => `<span style="left:${pc(h * 60 - t0)}%">${clock(h * 60)}</span>`).join('');
+    return `<div class="strip" style="--lanes:${lanes.length}" aria-hidden="true">${bars}${bites}${ticks}</div>`;
+  };
+  const who = s => S.people.length < 2 ? '' : `<div class="who" role="group" aria-label="Who is going to ${esc(title(s))}">${S.people.map((p, i) => `<button data-k="who-${s.id}-${i}" data-who="${s.id}" data-p="${i}" aria-pressed="${!S.plan[s.id].includes(p)}">${esc(p)}</button>`).join('')}</div>${going(s.id).length ? '' : '<p class="gap">Nobody is going. Pick someone or remove it.</p>'}`;
+  const plan = enter => {
+    const any = planned().length;
+    const col = ([k, d], i) => {
+      const l = planned(k), hot = clashPairs(k).length;
+      return `<section class="night n-${k}${enter ? ' enter' : ''}" style="--n:${i * 2}"><header><h2>${d.name} ${d.date}</h2>${l.length ? `<p>${hot ? `${hot} ${hot > 1 ? 'overlaps' : 'overlap'} to sort out` : `${l.length} ${l.length > 1 ? 'films, no overlaps' : 'film'}`}</p>` : ''}</header>
+        ${l.length ? `${strip(l)}<ol>${l.map((s, j) => `<li>${link(s, l.slice(0, j))}<div class="pick"><div class="pic" style="${tint(s.film)}">${art(s.film)}</div><div class="what"><p class="time">${span(s)}</p><h3><button class="open" data-k="open-${s.id}" data-open="${s.id}">${esc(title(s))}</button></h3><p class="meta">${cinemas[s.cinema].name}, ${cinemas[s.cinema].area}</p></div><button class="drop" data-k="drop-${s.id}" data-save="${s.id}" aria-label="Remove ${esc(title(s))}">${icon.x}</button></div>${who(s)}</li>`).join('')}</ol>` : `<p class="empty">Nothing saved yet.</p><button class="btn" data-k="browse-${k}" data-view="${k}">Browse ${d.name}</button>`}</section>`;
+    };
+    return `<h2 class="sr">Your plan</h2><div class="crew"><div><h2>Who’s coming</h2><ul>${S.people.map((p, i) => `<li>${esc(p)}${i ? `<button data-k="un-${i}" data-unfriend="${i}" aria-label="Remove ${esc(p)} from the group">${icon.x}</button>` : ''}</li>`).join('')}</ul></div>
+      <form id="crew" novalidate><label for="friend">Friend’s name</label><div><input id="friend" data-k="friend" name="friend" maxlength="18" autocomplete="off" aria-describedby="crew-err"><button class="btn" data-k="add">Add friend</button></div><p id="crew-err" role="alert"></p></form>
+      ${any ? `<button class="btn copy" data-k="copy" data-copy="1">Copy plan for friends</button>` : ''}</div><div id="manual"></div>
+      <div class="nights">${Object.entries(days).map(col).join('')}</div>`;
+  };
+  const planText = () => ['Afterlight, Prague, 16–18 April 2027', ...Object.entries(days).flatMap(([k, d]) => {
+    const l = planned(k);
+    return l.length ? ['', `${d.name} ${d.date} April`, ...l.map(s => `${span(s)}  ${title(s)}, ${cinemas[s.cinema].name} (${cinemas[s.cinema].area})${S.people.length > 1 && going(s.id).length ? `. Going: ${list(going(s.id))}` : ''}`), ...clashPairs(k).map(([a, b]) => `Overlap: ${title(a)} and ${title(b)}, ${overlap(a, b)} min`)] : [];
+  })].join('\n');
+
+  /* Film sheet */
+  const dlg = $('#film');
+  let openFilm = null;
+  const sheet = () => {
+    const k = openFilm, f = films[k], [lines, size, col, anchor = 'start'] = f.letter;
+    const rows = shows.filter(s => s.film === k).sort((a, b) => Object.keys(days).indexOf(a.day) - Object.keys(days).indexOf(b.day));
+    dlg.style.cssText = tint(k);
+    dlg.innerHTML = `<button class="close" data-k="close" data-close="1" aria-label="Close">${icon.x}</button>
+      <div class="poster">${art(k)}<svg class="letter" viewBox="0 0 400 600" aria-hidden="true">${lines.map(([t, x, y]) => `<text x="${x}" y="${y}" font-size="${size}" fill="${col}" text-anchor="${anchor}">${t}</text>`).join('')}</svg></div>
+      <div class="about"><h2 id="film-title">${esc(f.title)}</h2><p class="facts">${f.genre}, ${f.min} min</p><p class="syn">${f.text}</p>
+      <dl><div><dt>Director</dt><dd>${f.by}</dd></div><div><dt>Made in</dt><dd>${f.from}</dd></div><div><dt>Language</dt><dd>${f.lang}</dd></div></dl>
+      <h3>${rows.length > 1 ? 'Screenings' : 'Only screening'}</h3><ul class="rows">${rows.map(s => `<li><div><p><b>${days[s.day].name} ${days[s.day].date}, ${span(s)}</b></p><p>${cinemas[s.cinema].name}, ${cinemas[s.cinema].area}</p>${clashNote(s)}</div>${saveBtn(s)}</li>`).join('')}</ul></div>`;
+  };
+  const morph = (from, change) => {
+    if (!document.startViewTransition || reduced.matches) return change();
+    if (from) from.style.viewTransitionName = 'poster';
+    const t = document.startViewTransition(() => { if (from) from.style.viewTransitionName = ''; change(); });
+    t.ready.catch(() => {}); // skipped when the page is hidden or another transition starts
+    return t;
+  };
+  let opener = null;
+  const show = (id, from) => {
+    openFilm = byId[id].film; opener = id;
+    morph(from, () => {
+      sheet(); dlg.showModal(); root.classList.add('locked'); dlg.scrollTop = 0;
+      const p = dlg.querySelector('.poster'); p.style.viewTransitionName = 'poster';
+    });
+  };
+  const hide = () => {
+    const p = dlg.querySelector('.poster'); if (p) p.style.viewTransitionName = 'poster';
+    const t = morph(null, () => {
+      dlg.close();
+      const b = document.querySelector(`main [data-open="${opener}"]`), pic = b?.closest('.film,.pick')?.querySelector('.pic');
+      b?.focus({ preventScroll: true });
+      if (pic) { pic.style.viewTransitionName = 'poster'; setTimeout(() => { pic.style.viewTransitionName = ''; }, 600); }
+    });
+    return t;
+  };
+  dlg.addEventListener('cancel', e => { e.preventDefault(); hide(); });
+  dlg.addEventListener('close', () => { root.classList.remove('locked'); dlg.innerHTML = ''; openFilm = null; });
+
+  /* Toast */
+  let timer;
+  const toast = (text, label, act) => {
+    const t = $('#toast');
+    t.innerHTML = `<p>${esc(text)}</p>${label ? `<button>${label}</button>` : ''}`;
+    if (label) t.querySelector('button').onclick = () => { t.classList.remove('up'); act(); };
+    t.classList.add('up');
+    clearTimeout(timer); timer = setTimeout(() => t.classList.remove('up'), 6000);
+  };
+
+  /* Render. Focus follows data-k so keyboard users keep their place. */
+  const stick = () => root.classList.toggle('stuck', $('.top').getBoundingClientRect().bottom <= 1);
+  const render = enter => {
+    const key = document.activeElement?.dataset?.k, inDlg = dlg.contains(document.activeElement);
+    const gx = $('.genres')?.scrollLeft || 0;
+    root.dataset.view = S.view;
+    tabs();
+    $('#main').innerHTML = S.view === 'plan' ? plan(enter) : programme(enter);
+    if ($('.genres')) $('.genres').scrollLeft = gx;
+    if (openFilm) { const y = dlg.scrollTop, a = dlg.querySelector('.about')?.scrollTop; sheet(); dlg.scrollTop = y; dlg.querySelector('.about').scrollTop = a || 0; }
+    if (key) (inDlg ? dlg : document).querySelector(`[data-k="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
+    const meta = { fri: '#F2B541', sat: '#F3A19A', sun: '#93CFC3', plan: '#2A1033' };
+    $('meta[name=theme-color]').content = meta[S.view];
+    stick();
+  };
+  const go = (view, top) => {
+    if (view === S.view) return;
+    S.view = view; $('#toast').classList.remove('up'); render(true);
+    const y = $('.top').offsetHeight;
+    if (top || scrollY > y) { scrollTo({ top: Math.min(scrollY, y), behavior: 'instant' }); }
+    if (top) $('#main').focus({ preventScroll: true });
+  };
+  const toggle = id => {
+    const s = byId[id], old = S.plan[id];
+    if (saved(id)) {
+      delete S.plan[id];
+      if (!openFilm) toast(`Removed ${title(s)}`, 'Undo', () => { S.plan[id] = old.filter(p => S.people.includes(p)); store(); render(); });
+    } else {
+      S.plan[id] = [];
+      const c = clashes(s);
+      if (!openFilm) toast(c.length ? `Saved. ${title(s)} overlaps ${list(c.map(title))}.` : `Saved ${title(s)}`, 'See plan', () => go('plan', true));
+    }
+    store(); render();
+    document.querySelectorAll(`.save[data-save="${id}"][aria-pressed=true]`).forEach(b => b.classList.add('just'));
+  };
+  const copy = async () => {
+    const text = planText(); let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch {
+      const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select();
+      try { ok = document.execCommand('copy'); } catch { ok = false; } t.remove();
+    }
+    if (ok) return toast('Plan copied. Paste it into your group chat.');
+    $('#manual').innerHTML = '<label for="plain">Copying is blocked here. Select the text and copy it.</label><textarea id="plain" readonly rows="9"></textarea>';
+    const t = $('#plain'); t.value = text; t.focus(); t.select();
+  };
+
+  document.addEventListener('click', e => {
+    if (e.target === dlg) { // backdrop
+      const r = dlg.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) hide();
+      return;
+    }
+    const b = e.target.closest('button'); if (!b) return;
+    const d = b.dataset;
+    if (d.save) toggle(d.save);
+    else if (d.open) show(d.open, b.closest('.film,.pick').querySelector('.pic'));
+    else if (d.close) hide();
+    else if (d.view) go(d.view, 'top' in d);
+    else if ('genre' in d) { if (!d.genre) S.genres.clear(); else if (!S.genres.delete(d.genre)) S.genres.add(d.genre); if (S.genres.size === genres.length) S.genres.clear(); render(true); }
+    else if (d.who) { const p = S.people[d.p], o = S.plan[d.who]; S.plan[d.who] = o.includes(p) ? o.filter(x => x !== p) : [...o, p]; store(); render(); }
+    else if (d.unfriend) { const [p] = S.people.splice(+d.unfriend, 1); for (const id in S.plan) S.plan[id] = S.plan[id].filter(x => x !== p); store(); render(); $('#friend').focus({ preventScroll: true }); }
+    else if (d.move) { const { move: a, to } = d, was = S.plan[a]; delete S.plan[a]; S.plan[to] = was; store(); render(); toast(`Moved ${title(byId[a])} to ${days[byId[to].day].name} ${clock(byId[to].start)}`, 'Undo', () => { delete S.plan[to]; S.plan[a] = was; store(); render(); }); }
+    else if (d.copy) copy();
+  });
+  document.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('#friend').value.trim().replace(/\s+/g, ' '), err = t => { $('#crew-err').textContent = t; $('#friend').setAttribute('aria-invalid', 'true'); $('#friend').focus(); };
+    if (!v) return err('Type a name first.');
+    if (S.people.some(p => p.toLowerCase() === v.toLowerCase())) return err(`${v} is already in the group.`);
+    if (S.people.length >= 8) return err('The group is full at 8. Remove someone to add another.');
+    S.people.push(v); store(); render(); $('#friend').focus({ preventScroll: true });
+  });
+
+  /* Start */
+  $('#defs').innerHTML = Object.keys(Art.art).map(k => `<symbol id="art-${k}" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">${Art.art[k]()}</symbol>`).join('');
+  $('#facade').innerHTML = Art.facade();
+  $('#word').innerHTML = Art.word('AFTER') + Art.word('LIGHT');
+  addEventListener('scroll', stick, { passive: true });
+  addEventListener('resize', stick);
+  render(true);
+})();
+</script>
+</body>
+</html>

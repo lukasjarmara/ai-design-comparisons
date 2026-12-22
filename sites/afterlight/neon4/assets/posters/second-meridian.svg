@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 700" width="500" height="700" role="img">
+  <rect width="500" height="700" fill="#102C36"/>
+  
+  <rect x="0" y="0" width="500" height="700" fill="#102C36"/>
+  <g stroke="#2B6777" stroke-width="1.5">
+    <line x1="100" y1="0" x2="100" y2="700"/>
+    <line x1="200" y1="0" x2="200" y2="700"/>
+    <line x1="300" y1="0" x2="300" y2="700"/>
+    <line x1="400" y1="0" x2="400" y2="700"/>
+    <line x1="0" y1="140" x2="500" y2="140"/>
+    <line x1="0" y1="280" x2="500" y2="280"/>
+    <line x1="0" y1="420" x2="500" y2="420"/>
+    <line x1="0" y1="560" x2="500" y2="560"/>
+  </g>
+  <path d="M 60 660 A 320 320 0 0 1 460 120" fill="none" stroke="#F4F2EC" stroke-width="8"/>
+  <path d="M 110 660 A 260 260 0 0 1 460 180" fill="none" stroke="#F4F2EC" stroke-width="2.5" stroke-dasharray="10 10"/>
+  <polygon points="220,250 380,210 420,370 290,450 180,360" fill="#DF6446"/>
+  <polygon points="255,280 345,255 368,350 295,395 230,340" fill="#102C36"/>
+  <circle cx="300" cy="325" r="16" fill="#F4F2EC"/>
+
+</svg>

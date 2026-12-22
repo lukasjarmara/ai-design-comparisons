@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Afterlight — Prague Independent Film Festival, 16–18 April 2027</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#programme">Skip to programme</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-top">
+        <div class="brand">
+          <h1 class="wordmark">Afterlight</h1>
+          <p class="festival-meta">Prague, 16–18 April 2027 — Kino Aero, Bio Oko, Kino Světozor</p>
+        </div>
+
+        <button type="button" class="schedule-trigger" id="open-schedule-btn" aria-haspopup="dialog" aria-controls="schedule-drawer">
+          <svg class="icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <rect x="3" y="4" width="14" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="3" y1="8.5" x2="17" y2="8.5" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="7" y1="2.5" x2="7" y2="5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="13" y1="2.5" x2="13" y2="5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="schedule-trigger-label">My schedule</span>
+          <span class="schedule-count" id="schedule-count">0</span>
+          <span class="schedule-conflict-pill" id="schedule-conflict-pill" hidden>Overlap</span>
+        </button>
+      </div>
+
+      <nav class="day-bar" aria-label="Festival nights">
+        <div class="day-tabs" role="tablist" aria-label="Select festival day">
+          <button type="button" role="tab" class="day-tab" data-day="2027-04-16" aria-selected="true">
+            <span class="day-name">Friday</span>
+            <span class="day-date">16 Apr</span>
+          </button>
+          <button type="button" role="tab" class="day-tab" data-day="2027-04-17" aria-selected="false">
+            <span class="day-name">Saturday</span>
+            <span class="day-date">17 Apr</span>
+          </button>
+          <button type="button" role="tab" class="day-tab" data-day="2027-04-18" aria-selected="false">
+            <span class="day-name">Sunday</span>
+            <span class="day-date">18 Apr</span>
+          </button>
+          <button type="button" role="tab" class="day-tab" data-day="all" aria-selected="false">
+            <span class="day-name">All nights</span>
+            <span class="day-date">16–18 Apr</span>
+          </button>
+        </div>
+
+        <div class="view-switch" role="group" aria-label="Programme view">
+          <button type="button" class="view-btn" data-view="grid" aria-pressed="true">
+            <svg class="icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="11.5" y="2.5" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="2.5" y="11.5" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="11.5" y="11.5" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span>Posters</span>
+          </button>
+          <button type="button" class="view-btn" data-view="timetable" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <line x1="2.5" y1="5" x2="17.5" y2="5" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="4" y="8" width="7" height="3" fill="currentColor"/>
+              <rect x="9" y="13.5" width="7.5" height="3" fill="currentColor"/>
+            </svg>
+            <span>Timetable</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="controls-band" aria-label="Filter programme">
+    <div class="controls-inner">
+      <div class="filter-group genre-filters" role="group" aria-label="Filter by genre" id="genre-filters"></div>
+
+      <div class="controls-right">
+        <div class="cinema-select-wrap">
+          <label class="sr-only" for="cinema-filter">Cinema</label>
+          <select id="cinema-filter" class="cinema-select">
+            <option value="all">All cinemas</option>
+            <option value="aero">Kino Aero (Žižkov)</option>
+            <option value="oko">Bio Oko (Letná)</option>
+            <option value="svetozor">Kino Světozor (Nové Město)</option>
+          </select>
+        </div>
+
+        <div class="search-wrap">
+          <label class="sr-only" for="search-input">Search films or directors</label>
+          <svg class="icon search-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="12.8" y1="12.8" x2="17" y2="17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input id="search-input" class="search-input" type="search" placeholder="Search title or director" autocomplete="off">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="status-strip">
+    <div class="status-inner">
+      <p class="results-summary" id="results-summary" aria-live="polite"></p>
+      <div class="venue-legend" aria-label="Cinema colour key">
+        <span class="venue-key"><span class="venue-dot venue-aero"></span>Kino Aero</span>
+        <span class="venue-key"><span class="venue-dot venue-oko"></span>Bio Oko</span>
+        <span class="venue-key"><span class="venue-dot venue-svetozor"></span>Kino Světozor</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="programme" class="programme-main">
+    <div class="programme-inner">
+      <div id="grid-view" class="poster-grid" aria-label="Film programme"></div>
+      <div id="timetable-view" class="timetable-view" hidden aria-label="Cinema timetable"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-title">No screenings match these filters.</p>
+        <button type="button" class="btn-secondary" id="reset-filters-btn">Reset filters</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="venue-directory">
+        <div class="venue-entry">
+          <h2 class="venue-name"><span class="venue-dot venue-aero"></span>Kino Aero</h2>
+          <p class="venue-address">Biskupcova 31, Žižkov — Tram 9, 10, 11 (Biskupcova)</p>
+        </div>
+        <div class="venue-entry">
+          <h2 class="venue-name"><span class="venue-dot venue-oko"></span>Bio Oko</h2>
+          <p class="venue-address">Františka Křížka 15, Letná — Tram 1, 8, 25, 26 (Kamenická)</p>
+        </div>
+        <div class="venue-entry">
+          <h2 class="venue-name"><span class="venue-dot venue-svetozor"></span>Kino Světozor</h2>
+          <p class="venue-address">Vodičkova 41, Nové Město — Tram 3, 5, 6, 9, 14, 24 (Václavské náměstí)</p>
+        </div>
+      </div>
+      <p class="footer-note">All screenings with English subtitles. Allow 20 minutes between venues by tram.</p>
+    </div>
+  </footer>
+
+  <!-- Film Detail Drawer -->
+  <div class="drawer-backdrop" id="film-backdrop" hidden></div>
+  <aside class="drawer film-drawer" id="film-drawer" role="dialog" aria-modal="true" aria-labelledby="film-drawer-title" hidden>
+    <div class="drawer-header">
+      <h2 id="film-drawer-title" class="drawer-title">Film details</h2>
+      <button type="button" class="icon-close-btn" id="close-film-btn" aria-label="Close film details">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+          <line x1="4" y1="4" x2="16" y2="16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="16" y1="4" x2="4" y2="16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="film-drawer-body"></div>
+  </aside>
+
+  <!-- Personal Schedule Drawer -->
+  <div class="drawer-backdrop" id="schedule-backdrop" hidden></div>
+  <aside class="drawer schedule-drawer" id="schedule-drawer" role="dialog" aria-modal="true" aria-labelledby="schedule-drawer-title" hidden>
+    <div class="drawer-header schedule-drawer-header">
+      <div>
+        <h2 id="schedule-drawer-title" class="drawer-title">My schedule</h2>
+        <p class="schedule-subtitle" id="schedule-drawer-summary"></p>
+      </div>
+      <button type="button" class="icon-close-btn" id="close-schedule-btn" aria-label="Close my schedule">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+          <line x1="4" y1="4" x2="16" y2="16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="16" y1="4" x2="4" y2="16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="schedule-actions-bar" id="schedule-actions-bar">
+      <button type="button" class="btn-saffron" id="copy-plan-btn">Copy plan for friends</button>
+      <button type="button" class="btn-ghost-dark" id="clear-schedule-btn">Clear all</button>
+    </div>
+
+    <div class="drawer-body schedule-drawer-body" id="schedule-drawer-body"></div>
+  </aside>
+
+  <!-- Live Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-message" id="toast-message"></span>
+    <button type="button" class="toast-action" id="toast-action" hidden></button>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schnitt &amp; Raum — Analog Mastering, Lathe Cutting &amp; Listening Room, Leipzig</title>
+  <meta name="description" content="Independent analog mastering studio, direct-to-disc lathe cutting and a 24-seat listening room in a converted 1904 printing courtyard. Hof 14, Karl-Heine-Straße 87, Leipzig-Plagwitz.">
+  <meta name="theme-color" content="#16130f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2316130f'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c2411f'/%3E%3Ccircle cx='16' cy='16' r='1' fill='%23efe8dc'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Schnitt &amp; Raum, home">
+        <span class="wm-name">Schnitt <em>&amp;</em> Raum</span>
+        <span class="wm-sub">Hof 14 · Leipzig-Plagwitz</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="#chain">Signal Chain</a>
+        <a href="#estimator">Cut Estimator</a>
+        <a href="#archive">Archive</a>
+        <a href="#listening">Hof 14 Nights</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <a class="btn btn-small btn-lacquer header-cta" href="#estimator">Book a Session</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> Mastering · Lathe · Listening — since 2011</p>
+          <h1 id="hero-title">Sound, cut<br>by hand into<br><em>lacquer</em>.</h1>
+          <p class="lede">An analog mastering studio and direct-to-disc lathe room in a converted 1904 printing courtyard. We master from half-inch tape, cut lacquers for the pressing plant and polycarbonate dubplates in runs of one to fifty — and on weekends, we turn the lights down and play whole records on the horns.</p>
+          <div class="hero-actions">
+            <a class="btn btn-lacquer" href="#estimator">Estimate your cut <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#listening">Reserve a listening seat</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="platter">
+            <div class="disc">
+              <div class="disc-grooves"></div>
+              <div class="disc-label">
+                <span class="lbl-top">Schnitt &amp; Raum</span>
+                <span class="lbl-mid">HOF-000</span>
+                <span class="lbl-bot">33⅓ · Seite A</span>
+              </div>
+              <div class="disc-spindle"></div>
+            </div>
+            <div class="disc-sheen"></div>
+            <svg class="cutter" viewBox="0 0 220 300">
+              <rect x="128" y="0" width="70" height="38" rx="3" fill="#2a2520" stroke="#5a5048"/>
+              <rect x="146" y="38" width="34" height="150" fill="#3a332c" stroke="#5a5048"/>
+              <rect x="136" y="188" width="54" height="40" rx="2" fill="#b08a4a"/>
+              <rect x="140" y="196" width="46" height="4" fill="#16130f" opacity=".4"/>
+              <rect x="140" y="204" width="46" height="4" fill="#16130f" opacity=".4"/>
+              <path d="M160 228 L166 252 L172 228 Z" fill="#d9d2c6"/>
+              <circle class="tip" cx="166" cy="254" r="3" fill="#ff6a3d"/>
+              <text x="163" y="122" fill="#b08a4a" font-family="IBM Plex Mono" font-size="9" transform="rotate(-90 163 122)" letter-spacing="2">SX-74</text>
+            </svg>
+                      </div>
+          <dl class="hero-readout">
+            <div><dt>Lathe</dt><dd>Neumann VMS-70</dd></div>
+            <div><dt>Pitch</dt><dd id="pitchReadout">248 lpi</dd></div>
+            <div><dt>Stylus heat</dt><dd>0.42 A</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="hero-strip">
+        <div class="wrap strip-inner">
+          <span>Hof 14 · Karl-Heine-Straße 87 · 04229 Leipzig</span>
+          <span class="strip-coords">51.3296° N, 12.3346° E</span>
+          <span>Masters accepted: ½″ 15 IPS NAB · 24-bit/96 kHz WAV</span>
+          <span>Next Hof 14 Night: <a href="#listening" id="nextNight">Sa 12 Dec</a></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTRO / ROOM ============ -->
+    <section class="intro wrap" aria-label="About the studio">
+      <p class="intro-num">00</p>
+      <div class="intro-body">
+        <p class="intro-lead">The building printed timetables for the Leipzig tramways for seventy years. The floor still carries the bolts of the old Heidelberg presses; the lathe sits where the type cases stood. <span class="muted">We kept the north light, the oak, and the habit of doing one thing carefully at a time.</span></p>
+        <ul class="facts">
+          <li><strong>2</strong><span>engineers, both cutting</span></li>
+          <li><strong>1,900+</strong><span>sides cut since 2011</span></li>
+          <li><strong>24</strong><span>seats in the listening room</span></li>
+          <li><strong>0</strong><span>plug-ins between tape and stylus</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SIGNAL CHAIN ============ -->
+    <section class="chain" id="chain" aria-labelledby="chain-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-num">01</p>
+          <div>
+            <h2 id="chain-title">The signal chain</h2>
+            <p class="sec-intro">Six stages from your master to the groove. Every link is analog, every link is in this room, and every one has a name on the maintenance log. Select a stage to read its specification.</p>
+          </div>
+        </header>
+
+        <div class="chain-diagram" role="tablist" aria-label="Signal chain stages" id="chainTabs"></div>
+
+        <div class="chain-detail" id="chainDetail" role="tabpanel" aria-live="polite"></div>
+
+        <div class="room">
+          <div class="room-plan">
+            <svg viewBox="0 0 520 360" role="img" aria-labelledby="planTitle">
+              <title id="planTitle">Floor plan of the cutting room: 6.8 by 5.2 metres, lathe on the north wall, horns in an equilateral triangle with the mastering desk.</title>
+              <defs>
+                <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="1" opacity=".35"/>
+                </pattern>
+              </defs>
+              <rect x="40" y="30" width="440" height="300" fill="none" stroke="currentColor" stroke-width="3"/>
+              <!-- bass traps -->
+              <path d="M40 30 L100 30 L40 90 Z" fill="url(#hatch)" stroke="currentColor"/>
+              <path d="M480 30 L420 30 L480 90 Z" fill="url(#hatch)" stroke="currentColor"/>
+              <path d="M40 330 L100 330 L40 270 Z" fill="url(#hatch)" stroke="currentColor"/>
+              <path d="M480 330 L420 330 L480 270 Z" fill="url(#hatch)" stroke="currentColor"/>
+              <!-- diffuser rear wall -->
+              <g class="qrd">
+                <rect x="150" y="316" width="220" height="14" fill="none" stroke="currentColor"/>
+                <g stroke="currentColor" opacity=".6">
+                  <line x1="166" y1="316" x2="166" y2="330"/><line x1="182" y1="316" x2="182" y2="330"/><line x1="198" y1="316" x2="198" y2="330"/><line x1="214" y1="316" x2="214" y2="330"/><line x1="230" y1="316" x2="230" y2="330"/><line x1="246" y1="316" x2="246" y2="330"/><line x1="262" y1="316" x2="262" y2="330"/><line x1="278" y1="316" x2="278" y2="330"/><line x1="294" y1="316" x2="294" y2="330"/><line x1="310" y1="316" x2="310" y2="330"/><line x1="326" y1="316" x2="326" y2="330"/><line x1="342" y1="316" x2="342" y2="330"/><line x1="358" y1="316" x2="358" y2="330"/>
+                </g>
+              </g>
+              <!-- lathe -->
+              <rect x="190" y="44" width="140" height="58" fill="var(--lacquer)" opacity=".9"/>
+              <circle cx="235" cy="73" r="22" fill="none" stroke="var(--paper)" stroke-width="1.5"/>
+              <text x="296" y="77" fill="var(--paper)" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">VMS-70</text>
+              <!-- tape -->
+              <rect x="60" y="130" width="46" height="70" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <text x="83" y="222" font-size="9" font-family="IBM Plex Mono" text-anchor="middle" fill="currentColor">A80</text>
+              <!-- horns -->
+              <path d="M160 140 l40 0 l-8 34 l-24 0 z" fill="currentColor"/>
+              <path d="M320 140 l40 0 l-8 34 l-24 0 z" fill="currentColor"/>
+              <!-- desk & listener -->
+              <rect x="215" y="230" width="90" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="260" cy="276" r="7" fill="var(--lacquer)"/>
+              <!-- triangle -->
+              <path d="M180 160 L340 160 L260 276 Z" fill="none" stroke="var(--lacquer)" stroke-dasharray="4 4"/>
+              <!-- dims -->
+              <g font-family="IBM Plex Mono" font-size="10" fill="currentColor">
+                <line x1="40" y1="16" x2="480" y2="16" stroke="currentColor" opacity=".5"/>
+                <text x="260" y="12" text-anchor="middle">6.80 m</text>
+                <line x1="496" y1="30" x2="496" y2="330" stroke="currentColor" opacity=".5"/>
+                <text x="508" y="184" text-anchor="middle" transform="rotate(90 508 184)">5.20 m</text>
+                <text x="70" y="352">Bass traps 40 cm</text>
+                <text x="370" y="352" text-anchor="middle">QRD diffuser, oak</text>
+              </g>
+            </svg>
+          </div>
+          <div class="room-specs">
+            <h3>The cutting room</h3>
+            <p>The old composing room: brick, a 4.1 m ceiling and a floating oak floor on neoprene pads, decoupled from the courtyard and from the trams on Karl-Heine-Straße. The lathe has its own pad, poured separately in 2012.</p>
+            <table class="spec-table">
+              <tbody>
+                <tr><th scope="row">Volume</th><td>6.80 × 5.20 × 4.10 m · 145 m³</td></tr>
+                <tr><th scope="row">RT60</th><td>0.28 s ±0.03 (125 Hz – 8 kHz)</td></tr>
+                <tr><th scope="row">Noise floor</th><td>NC-15 · 19 dB(A) with HVAC off</td></tr>
+                <tr><th scope="row">Bass control</th><td>4 × tri-corner traps, 40 cm mineral wool, limp-mass membrane</td></tr>
+                <tr><th scope="row">Diffusion</th><td>Rear-wall QRD, prime 13, oiled oak, 2.4 m</td></tr>
+                <tr><th scope="row">Isolation</th><td>Floating floor, box-in-box ceiling, double doors (Rw 54 dB)</td></tr>
+                <tr><th scope="row">Climate</th><td>21.5 °C · 45 % RH, held for lacquer stability</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESTIMATOR ============ -->
+    <section class="estimator" id="estimator" aria-labelledby="est-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-num">02</p>
+          <div>
+            <h2 id="est-title">Cut estimator &amp; session inquiry</h2>
+            <p class="sec-intro">Configure your record and the job ticket updates as you go: how much music fits on a side, how long it takes, and what it costs. Send it to us and we will confirm a cutting date within two working days.</p>
+          </div>
+        </header>
+
+        <div class="est-grid">
+          <form class="est-form" id="estForm" novalidate>
+            <fieldset class="field">
+              <legend><span class="step">A</span> Format</legend>
+              <div class="seg seg-3" role="radiogroup">
+                <label><input type="radio" name="format" value="7"><span><b>7″</b><small>Single</small></span></label>
+                <label><input type="radio" name="format" value="10"><span><b>10″</b><small>EP / dub</small></span></label>
+                <label><input type="radio" name="format" value="12" checked><span><b>12″</b><small>LP / maxi</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend><span class="step">B</span> Speed</legend>
+              <div class="seg seg-2">
+                <label><input type="radio" name="speed" value="33" checked><span><b>33⅓ RPM</b><small>More time per side</small></span></label>
+                <label><input type="radio" name="speed" value="45"><span><b>45 RPM</b><small>More level &amp; top end</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend><span class="step">C</span> Medium</legend>
+              <div class="seg seg-2 seg-tall">
+                <label><input type="radio" name="medium" value="dubplate" checked><span><b>Polycarbonate dubplate</b><small>Playable records, 1–50 copies. For sound systems, test pressings, editions.</small></span></label>
+                <label><input type="radio" name="medium" value="lacquer"><span><b>Lacquer master</b><small>One A/B set of Apollo lacquers, cut and couriered to your pressing plant.</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field" id="qtyField">
+              <legend><span class="step">D</span> Quantity</legend>
+              <div class="qty">
+                <button type="button" class="qty-btn" data-step="-1" aria-label="One fewer copy">−</button>
+                <input type="number" id="qty" name="qty" min="1" max="50" value="5" inputmode="numeric" aria-label="Number of dubplates">
+                <button type="button" class="qty-btn" data-step="1" aria-label="One more copy">+</button>
+                <input type="range" id="qtyRange" min="1" max="50" value="5" aria-label="Number of dubplates, slider">
+              </div>
+              <p class="hint" id="qtyHint">10+ copies: 8 % off plates · 25+ copies: 15 % off plates</p>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend><span class="step">E</span> Add-ons</legend>
+              <label class="check">
+                <input type="checkbox" name="tape" id="addTape">
+                <span class="box" aria-hidden="true"></span>
+                <span><b>Analog half-inch tape mastering</b><small>Your mix runs through the Studer A80 and the passive console before the cut. Per side.</small></span>
+                <span class="check-price" id="tapePrice">€130 / side</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" name="test" id="addTest">
+                <span class="box" aria-hidden="true"></span>
+                <span><b>Test cut for approval</b><small id="testDesc">One reference plate posted to you before the run is cut.</small></span>
+                <span class="check-price" id="testPrice">€72</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend><span class="step">F</span> Your longest side <span class="optional">optional</span></legend>
+              <div class="runtime-input">
+                <input type="number" id="rtMin" min="0" max="40" placeholder="mm" aria-label="Minutes" inputmode="numeric">
+                <span>:</span>
+                <input type="number" id="rtSec" min="0" max="59" placeholder="ss" aria-label="Seconds" inputmode="numeric">
+                <p class="hint">We'll tell you if it fits comfortably.</p>
+              </div>
+            </fieldset>
+          </form>
+
+          <aside class="ticket" aria-label="Job ticket" id="ticket">
+            <div class="ticket-inner">
+              <div class="ticket-head">
+                <span>Job ticket</span>
+                <span id="ticketCode">12″ · 33⅓ · DUB</span>
+              </div>
+
+              <div class="runtime">
+                <div class="runtime-dial" aria-hidden="true">
+                  <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="56" fill="#16130f"/>
+                    <circle id="dialBand" cx="60" cy="60" r="42" fill="none" stroke="#3a332c" stroke-width="22"/>
+                    <circle id="dialFill" cx="60" cy="60" r="42" fill="none" stroke="var(--lacquer)" stroke-width="22" stroke-dasharray="0 264" transform="rotate(-90 60 60)"/>
+                    <circle cx="60" cy="60" r="20" fill="var(--paper)"/>
+                    <circle cx="60" cy="60" r="2" fill="#16130f"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="t-label">Recommended max per side</p>
+                  <p class="t-big" id="rtRec">20:00</p>
+                  <p class="t-small">Absolute limit <span id="rtMax">24:00</span> with reduced level &amp; bass</p>
+                </div>
+              </div>
+              <p class="fit" id="fitMsg" hidden></p>
+
+              <div class="turn">
+                <div>
+                  <p class="t-label">Turnaround</p>
+                  <p class="t-mid" id="turnDays">5–7 working days</p>
+                </div>
+                <div>
+                  <p class="t-label">Ready by approx.</p>
+                  <p class="t-mid" id="turnDate">—</p>
+                </div>
+              </div>
+
+              <table class="lines" aria-label="Price breakdown">
+                <tbody id="lines"></tbody>
+                <tfoot>
+                  <tr class="sub"><th scope="row">Net</th><td id="net">—</td></tr>
+                  <tr class="sub"><th scope="row">VAT 19 %</th><td id="vat">—</td></tr>
+                  <tr class="total"><th scope="row">Total</th><td id="total">—</td></tr>
+                </tfoot>
+              </table>
+
+              <button class="btn btn-lacquer btn-block" type="button" id="openInquiry">Send this as an inquiry</button>
+              <p class="t-fine">Estimate only. Final price confirmed after we hear your master. Prices incl. lathe time, stylus wear and packing.</p>
+            </div>
+
+            <div class="inquiry" id="inquiry" hidden>
+              <form id="inqForm" novalidate>
+                <h3>Session inquiry</h3>
+                <div class="inq-row">
+                  <label>Name<input type="text" name="name" autocomplete="name" required></label>
+                  <label>Email<input type="email" name="email" autocomplete="email" required></label>
+                </div>
+                <div class="inq-row">
+                  <label>Artist / label<input type="text" name="artist"></label>
+                  <label>Master arrives as
+                    <select name="source">
+                      <option>24-bit / 96 kHz WAV</option>
+                      <option>½″ 15 IPS NAB tape</option>
+                      <option>Not decided yet</option>
+                    </select>
+                  </label>
+                </div>
+                <label>Anything we should know<textarea name="notes" rows="3" placeholder="Genre, reference records, pressing plant, deadline…"></textarea></label>
+                <p class="form-error" id="inqError" role="alert" hidden></p>
+                <div class="inq-actions">
+                  <button type="button" class="btn btn-ghost-dark" id="cancelInquiry">Back</button>
+                  <button type="submit" class="btn btn-lacquer">Submit inquiry</button>
+                </div>
+              </form>
+              <div class="confirm" id="inqConfirm" hidden tabindex="-1">
+                <p class="t-label">Inquiry received</p>
+                <p class="ref" id="inqRef">SR-…</p>
+                <p id="inqConfirmText">We'll reply within two working days with a cutting date.</p>
+                <button type="button" class="btn btn-ghost-dark" id="newInquiry">Start a new estimate</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ARCHIVE ============ -->
+    <section class="archive" id="archive" aria-labelledby="arc-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-num">03</p>
+          <div>
+            <h2 id="arc-title">Selected cuts</h2>
+            <p class="sec-intro">Recent records that left this room, with the notes from the cutting log. Open any release for its sides, specs and what the engineer did to make it fit.</p>
+          </div>
+        </header>
+
+        <div class="filters" role="group" aria-label="Filter releases">
+          <div class="filter-group" data-filter="genre">
+            <span class="filter-label">Genre</span>
+            <button type="button" class="chip is-on" data-value="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-value="Dub Techno" aria-pressed="false">Dub Techno</button>
+            <button type="button" class="chip" data-value="Contemporary Classical" aria-pressed="false">Contemporary Classical</button>
+            <button type="button" class="chip" data-value="Post-Punk" aria-pressed="false">Post-Punk</button>
+            <button type="button" class="chip" data-value="Ambient / Electroacoustic" aria-pressed="false">Ambient / Electroacoustic</button>
+            <button type="button" class="chip" data-value="Jazz" aria-pressed="false">Jazz</button>
+          </div>
+          <div class="filter-group" data-filter="format">
+            <span class="filter-label">Format</span>
+            <button type="button" class="chip is-on" data-value="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-value="7" aria-pressed="false">7″</button>
+            <button type="button" class="chip" data-value="10" aria-pressed="false">10″</button>
+            <button type="button" class="chip" data-value="12" aria-pressed="false">12″</button>
+          </div>
+        </div>
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+        <ul class="releases" id="releases"></ul>
+      </div>
+    </section>
+
+    <!-- ============ LISTENING ROOM ============ -->
+    <section class="listening" id="listening" aria-labelledby="lis-title">
+      <div class="wrap">
+        <header class="sec-head sec-head-dark">
+          <p class="sec-num">04</p>
+          <div>
+            <h2 id="lis-title">Hof 14 Nights</h2>
+            <p class="sec-intro">One album, start to finish, on the horn system in the old press hall. No talking during sides, phones in the cloakroom, tea between A and B. Twenty-four seats. €14, pay at the door.</p>
+          </div>
+        </header>
+
+        <ol class="nights" id="nights"></ol>
+
+        <div class="house-rules">
+          <h3>House rules</h3>
+          <ol>
+            <li>Doors close when the stylus drops. Latecomers wait for side B.</li>
+            <li>Phones go in the numbered pigeonholes at the door.</li>
+            <li>No talking during a side. The flip is a 15-minute interval.</li>
+            <li>Unclaimed seats are released to the door list at start time.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VISIT ============ -->
+    <section class="visit wrap" id="visit" aria-labelledby="visit-title">
+      <header class="sec-head">
+        <p class="sec-num">05</p>
+        <div>
+          <h2 id="visit-title">Etiquette, delivery &amp; directions</h2>
+        </div>
+      </header>
+
+      <div class="visit-grid">
+        <div class="visit-col">
+          <h3>Find the courtyard</h3>
+          <address>
+            Schnitt &amp; Raum<br>
+            Hof 14, Karl-Heine-Straße 87<br>
+            04229 Leipzig-Plagwitz
+          </address>
+          <p class="muted">Through the green gate, across the cobbles, second door on the left under the brass sign. Tram 14 to <i>Felsenkeller</i>, 4 minutes on foot. Bicycle racks in the courtyard; no car access.</p>
+          <div class="mini-map" aria-hidden="true">
+            <svg viewBox="0 0 300 180">
+              <rect width="300" height="180" fill="var(--paper-2)"/>
+              <path d="M-10 120 C 60 112, 140 126, 310 108" stroke="#9fb4b8" stroke-width="14" fill="none"/>
+              <text x="200" y="134" font-family="IBM Plex Mono" font-size="8" fill="#5e7377">Karl-Heine-Kanal</text>
+              <path d="M-10 70 L 310 62" stroke="var(--ink)" stroke-width="7" fill="none"/>
+              <text x="12" y="58" font-family="IBM Plex Mono" font-size="8" fill="var(--ink)">Karl-Heine-Straße</text>
+              <path d="M110 0 L 120 180" stroke="var(--ink)" stroke-width="3" fill="none" opacity=".5"/>
+              <rect x="150" y="74" width="46" height="26" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+              <rect x="166" y="80" width="14" height="14" fill="var(--lacquer)"/>
+              <text x="200" y="92" font-family="IBM Plex Mono" font-size="8" fill="var(--ink)">Hof 14</text>
+              <circle cx="232" cy="64" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+              <text x="240" y="54" font-family="IBM Plex Mono" font-size="8" fill="var(--ink)">Tram 14</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="visit-col">
+          <h3>Hours</h3>
+          <table class="hours">
+            <tbody>
+              <tr><th scope="row">Mon – Thu</th><td>Cutting sessions by appointment, 10:00 – 19:00</td></tr>
+              <tr><th scope="row">Fri</th><td>Drop-off &amp; collection 11:00 – 17:00</td></tr>
+              <tr><th scope="row">Sat</th><td>Hof 14 Nights, doors 19:30</td></tr>
+              <tr><th scope="row">Sun</th><td>Closed. The lathe rests.</td></tr>
+            </tbody>
+          </table>
+          <h3>In the studio</h3>
+          <ul class="etiquette">
+            <li>Attended sessions: two guests at the lathe, please.</li>
+            <li>No drinks on the cutting side of the room.</li>
+            <li>Don't touch the lacquer. Not even the edge.</li>
+            <li>Bring your reference record. We'll play it on the horns.</li>
+          </ul>
+        </div>
+
+        <div class="visit-col">
+          <h3>Master delivery</h3>
+          <dl class="deliver">
+            <div><dt>Digital</dt><dd>24-bit / 96 kHz WAV, interleaved stereo, one file per side, unlimited &amp; un-dithered, peaks ≤ −1 dBFS.</dd></div>
+            <div><dt>Tape</dt><dd>½″ 2-track, 15 IPS, NAB EQ, 320 nWb/m reference. Tails out, 1 kHz / 10 kHz / 100 Hz tones at head.</dd></div>
+            <div><dt>Paperwork</dt><dd>Track order, gaps, total side times and any ISRC codes in a PDF with the files.</dd></div>
+            <div><dt>Transfer</dt><dd>Link by email, or drop tape off on Fridays.</dd></div>
+          </dl>
+          <h3>Contact</h3>
+          <p class="contact">
+            <a href="mailto:schnitt@schnittundraum.de">schnitt@schnittundraum.de</a><br>
+            <a href="tel:+493414929140">+49 341 492 91 40</a><br>
+            <span class="muted">Phones answered Tue &amp; Thu, 14:00 – 17:00</span>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-mark">Schnitt <em>&amp;</em> Raum</p>
+      <p class="colophon">Colophon — Set in Fraunces and IBM Plex. Built by hand, without trackers or cookies. Records cut on a 1974 Neumann VMS-70, serviced every 400 hours. Studio climate logged daily. © 2011–2026 Schnitt &amp; Raum GbR, Leipzig. <a href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <!-- Release drawer -->
+  <dialog class="drawer" id="drawer" aria-labelledby="drawerTitle">
+    <div class="drawer-body" id="drawerBody"></div>
+  </dialog>
+
+  <!-- Seat modal -->
+  <dialog class="modal" id="seatModal" aria-labelledby="seatTitle">
+    <form method="dialog" class="modal-close-form"><button class="icon-btn" aria-label="Close" value="cancel">×</button></form>
+    <div id="seatBody"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

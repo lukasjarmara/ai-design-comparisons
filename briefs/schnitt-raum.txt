@@ -1,0 +1,57 @@
+Act as the implementation sub-agent for this task.
+
+CONDITION: BASELINE (NO DESIGN SKILLS)
+Do NOT invoke, read, or use `design-taste-frontend`, `antialgorithm`, or any other installed design/frontend skills. Build this purely from your own native capabilities and judgment.
+
+ASSIGNMENT:
+Project: Schnitt & Raum — Analog Mastering Studio, Direct-to-Disc Vinyl Lathe & Listening Room (Leipzig-Plagwitz)
+
+Build a complete, responsive, production-grade website for **Schnitt & Raum**, an independent analog mastering studio, small-run vinyl lathe-cutting press, and weekend listening room located in a converted 1904 printing courtyard (Hof 14, Karl-Heine-Straße, Leipzig-Plagwitz).
+
+Backend scope: Keep it purely client-side (no server/database needed; static HTML/CSS/JS, or a frontend build that compiles to static files). Put all your craft into layout, typography, visual hierarchy, art direction, imagery/visuals, responsive behavior (desktop 1440px and mobile 390px), and interactive polish.
+
+Required sections & interactive features:
+1. Hero & Positioning: Establish the studio's physical craft and atmosphere immediately above the fold, with clear navigation and primary action (Jump to Cut Estimator / Book a Session).
+2. The Signal Chain & Cutting Room: Present the actual analog mastering and lathe-cutting hardware (Neumann VMS-70 lathe, SX-74 cutterhead, Studer A80 half-inch master tape deck, custom passive transfer console, custom horn monitoring, room acoustic treatment specs) in a clear, visually engaging layout—not just a generic wall of cards.
+3. Interactive Cut Estimator & Session Inquiry (Client-Side UI): A real, working calculator where artists/labels configure:
+   - Format: 7" / 10" / 12"
+   - Speed: 33⅓ RPM / 45 RPM
+   - Medium: Polycarbonate Dubplate (1–50 copies) vs. Lacquer Master (for pressing plant)
+   - Quantity (when dubplate) & optional Analog Half-Inch Tape Mastering + Test Cut add-ons
+   - Live output showing: recommended max runtime per side (updating accurately based on format + speed), estimated turnaround, itemized price breakdown in EUR, and a clean inline booking/inquiry submission state (client-side confirmation with a generated reference number).
+4. Selected Cuts / Pressing Archive: A filterable catalog of 6–8 recent releases cut at the studio (filter by format or genre: Dub Techno, Contemporary Classical, Post-Punk, Ambient/Electroacoustic, Jazz). Clicking a release opens a detail view/drawer with catalog number, cutting engineer notes (groove pitch, high-frequency de-essing, lacquer temperature), side A/B tracklist, and specs.
+5. Listening Room — Hof 14 Nights: Upcoming weekend deep-listening sessions (full album playbacks on the studio's horn system, no phones, limited to 24 seats). Include 4 upcoming dates with album, host/selector, door/start time, remaining seats, and a working client-side seat reservation modal/panel that decrements available seats on confirmation.
+6. Studio Etiquette, Location & Colophon Footer: Address (Hof 14, Karl-Heine-Straße 87, 04229 Leipzig), visiting/drop-off hours, master delivery specs (24-bit/96kHz WAV or 1/2" 15 IPS NAB tape), and studio contact.
+
+Deliverable: Write ALL files inside `without-taste`. If you use a bundler (e.g. Vite), run the build so `dist/index.html` is ready to serve statically; otherwise make `index.html` directly servable. Do NOT read or modify anything inside `with-taste/`. When done, report the entry file path and a brief summary of your design choices.
+
+----------
+
+Act as the implementation sub-agent for this task.
+
+CONDITION: WITH DESIGN-TASTE SKILL
+You MUST read and strictly follow the installed `design-taste-frontend` skill at `~/skills/design-taste-frontend/SKILL.md` (and any references/scripts it directs you to use, including its browser checker and finish gate).
+Note: Chromium is available at Chromium — export `CHROME_PATH` when running any browser check scripts from the skill.
+Do NOT use `antialgorithm` or other unrelated skills; use `design-taste-frontend` only.
+
+ASSIGNMENT:
+Project: Schnitt & Raum — Analog Mastering Studio, Direct-to-Disc Vinyl Lathe & Listening Room (Leipzig-Plagwitz)
+
+Build a complete, responsive, production-grade website for **Schnitt & Raum**, an independent analog mastering studio, small-run vinyl lathe-cutting press, and weekend listening room located in a converted 1904 printing courtyard (Hof 14, Karl-Heine-Straße, Leipzig-Plagwitz).
+
+Backend scope: Keep it purely client-side (no server/database needed; static HTML/CSS/JS, or a frontend build that compiles to static files). Put all your craft into layout, typography, visual hierarchy, art direction, imagery/visuals, responsive behavior (desktop 1440px and mobile 390px), and interactive polish.
+
+Required sections & interactive features:
+1. Hero & Positioning: Establish the studio's physical craft and atmosphere immediately above the fold, with clear navigation and primary action (Jump to Cut Estimator / Book a Session).
+2. The Signal Chain & Cutting Room: Present the actual analog mastering and lathe-cutting hardware (Neumann VMS-70 lathe, SX-74 cutterhead, Studer A80 half-inch master tape deck, custom passive transfer console, custom horn monitoring, room acoustic treatment specs) in a clear, visually engaging layout—not just a generic wall of cards.
+3. Interactive Cut Estimator & Session Inquiry (Client-Side UI): A real, working calculator where artists/labels configure:
+   - Format: 7" / 10" / 12"
+   - Speed: 33⅓ RPM / 45 RPM
+   - Medium: Polycarbonate Dubplate (1–50 copies) vs. Lacquer Master (for pressing plant)
+   - Quantity (when dubplate) & optional Analog Half-Inch Tape Mastering + Test Cut add-ons
+   - Live output showing: recommended max runtime per side (updating accurately based on format + speed), estimated turnaround, itemized price breakdown in EUR, and a clean inline booking/inquiry submission state (client-side confirmation with a generated reference number).
+4. Selected Cuts / Pressing Archive: A filterable catalog of 6–8 recent releases cut at the studio (filter by format or genre: Dub Techno, Contemporary Classical, Post-Punk, Ambient/Electroacoustic, Jazz). Clicking a release opens a detail view/drawer with catalog number, cutting engineer notes (groove pitch, high-frequency de-essing, lacquer temperature), side A/B tracklist, and specs.
+5. Listening Room — Hof 14 Nights: Upcoming weekend deep-listening sessions (full album playbacks on the studio's horn system, no phones, limited to 24 seats). Include 4 upcoming dates with album, host/selector, door/start time, remaining seats, and a working client-side seat reservation modal/panel that decrements available seats on confirmation.
+6. Studio Etiquette, Location & Colophon Footer: Address (Hof 14, Karl-Heine-Straße 87, 04229 Leipzig), visiting/drop-off hours, master delivery specs (24-bit/96kHz WAV or 1/2" 15 IPS NAB tape), and studio contact.
+
+Deliverable: Write ALL files inside `with-taste`. If you use a bundler (e.g. Vite), run the build so `dist/index.html` is ready to serve statically; otherwise make `index.html` directly servable. Do NOT read or modify anything inside `without-taste/`. When done, report the entry file path and a brief summary of your design choices and checker results.

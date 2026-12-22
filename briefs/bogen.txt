@@ -1,0 +1,53 @@
+# Bogen — Risograph Print Studio & Live Overprint Workbench
+
+## Product
+**Bogen** is an independent Risograph print studio and interactive 2- to 3-drum overprint workbench. Visitors compose, misregister, inspect, and pull test proofs of multi-layer risograph posters directly in the browser, export print-ready PNGs, and price a small-batch print edition.
+
+## Creative Direction & Text Discipline
+- **Visual Freedom**: Studio atmosphere, color palette, typography, and workbench layout are completely open — aim for extraordinary visual craft, tactile print-shop controls, and genuine procedural poster artwork.
+- **Strict Text Discipline**: Justify every piece of text. Keep only copy that does a real job for the maker/visitor. Zero filler eyebrows, kickers, decorative subtitles, "Section 01" markers, or "demo only" disclaimers.
+
+## Core Interactive Capabilities
+
+### 1. Live Multi-Layer Overprint Canvas (Poster Press)
+- Renders an art-directed A3-proportion poster live using real multiply / overprint ink compositing (`<canvas>`), authentic paper fiber grain, halftone screen/stipple texture, and toggleable crop marks + registration crosshairs + ink density patches.
+- **4 Distinct Built-in Poster Editions**, each constructed procedurally from **3 genuine separable ink plates** (Drum 1, Drum 2, optional Drum 3) with real artistic craft:
+  1. **Alpenflora** — Botanical alpine specimen poster (layered thistle/fern/edelweiss silhouettes, grid plate, specimen typography)
+  2. **Linie 19** — Constructivist municipal tramway / transit poster (bold geometric tracks, station rings, diagonal numerals)
+  3. **Finsternis** — Astronomical lunar-eclipse & orbital phase chart (eclipse arcs, stippled celestial rings, ephemeris marks)
+  4. **Klangabend** — Mid-century jazz & tape-concert poster (syncopated acoustic waves, brass/percussion forms, bold display typography)
+- **Editable Poster Type**: Live inputs for the poster's main headline and small secondary line (venue/date/edition text) that update the ink plates immediately.
+
+### 2. Risograph Soy-Ink Drum Rack & Paper Stocks
+- **8 Authentic Risograph Soy Inks** selectable independently per drum (Drum 1, Drum 2, Drum 3, with Drum 3 toggleable on/off for 2-ink vs 3-ink editions):
+  - Fluorescent Orange (`#FF6C2F`), Federal Blue (`#2E5B9A`), Sunflower (`#FFB511`), Mint (`#58B89A`), Crimson (`#D63638`), Cornflower (`#5E8CEB`), Hunter Green (`#2F6D51`), Charcoal (`#232528`).
+- Per-drum **Ink Density** slider (`40%–100%`) and individual drum **Visibility / Mute** toggle.
+- **4 Paper Stocks** affecting sheet tint, surface fiber grain, and ink absorption feel:
+  - Natural Cotton 240g (`#F4EFE4`), Recycled Newsprint 80g (`#E5E1D5`), Pale Sage 170g (`#DDE5DC`), Warm Blush 210g (`#F1DFD6`).
+
+### 3. Tactile Misregistration & Print Texture Controls
+- Per-drum **X / Y registration offset** (`-4.0 mm` to `+4.0 mm`) controlled via a direct-manipulation **2D Registration Pad** (draggable with pointer AND keyboard arrow keys) plus a **Reset registration** action.
+- **Print Texture Controls**: Halftone grain / dot density (`0–100%`), paper fiber strength, and toggle for **Crop & Registration Marks**.
+
+### 4. Inspection Modes
+- **Composite**: Full overprinted sheet on selected paper stock (default).
+- **Split Plates**: Displays Drum 1, Drum 2, (and Drum 3 when active) side-by-side as separated stencil masters so users see how the overprint is built.
+- **Loupe / 3× Inspect**: Toggleable magnifying lens over the poster canvas to inspect halftone dots and ink misregistration up close.
+
+### 5. Pull Proof, Drying Rack & PNG Export
+- **Pull Proof**: Triggers a crisp print-pass animation/feedback with subtle mechanical feed variance (`±0.4 mm` micro-jitter), renders a proof snapshot into a **Drying Rack** gallery (up to 8 proofs; clicking any proof reloads its exact edition, headline, inks, paper, and offsets; individually removable).
+- **Export PNG**: Exports and downloads the current rendered poster canvas as a crisp `.png` file.
+
+### 6. Compact Edition Quote Estimator
+- Cleanly integrated (collapsible drawer/panel or compact tab/strip so the press stays dominant): choose run size (`25`, `50`, `100`, `250`, `500` sheets), reads active ink drums (2 vs 3 drums) and paper stock, calculates per-sheet & total EUR price plus press turnaround days, and generates a clean **Print Spec Sheet** summary.
+
+## Technical & Quality Requirements
+- Single self-contained `index.html` (all CSS in `<style>`, all JS in `<script>`, zero build steps, zero external image URLs; Google Fonts optional with strong fallback font stack).
+- Renders a rich poster immediately on load, zero console errors, keyboard accessible (`:focus-visible`, `aria-*`, `prefers-reduced-motion`), and responsive with zero horizontal overflow at `1440×900` desktop and `390×844` mobile.
+
+
+----------
+
+Act as the design sub-agent for this task.
+
+Independently design and implement BOGEN_PLAN.md in bogen-opus/index.html. Use frontend-design and impeccable, no antialgorithm. Prioritize exceptional original poster art and delightful UX. Do not look at other entries. Work only inside your folder. Use playwright skill to verify interactions and save default desktop.png (1440x900), mobile.png (390x844) and split.png (1440x900 split plates) there. Report checks and limitations.
