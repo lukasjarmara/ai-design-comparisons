@@ -9,10 +9,10 @@ const BRIEFS = [
     rounds: [
       { name: 'Race viewer', date: '23 Dec 2026', setup: 'Medium effort',
         open: ['viewer-opus56', 'viewer-astra63'],
-        result: 'Opus was clearly best. Astra had a decent design but poor camera work, and Neon’s was a mess. Opus then improved its viewer over several rounds of feedback, and that version shows a later race.',
+        result: 'Of the three first versions, Opus was clearly best. Astra had a decent design but poor camera work, and Neon’s was a mess. Opus then improved its viewer over several rounds of feedback, and that version shows a later race.',
         variants: [
-          { id: 'viewer-final', model: 'Claude Opus 5.6', tag: 'After feedback' },
-          { id: 'viewer-opus56', model: 'Claude Opus 5.6', tag: 'First version', time: 36.9, cost: '$6.29', pick: true },
+          { id: 'viewer-final', model: 'Claude Opus 5.6', tag: 'After feedback', pick: true },
+          { id: 'viewer-opus56', model: 'Claude Opus 5.6', tag: 'First version', time: 36.9, cost: '$6.29' },
           { id: 'viewer-astra63', model: 'GPT-6.3 Astra', time: 7.9, cost: '$1.95' },
           { id: 'viewer-neon4', model: 'Gemini 4 Neon', time: 12.1, cost: '$2.13' },
         ] },
