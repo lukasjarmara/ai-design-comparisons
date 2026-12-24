@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spa-Francorchamps • Race viewer</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<div id="sky"></div><canvas id="world"></canvas><canvas id="overlay"></canvas>
+<header><div class="panel" id="race"><div><b>SPA</b> <span id="flag"></span></div><strong id="remaining"></strong><small id="lap"></small></div>
+<nav class="panel"></nav>
+<div class="panel" id="weather"></div></header>
+<select hidden id="spot" aria-label="Trackside location"></select>
+<section id="order" class="panel"></section>
+<button id="toggle" class="panel">Order</button>
+<aside id="focus" class="panel"></aside>
+<div id="event"></div>
+<footer class="panel"><button id="play" aria-label="Play or pause"></button><span id="elapsed"></span><input id="seek" aria-label="Race time" type="range" min="0" step=".1"><span id="duration"></span><select id="rate" aria-label="Playback speed"></select><button id="info" aria-label="Credits">ⓘ</button></footer>
+<div id="credit" class="panel" hidden></div>
+<script src="../shared/viewer/race.js"></script><script src="../shared/viewer/feed.js"></script><script src="../shared/viewer/ground.js"></script><script src="../shared/viewer/three.js"></script><script src="scene.js"></script><script src="viewer.js"></script>
+</body></html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Spa-Francorchamps Race Viewer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <div id="hud">
+    <div id="top-bar">
+      <div id="race-status" class="panel">
+        <span id="flag-pill" class="flag-pill"><span class="flag-dot"></span><span id="flag-text">GREEN</span></span>
+        <div class="clock-group tnum">
+          <span id="race-time">00:00:00</span>
+          <span class="clock-sep">/</span>
+          <span id="race-dur" class="clock-dim">01:00:00</span>
+        </div>
+        <div class="divider-v"></div>
+        <div class="clock-group tnum">
+          <span id="tod-clock">19:00</span>
+        </div>
+        <div class="divider-v hide-sm"></div>
+        <div class="weather-group tnum">
+          <span id="weather-temp" class="weather-temp">18°C</span>
+          <div class="sector-wet" title="Track wetness by sector">
+            <div class="sw-item"><div class="sw-bar"><div id="sw-0" class="sw-fill"></div></div><span class="sw-lbl">S1</span></div>
+            <div class="sw-item"><div class="sw-bar"><div id="sw-1" class="sw-fill"></div></div><span class="sw-lbl">S2</span></div>
+            <div class="sw-item"><div class="sw-bar"><div id="sw-2" class="sw-fill"></div></div><span class="sw-lbl">S3</span></div>
+          </div>
+          <span id="rain-badge" class="rain-badge"></span>
+        </div>
+      </div>
+
+      <div id="top-right">
+        <div id="cam-indicator" class="panel">
+          <span class="live-dot"></span>
+          <span id="cam-indicator-text">TV</span>
+        </div>
+        <div id="event-toasts"></div>
+      </div>
+    </div>
+
+    <div id="mid-area">
+      <div id="tower-wrap" class="panel">
+        <div id="tower-header">
+          <div class="class-tabs">
+            <button class="tab-btn active" data-filter="all">ALL</button>
+            <button class="tab-btn" data-filter="hypercar">HYP</button>
+            <button class="tab-btn" data-filter="gt3">GT3</button>
+          </div>
+          <button id="tower-toggle-btn" class="icon-btn" title="Toggle running order">‹</button>
+        </div>
+        <div id="tower-list" class="tnum"></div>
+      </div>
+    </div>
+
+    <div id="bottom-wrap">
+      <div id="car-card" class="panel">
+        <div class="cc-id">
+          <div id="cc-swatch" class="cc-swatch"></div>
+          <div class="cc-main">
+            <div class="cc-title">
+              <span id="cc-num" class="tnum">#7</span>
+              <span id="cc-name">Slipstreamer</span>
+              <span id="cc-cls" class="cc-badge hyp">HYP P1</span>
+              <span id="cc-team" class="cc-team"></span>
+            </div>
+            <div id="cc-sub" class="cc-sub tnum">Lap 1 · LEAD</div>
+          </div>
+        </div>
+        <div class="cc-metrics tnum">
+          <div class="cc-speed-box">
+            <div id="cc-speed" class="cc-speed">0</div>
+            <div class="cc-pedal-bar"><div id="cc-pedal" class="cc-pedal-fill"></div></div>
+          </div>
+          <div class="cc-stat">
+            <span id="cc-tyre" class="cc-stat-val">S · 0L</span>
+            <span id="cc-tyre-sub" class="cc-stat-lbl">0% wear</span>
+          </div>
+          <div class="cc-stat hide-sm">
+            <span id="cc-fuel" class="cc-stat-val">110L</span>
+            <span id="cc-fuel-sub" class="cc-stat-lbl">Fuel</span>
+          </div>
+          <div class="cc-stat hide-sm">
+            <span id="cc-stops" class="cc-stat-val">0</span>
+            <span id="cc-stops-sub" class="cc-stat-lbl">Stops</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="control-bar" class="panel">
+        <div id="cam-group" class="ctrl-group">
+          <button class="btn active" data-cam="tv">TV</button>
+          <button class="btn" data-cam="follow">Follow</button>
+          <button class="btn" data-cam="heli">Heli</button>
+          <button class="btn" data-cam="static">Static</button>
+          <button class="btn" data-cam="circuit">Circuit</button>
+        </div>
+
+        <select id="static-spot" aria-label="Trackside camera spot"></select>
+
+        <div id="playback-group" class="ctrl-group">
+          <button id="play-btn" class="btn btn-play" title="Play / Pause (Space)">▶</button>
+          <button id="mobile-speed-btn" class="btn btn-speed tnum" title="Playback speed">1x</button>
+          <button id="mobile-order-btn" class="btn" title="Running order">Order</button>
+        </div>
+
+        <div id="speed-group" class="ctrl-group tnum">
+          <button class="btn btn-speed active" data-speed="1">1x</button>
+          <button class="btn btn-speed" data-speed="2">2x</button>
+          <button class="btn btn-speed" data-speed="5">5x</button>
+          <button class="btn btn-speed" data-speed="10">10x</button>
+          <button class="btn btn-speed" data-speed="30">30x</button>
+          <button class="btn btn-speed" data-speed="60">60x</button>
+        </div>
+
+        <div id="scrubber-wrap">
+          <div id="scrubber-track" role="slider" aria-label="Race timeline">
+            <div id="scrubber-bg">
+              <div id="scrubber-marks"></div>
+              <div id="scrubber-fill"></div>
+            </div>
+            <div id="scrubber-thumb"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="credit-line"></div>
+    </div>
+  </div>
+
+  <script src="../shared/viewer/race.js"></script>
+  <script src="../shared/viewer/feed.js"></script>
+  <script src="../shared/viewer/ground.js"></script>
+  <script src="../shared/viewer/three.js"></script>
+  <script src="world.js"></script>
+  <script src="cars.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

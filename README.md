@@ -6,6 +6,7 @@ The same design briefs given to different AI models, and to the same model with 
 
 | Brief | Designs | Models |
 | --- | --- | --- |
+| [Pitwall](briefs/pitwall.txt), race viewer and pit wall screen for [a race simulator](https://github.com/lukasjarmara/pitwall) | 7 | Opus 5.6, GPT-6.3 Astra, Gemini 4 Neon |
 | [Nachtlinie](briefs/nachtlinie.txt), night train booking | 10 | Opus 5.6, Sonnet 5.6, Opus 5.5, GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, Gemini 4 Neon |
 | [FOX.CZ](briefs/fox.txt), product shop redesign | 17 | Opus 5.6, Sonnet 5.6, Opus 5.5, GPT-6.3 Astra, Gemini 4 Neon, Gemini Helium |
 | [Afterlight](briefs/afterlight.txt), film festival planner | 4 | Opus 5.5, GPT-6.3 Astra, Gemini 4 Neon, Gemini Helium |
@@ -32,4 +33,5 @@ There is no build step. Preview with `python3 -m http.server`.
 
 - FOX.CZ is a real shop. The redesigns are unofficial concepts that use its photos and logo. Their buy buttons lead to fox.cz instead of a checkout, and the pages are hidden from search engines.
 - Photos in the Schnitt & Raum taste version are from Wikimedia Commons, credited in [its credits page](sites/schnitt-raum/taste/credits.html).
+- The Pitwall pages show Spa-Francorchamps with a photo and ground heights by Service public de Wallonie (CC BY 4.0) and the route from © OpenStreetMap contributors (ODbL 1.0). The race viewers use Three.js (MIT).
 - The viewer uses Familjen Grotesk under the [SIL Open Font License](viewer/familjen-grotesk-LICENSE.txt).

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Spa Pit Wall</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app" data-flag="green" data-mobile-tab="track">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-race">
+        <div id="flag-pill" class="flag-pill" data-flag="green">
+          <span class="flag-dot"></span>
+          <span id="flag-text">GREEN</span>
+        </div>
+        <div class="clock-group">
+          <span id="race-elapsed" class="mono clock-main">00:00</span>
+          <span class="clock-sep">/</span>
+          <span id="race-left" class="mono clock-sub">-60:00</span>
+          <span id="spa-hour" class="mono clock-tod" title="Local time at Spa">19:00</span>
+        </div>
+        <div class="topbar-weather-mini" id="topbar-weather">
+          <span id="top-temps" class="mono">AIR --° TRK --°</span>
+          <span class="wet-mini" title="Standing water S1 / S2 / S3">
+            <span class="wet-mini-bar"><i id="top-wet-0"></i></span>
+            <span class="wet-mini-bar"><i id="top-wet-1"></i></span>
+            <span class="wet-mini-bar"><i id="top-wet-2"></i></span>
+          </span>
+          <span id="top-rain-txt" class="mono top-rain-txt">DRY</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <button id="btn-play" class="btn-play" type="button" aria-label="Play or pause">
+          <svg id="icon-play" viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M4 2.5v11l9.5-5.5z"/></svg>
+          <svg id="icon-pause" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" hidden><path d="M3.5 2.5h3v11h-3zm6 0h3v11h-3z"/></svg>
+        </button>
+
+        <div class="speed-group" role="group" aria-label="Playback speed">
+          <button class="spd-btn active" data-speed="1" type="button">1×</button>
+          <button class="spd-btn" data-speed="5" type="button">5×</button>
+          <button class="spd-btn" data-speed="15" type="button">15×</button>
+          <button class="spd-btn" data-speed="30" type="button">30×</button>
+          <button class="spd-btn" data-speed="60" type="button">60×</button>
+        </div>
+
+        <div class="scrubber-wrap">
+          <input id="scrubber" class="scrubber" type="range" min="0" max="3600" step="1" value="0" aria-label="Race timeline">
+          <div id="scrubber-markers" class="scrubber-markers" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Mobile focused car quick switcher -->
+      <div class="mobile-car-bar">
+        <button id="mob-prev-car" class="mob-step-btn" type="button" aria-label="Previous car">‹</button>
+        <button id="mob-car-picker-btn" class="mob-car-btn" type="button">
+          <span id="mob-car-cls" class="cls-dot"></span>
+          <span id="mob-car-pos" class="mono">P1</span>
+          <span id="mob-car-num" class="mono">#7</span>
+          <span id="mob-car-name">Slipstreamer</span>
+          <span id="mob-car-tyre" class="tyre-pill tyre-soft">S0</span>
+          <span id="mob-car-fuel" class="mono mob-car-fuel">--L</span>
+        </button>
+        <button id="mob-next-car" class="mob-step-btn" type="button" aria-label="Next car">›</button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+      <!-- LEFT: TIMING TOWER -->
+      <section class="panel panel-timing" data-pane="timing">
+        <div class="panel-head">
+          <div class="seg-tabs" id="class-filter" role="tablist">
+            <button class="seg-btn active" data-filter="all" type="button">ALL <span class="mono">16</span></button>
+            <button class="seg-btn" data-filter="hypercar" type="button">HYP <span class="mono">6</span></button>
+            <button class="seg-btn" data-filter="gt3" type="button">GT3 <span class="mono">10</span></button>
+          </div>
+          <button id="gap-mode-btn" class="micro-btn mono" type="button" title="Toggle gap to class leader vs car ahead">GAP: LDR</button>
+        </div>
+        <div class="timing-cols mono">
+          <span>POS</span>
+          <span>CAR</span>
+          <span class="r">GAP</span>
+          <span class="c">TYR</span>
+          <span class="r">PIT</span>
+        </div>
+        <div id="timing-list" class="timing-list" role="listbox" aria-label="Race standings"></div>
+      </section>
+
+      <!-- CENTER: TRACK + WEATHER + FEED -->
+      <section class="center-col">
+        <div class="panel panel-track" data-pane="track">
+          <div class="track-stage">
+            <canvas id="track-canvas"></canvas>
+            <div class="track-overlay-tl">
+              <span id="track-corner-now" class="track-chip mono">--</span>
+              <span id="track-flag-banner" class="track-flag-banner" hidden>SAFETY CAR · CHEAP PIT WINDOW</span>
+            </div>
+            <div class="track-legend">
+              <span class="leg-item"><i class="leg-hyp"></i>HYP</span>
+              <span class="leg-item"><i class="leg-gt3"></i>GT3</span>
+              <span class="leg-item"><i class="leg-wet"></i>WET</span>
+            </div>
+            <div id="track-credit" class="track-credit"></div>
+          </div>
+
+          <!-- Mobile inline strategist call + quick weather under track -->
+          <div class="mobile-track-strip">
+            <div class="mob-say-row">
+              <span class="say-tag">RADIO</span>
+              <span id="mob-say-text" class="mob-say-text">--</span>
+            </div>
+            <div class="mob-decision-row mono">
+              <span id="mob-dec-stop">EST. --</span>
+              <span id="mob-dec-wet">DRY</span>
+              <span id="mob-dec-fc">RAIN --%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-row">
+          <!-- WEATHER & FORECAST -->
+          <div class="panel panel-weather" data-pane="weather">
+            <div class="panel-head">
+              <span class="panel-title">SPA WEATHER</span>
+              <span id="wx-temps" class="mono panel-meta">AIR --° · TRK --°</span>
+            </div>
+            <div class="wx-sectors">
+              <div class="wx-sec" data-sec="0">
+                <div class="wx-sec-top"><span class="mono">S1</span><span id="wx-rain-0" class="mono">0.0 mm/h</span></div>
+                <div class="wx-bar"><div id="wx-wet-bar-0" class="wx-bar-fill"></div></div>
+                <div class="wx-sec-bot"><span class="wx-sec-name">Source–Combes</span><span id="wx-wet-0" class="mono">0%</span></div>
+              </div>
+              <div class="wx-sec" data-sec="1">
+                <div class="wx-sec-top"><span class="mono">S2</span><span id="wx-rain-1" class="mono">0.0 mm/h</span></div>
+                <div class="wx-bar"><div id="wx-wet-bar-1" class="wx-bar-fill"></div></div>
+                <div class="wx-sec-bot"><span class="wx-sec-name">Bruxelles–Frère</span><span id="wx-wet-1" class="mono">0%</span></div>
+              </div>
+              <div class="wx-sec" data-sec="2">
+                <div class="wx-sec-top"><span class="mono">S3</span><span id="wx-rain-2" class="mono">0.0 mm/h</span></div>
+                <div class="wx-bar"><div id="wx-wet-bar-2" class="wx-bar-fill"></div></div>
+                <div class="wx-sec-bot"><span class="wx-sec-name">Blanch.–Finish</span><span id="wx-wet-2" class="mono">0%</span></div>
+              </div>
+            </div>
+            <div class="fc-wrap">
+              <div class="fc-head">
+                <span>FORECAST</span>
+                <span id="fc-summary" class="mono fc-summary">--</span>
+              </div>
+              <div id="fc-bars" class="fc-bars"></div>
+            </div>
+          </div>
+
+          <!-- RACE & STRATEGIST LOG -->
+          <div class="panel panel-feed" data-pane="weather">
+            <div class="panel-head">
+              <span class="panel-title">RACE FEED</span>
+              <div class="seg-tabs" id="feed-filter">
+                <button class="seg-btn active" data-feed="focus" type="button">CAR</button>
+                <button class="seg-btn" data-feed="race" type="button">INCIDENTS</button>
+                <button class="seg-btn" data-feed="all" type="button">ALL</button>
+              </div>
+            </div>
+            <div id="event-list" class="event-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: FOCUSED CAR PIT WALL -->
+      <section class="panel panel-car" data-pane="car">
+        <!-- Car identity & live speed -->
+        <div class="car-head">
+          <div class="car-id-block">
+            <div class="car-badges">
+              <span id="car-cls-badge" class="cls-badge cls-hypercar">HYP</span>
+              <span id="car-cpos" class="mono car-cpos">P1</span>
+              <span id="car-opos" class="mono car-opos">O1</span>
+              <span id="car-status" class="status-pill">RACING</span>
+            </div>
+            <div class="car-name-row">
+              <span id="car-num" class="mono car-num">#7</span>
+              <span id="car-name" class="car-name">Slipstreamer</span>
+              <span id="car-code" class="mono car-code">SLI</span>
+            </div>
+          </div>
+          <div class="car-speed-block">
+            <div class="speed-val mono"><span id="car-speed">0</span><small>km/h</small></div>
+            <div class="pedal-row">
+              <span id="car-pedal" class="pedal-pill" data-pedal="coast">COAST</span>
+              <span id="car-lap" class="mono car-lap">L1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strategist live radio / why -->
+        <div class="radio-box">
+          <div class="radio-top">
+            <span class="radio-tag">STRATEGIST</span>
+            <span id="car-said-at" class="mono radio-age">--</span>
+          </div>
+          <div id="car-says" class="radio-text">--</div>
+        </div>
+
+        <!-- Decision & Rival Context -->
+        <div class="decision-card">
+          <div class="dec-grid">
+            <div class="dec-cell">
+              <span class="k">FUEL</span>
+              <span id="dec-fuel" class="v mono">-- L</span>
+              <span id="dec-fuel-sub" class="s mono">-- laps</span>
+            </div>
+            <div class="dec-cell">
+              <span class="k">EST. STOP</span>
+              <span id="dec-stop" class="v mono">--</span>
+              <span id="dec-stop-sub" class="s mono">--</span>
+            </div>
+            <div class="dec-cell">
+              <span class="k">EST. REJOIN</span>
+              <span id="dec-rejoin" class="v mono">--</span>
+              <span id="dec-rejoin-sub" class="s mono">--</span>
+            </div>
+          </div>
+          <div id="dec-alert" class="dec-alert" hidden></div>
+          <div class="rivals-row mono">
+            <div class="rival-item" id="rival-ahead">
+              <span class="rival-dir">▲</span>
+              <span id="rival-ahead-txt">--</span>
+            </div>
+            <div class="rival-item" id="rival-behind">
+              <span class="rival-dir">▼</span>
+              <span id="rival-behind-txt">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tyres (4-corner) -->
+        <div class="sub-block">
+          <div class="sub-head">
+            <span class="sub-title">TYRES</span>
+            <span class="mono sub-meta">
+              <span id="tyre-badge" class="tyre-pill tyre-soft">SOFT</span>
+              <span id="tyre-laps">0 LAPS</span>
+              <span id="tyre-target" class="muted">OPT 84°</span>
+            </span>
+          </div>
+          <div class="tyre-grid">
+            <div class="tyre-cell" id="tyre-0">
+              <div class="tyre-top"><span class="mono">FL</span><span class="mono t-temp" id="t-temp-0">--°</span></div>
+              <div class="tyre-bar"><div class="tyre-fill" id="t-wear-bar-0"></div><i class="cliff-mark" title="72% grip cliff"></i></div>
+              <div class="tyre-bot mono"><span id="t-wear-0">0%</span></div>
+            </div>
+            <div class="tyre-cell" id="tyre-1">
+              <div class="tyre-top"><span class="mono">FR</span><span class="mono t-temp" id="t-temp-1">--°</span></div>
+              <div class="tyre-bar"><div class="tyre-fill" id="t-wear-bar-1"></div><i class="cliff-mark" title="72% grip cliff"></i></div>
+              <div class="tyre-bot mono"><span id="t-wear-1">0%</span></div>
+            </div>
+            <div class="tyre-cell" id="tyre-2">
+              <div class="tyre-top"><span class="mono">RL</span><span class="mono t-temp" id="t-temp-2">--°</span></div>
+              <div class="tyre-bar"><div class="tyre-fill" id="t-wear-bar-2"></div><i class="cliff-mark" title="72% grip cliff"></i></div>
+              <div class="tyre-bot mono"><span id="t-wear-2">0%</span></div>
+            </div>
+            <div class="tyre-cell" id="tyre-3">
+              <div class="tyre-top"><span class="mono">RR</span><span class="mono t-temp" id="t-temp-3">--°</span></div>
+              <div class="tyre-bar"><div class="tyre-fill" id="t-wear-bar-3"></div><i class="cliff-mark" title="72% grip cliff"></i></div>
+              <div class="tyre-bot mono"><span id="t-wear-3">0%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mechanical Vitals -->
+        <div class="sub-block">
+          <div class="vitals-grid mono">
+            <div class="vital-cell">
+              <span class="k">ENGINE</span>
+              <span id="v-eng-temp" class="v">--°</span>
+              <span id="v-eng-hp" class="s">HP --%</span>
+            </div>
+            <div class="vital-cell">
+              <span class="k">BRAKES F/R</span>
+              <span id="v-brk-temp" class="v">--/--°</span>
+              <span id="v-brk-pads" class="s">PADS --%</span>
+            </div>
+            <div class="vital-cell">
+              <span class="k">DAMAGE</span>
+              <span id="v-dmg" class="v">0%</span>
+              <span id="v-floor" class="s">FLR 0%</span>
+            </div>
+            <div class="vital-cell">
+              <span class="k">PENALTY</span>
+              <span id="v-pen" class="v">0s</span>
+              <span id="v-warn" class="s">WARN 0/4</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strategy Script Controls -->
+        <div class="sub-block">
+          <div class="sub-head">
+            <span class="sub-title">SCRIPT DEMANDS</span>
+            <span id="ctl-lift" class="mono sub-meta">LIFT 0m</span>
+          </div>
+          <div class="ctl-grid" id="ctl-grid">
+            <div class="ctl-row"><span>ENG</span><div class="ctl-bar"><i id="ctl-engine"></i></div><span class="mono" id="ctl-v-engine">0</span></div>
+            <div class="ctl-row"><span>ATK</span><div class="ctl-bar"><i id="ctl-attack"></i></div><span class="mono" id="ctl-v-attack">0</span></div>
+            <div class="ctl-row"><span>DEF</span><div class="ctl-bar"><i id="ctl-defend"></i></div><span class="mono" id="ctl-v-defend">0</span></div>
+            <div class="ctl-row"><span>CRN</span><div class="ctl-bar"><i id="ctl-corner"></i></div><span class="mono" id="ctl-v-corner">0</span></div>
+            <div class="ctl-row"><span>EXT</span><div class="ctl-bar"><i id="ctl-exit"></i></div><span class="mono" id="ctl-v-exit">0</span></div>
+            <div class="ctl-row"><span>BRK</span><div class="ctl-bar"><i id="ctl-brake"></i></div><span class="mono" id="ctl-v-brake">0</span></div>
+            <div class="ctl-row"><span>LIM</span><div class="ctl-bar"><i id="ctl-limits"></i></div><span class="mono" id="ctl-v-limits">0</span></div>
+          </div>
+        </div>
+
+        <!-- Lap Pace & History -->
+        <div class="sub-block sub-laps">
+          <div class="sub-head">
+            <span class="sub-title">PACE</span>
+            <span class="mono sub-meta">
+              LAST <strong id="lap-last">--:--.--</strong> · BEST <strong id="lap-best">--:--.--</strong>
+            </span>
+          </div>
+          <canvas id="lap-chart" height="58"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <!-- MOBILE BOTTOM NAV -->
+    <nav class="mobile-nav" aria-label="Views">
+      <button class="mnav-btn active" data-tab="track" type="button">Track</button>
+      <button class="mnav-btn" data-tab="car" type="button">Car</button>
+      <button class="mnav-btn" data-tab="timing" type="button">Timing</button>
+      <button class="mnav-btn" data-tab="weather" type="button">Weather &amp; Log</button>
+    </nav>
+  </div>
+
+  <script src="../shared/screen/race.js"></script>
+  <script src="../shared/screen/feed.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

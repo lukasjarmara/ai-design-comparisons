@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17342f">
+<title>Pit wall, 60 minutes at Spa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-tab="decide">
+<h1 class="sr">Pit wall, 60 minutes at Spa</h1>
+
+<header id="top">
+  <div id="clock"><b id="left">60:00</b><span id="leftWord">to go</span></div>
+  <div id="flag" role="status"></div>
+  <div id="sky"></div>
+  <div id="controls">
+    <button id="play" type="button">Play</button>
+    <div id="speeds" role="group" aria-label="Speed"></div>
+  </div>
+  <input id="scrub" type="range" min="0" step="1" aria-label="Jump to a moment">
+</header>
+
+<main>
+  <section id="map" aria-label="Track">
+    <canvas id="mapc"></canvas>
+    <div id="views" role="group" aria-label="View">
+      <button type="button" data-view="track" aria-pressed="true">Whole track</button>
+      <button type="button" data-view="car" aria-pressed="false">Follow car</button>
+    </div>
+    <div id="water"></div>
+  </section>
+
+  <section id="me" aria-label="Your car">
+    <div id="who">
+      <span id="plate"></span>
+      <span id="pick"><select id="car" aria-label="Your car"></select></span>
+      <span id="pos"></span>
+    </div>
+    <div id="gaps"></div>
+  </section>
+
+  <nav id="tabs" role="tablist" aria-label="Panels">
+    <button role="tab" type="button" data-tab="decide">Decision</button>
+    <button role="tab" type="button" data-tab="plan">Race plan</button>
+    <button role="tab" type="button" data-tab="order">Order</button>
+    <button role="tab" type="button" data-tab="log">Events</button>
+  </nav>
+
+  <section id="decide" aria-label="Decision">
+    <div id="now"><p id="says"></p><p id="why"></p></div>
+    <div id="call">
+      <div id="callTop"><h2 id="advice"></h2><span id="badge"></span></div>
+      <p id="reason"></p>
+      <div id="rejoin"><canvas id="rejoinc"></canvas><p id="rejoinText"></p></div>
+    </div>
+    <dl id="state">
+      <div><dt>Tyres</dt><dd><div id="corners"></div><p id="tyreText"></p></dd></div>
+      <div><dt>Fuel</dt><dd><div id="fuelBar"><i></i><b></b></div><p id="fuelText"></p></dd></div>
+      <div><dt>Pace</dt><dd><div id="pace"></div><p id="paceText"></p></dd></div>
+      <div><dt>Car</dt><dd><p id="carText"></p></dd></div>
+    </dl>
+    <button id="how" type="button">How the estimates work</button>
+  </section>
+
+  <section id="order" aria-label="Order in each class"></section>
+  <section id="log" aria-label="Events"></section>
+
+  <section id="plan" aria-label="Race plan">
+    <canvas id="planc" tabindex="0" role="slider" aria-label="Race time, jump to a moment" aria-valuemin="0"></canvas>
+    <div id="hover" hidden></div>
+  </section>
+</main>
+
+<dialog id="help">
+  <h2>How the estimates work</h2>
+  <p>Everything hatched, dashed or marked “about” is worked out here from the live feed. The rest is the feed itself.</p>
+  <ul>
+    <li><b>Laps to go</b> assume the car and the overall leader keep the pace of their last clean lap. The flag falls when the leader crosses the line after 60 minutes.</li>
+    <li><b>Fuel</b> compares the laps left in the tank at the current use with the laps to go.</li>
+    <li><b>Tyre life</b> continues the wear so far on this set up to 72 %, where grip falls away.</li>
+    <li><b>Wets or slicks</b> goes by the average water on track: slicks up to 10 %, a close call to 30 %, wets above that.</li>
+    <li><b>Cost of a stop</b> uses the pit lane time, tyre change and refuelling speed seen in earlier stops, minus the time to drive past the pits. Repairs are not included.</li>
+    <li><b>Where it rejoins</b> applies that cost to the gaps now and assumes nobody else stops.</li>
+  </ul>
+  <p id="credit"></p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<script src="../shared/screen/race.js"></script>
+<script src="../shared/screen/feed.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

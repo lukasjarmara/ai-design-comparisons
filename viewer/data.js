@@ -4,6 +4,27 @@
 // `open` limits which designs Compare starts with.
 const BRIEFS = [
   {
+    id: 'pitwall', name: 'Pitwall',
+    about: 'Two screens for Pitwall, a race simulator in which strategy scripts by the same models compete: a 3D race viewer and the strategist’s pit wall.',
+    rounds: [
+      { name: 'Race viewer', date: '23 Dec 2026', setup: 'Medium effort',
+        open: ['viewer-opus56', 'viewer-astra63'],
+        result: 'Opus was clearly best. Astra had a decent design but poor camera work, and Neon’s was a mess. Opus then improved its viewer over several rounds of feedback, and that version shows a later race.',
+        variants: [
+          { id: 'viewer-final', model: 'Claude Opus 5.6', tag: 'After feedback' },
+          { id: 'viewer-opus56', model: 'Claude Opus 5.6', tag: 'First version', time: 36.9, cost: '$6.29', pick: true },
+          { id: 'viewer-astra63', model: 'GPT-6.3 Astra', time: 7.9, cost: '$1.95' },
+          { id: 'viewer-neon4', model: 'Gemini 4 Neon', time: 12.1, cost: '$2.13' },
+        ] },
+      { name: 'Pit wall screen', date: '23 Dec 2026', setup: 'Medium effort',
+        variants: [
+          { id: 'screen-opus56', model: 'Claude Opus 5.6', time: 11.4, cost: '$3.10' },
+          { id: 'screen-astra63', model: 'GPT-6.3 Astra', time: 3.1, cost: '$0.61' },
+          { id: 'screen-neon4', model: 'Gemini 4 Neon', time: 5.8, cost: '$1.06' },
+        ] },
+    ],
+  },
+  {
     id: 'nachtlinie', name: 'Nachtlinie',
     about: 'Booking a berth on a night train from Munich to Trieste, with a timetable, coach map and ticket.',
     rounds: [
