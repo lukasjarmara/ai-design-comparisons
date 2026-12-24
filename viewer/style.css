@@ -110,6 +110,8 @@ body.comparing { display: flex; flex-direction: column; min-height: 100dvh; }
 .frame { overflow: hidden; background: #fff; outline: 1px solid var(--edge); }
 iframe { display: block; border: 0; transform-origin: 0 0; background: #fff; }
 
+.maker { padding: 20px var(--pad) 28px; border-top: 1px solid var(--edge); }
+
 @media (pointer: coarse) { :root { --hit: 44px; } .pane .tools > * { width: 44px; min-height: 44px; } }
 @media (max-width: 760px) {
   :root { --pad: 16px; }
