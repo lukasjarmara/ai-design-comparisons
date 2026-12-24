@@ -30,6 +30,14 @@ const AUDIT = `<section class="brief" data-audit><header><h2>Smart-contract audi
 <tr data-model="Claude Opus 5.5"><td>Claude Opus 5.5</td><td>1 of 5</td><td>1</td><td>100%</td></tr>
 <tr data-model="GPT-6.2 Sol"><td>GPT-6.2 Sol</td><td colspan="3">Blocked by its provider’s cyber policy</td></tr></tbody></table></div></section>`;
 
+const resultsOf = (r) => `<section class="round results"><header><div><h3>${esc(r.name)}</h3><time>${r.date}</time><span class="setup">, ${r.setup[0].toLowerCase() + r.setup.slice(1)}</span></div></header>
+  <p>${esc(r.result)} <a href="${r.link[1]}" target="_blank">${esc(r.link[0])}</a></p>
+  <table><thead><tr><td></td>${r.models.map((m) => `<th scope="col">${m.replace(/^\S+ /, (w) => `<span>${w}</span>`)}</th>`).join('')}</tr></thead>
+  ${r.groups.map((g) => `<tbody><tr><th scope="rowgroup" colspan="${r.models.length + 1}">${esc(g.name)}</th></tr>${g.rows.map(([label, ...values]) => {
+    const top = Math.max(...values);
+    return `<tr><th scope="row">${esc(label)}</th>${values.map((v) => (g.percent ? `<td${v === top ? ' class="lead"' : ''}>${v}%<i style="width:${v}%"></i></td>` : `<td>${v}</td>`)).join('')}</tr>`;
+  }).join('')}</tbody>`).join('')}</table></section>`;
+
 function drawIndex() {
   const only = $(':checked', filter).value;
   $('#briefs').innerHTML = BRIEFS.map((b) => {
@@ -41,7 +49,8 @@ function drawIndex() {
         <ul class="sheet">${shown.map((v) => `<li><a href="${link(b, [v.id])}"><img src="thumbs/${b.id}/${v.id}.webp" width="720" height="450" loading="lazy" alt="">${v.pick ? RING : ''}<strong>${v.model}</strong><span>${facts(v)}</span>${v.pick ? '<em>Lukas’s pick</em>' : ''}</a></li>`).join('')}</ul>
         ${r.result && !only ? `<p class="result">${esc(r.result)}</p>` : ''}</section>`;
     }).join('');
-    return rounds && `<section class="brief"><header><h2>${esc(b.name)}</h2><p>${esc(b.about)}</p><a href="briefs/${b.id}.txt" target="_blank">Read the brief</a></header><div class="rounds">${rounds}</div></section>`;
+    const results = b.results && (!only || b.results.models.includes(only)) ? resultsOf(b.results) : '';
+    return rounds && `<section class="brief"><header><h2>${esc(b.name)}</h2><p>${esc(b.about)}</p><a href="briefs/${b.id}.txt" target="_blank">Read the brief</a></header><div class="rounds">${rounds}${results}</div></section>`;
   }).join('') + AUDIT;
   const rows = [...document.querySelectorAll('[data-audit] tbody tr')];
   for (const row of rows) row.hidden = only && row.dataset.model !== only;

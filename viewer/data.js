@@ -6,6 +6,40 @@ const BRIEFS = [
   {
     id: 'pitwall', name: 'Pitwall',
     about: 'Two screens for Pitwall, a race simulator in which strategy scripts by the same models compete: a 3D race viewer and the strategist’s pit wall.',
+    results: {
+      name: 'Race results', date: '24 Dec 2026', setup: 'High effort, 1,386 simulated races on seven real tracks',
+      link: ['Scripts and full results', 'https://github.com/lukasjarmara/pitwall/tree/main/contest/round-4'],
+      result: 'Each model wrote one strategy script that enters a Hypercar and a GT3, sets them up, manages pace, tyres and fuel, and calls the pit stops. Astra’s led on every track and at every race length, by the most over 24 hours. Neon’s only came close to Opus’s in 20-minute sprints, where it finished ahead more often.',
+      models: ['GPT-6.3 Astra', 'Claude Opus 5.6', 'Gemini 4 Neon'],
+      groups: [
+        { name: 'Overall', rows: [
+          ['Rating (1500 is average)', 1642, 1510, 1348],
+          ['Rating last season', 1650, 1545, 1305],
+          ['Cars that retired, of 2,772', 15, 43, 18],
+          ['Time to write the script', '17 min', '62 min', '58 min'],
+          ['Cost of the script', '$10.79', '$5.71', '$11.82'],
+        ] },
+        { name: 'How often it finished ahead of the other two', percent: true, rows: [
+          ['All races', 77, 52, 21],
+        ] },
+        { name: 'By race length', percent: true, rows: [
+          ['20 minutes', 69, 39, 42],
+          ['1 hour', 70, 57, 23],
+          ['6 hours', 79, 56, 16],
+          ['6 hours with qualifying', 77, 56, 16],
+          ['24 hours', 91, 51, 8],
+        ] },
+        { name: 'By track', percent: true, rows: [
+          ['Le Mans', 73, 53, 24],
+          ['Monza', 69, 64, 17],
+          ['Spa', 72, 58, 20],
+          ['COTA', 83, 44, 23],
+          ['Fuji', 84, 48, 19],
+          ['Interlagos', 79, 47, 24],
+          ['Barcelona', 82, 49, 19],
+        ] },
+      ],
+    },
     rounds: [
       { name: 'Race viewer', date: '23 Dec 2026', setup: 'Medium effort',
         open: ['viewer-opus56', 'viewer-astra63'],
