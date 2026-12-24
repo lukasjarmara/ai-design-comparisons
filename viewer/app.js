@@ -34,8 +34,8 @@ const resultsOf = (r) => `<section class="round results"><header><div><h3>${esc(
   <p>${esc(r.result)} <a href="${r.link[1]}" target="_blank">${esc(r.link[0])}</a></p>
   <table><thead><tr><td></td>${r.models.map((m) => `<th scope="col">${m.replace(/^\S+ /, (w) => `<span>${w}</span>`)}</th>`).join('')}</tr></thead>
   ${r.groups.map((g) => `<tbody><tr><th scope="rowgroup" colspan="${r.models.length + 1}">${esc(g.name)}</th></tr>${g.rows.map(([label, ...values]) => {
-    const top = Math.max(...values);
-    return `<tr><th scope="row">${esc(label)}</th>${values.map((v) => (g.percent ? `<td${v === top ? ' class="lead"' : ''}>${v}%<i style="width:${v}%"></i></td>` : `<td>${v}</td>`)).join('')}</tr>`;
+    const now = values.map((v) => [v].flat().at(-1)), top = Math.max(...now), unit = g.percent ? '%' : '';
+    return `<tr><th scope="row">${esc(label)}</th>${values.map((v, i) => `<td${g.percent && now[i] === top ? ' class="lead"' : ''}>${[v].flat().join(' → ')}${unit}${g.percent ? [v].flat().map((x) => `<i style="width:${x}%"></i>`).join('') : ''}</td>`).join('')}</tr>`;
   }).join('')}</tbody>`).join('')}</table></section>`;
 
 function drawIndex() {

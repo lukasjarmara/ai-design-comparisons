@@ -66,7 +66,8 @@ th { font-weight: 600; }
 .results td, .results thead th { padding-right: 18px; }
 .results [scope=rowgroup] { padding-top: 24px; border-color: var(--ink); }
 .results [scope=row] { font-weight: 400; }
-.results td i { display: block; height: 4px; margin-top: 3px; background: var(--edge); }
+.results td i { display: block; height: 4px; margin-top: 2px; background: var(--soft, var(--edge)); }
+.results td i:not(:last-child) { background: var(--edge); }
 .results .lead { font-weight: 600; }
 .results .lead i { background: var(--pencil); }
 
@@ -118,8 +119,9 @@ iframe { display: block; border: 0; transform-origin: 0 0; background: #fff; }
   .brief { grid-template-columns: minmax(0, 1fr); }
   .brief > header { position: static; }
   .round, .sheet { width: 100%; }
-  .results tr > :first-child { width: 34%; }
-  .results td, .results thead th { padding-right: 10px; }
+  .results tr > :first-child { width: 26%; padding-right: 8px; }
+  .results td, .results thead th { padding-right: 4px; }
+  .results td { font-size: 13px; letter-spacing: -.02em; white-space: nowrap; }
   .results thead span { display: block; }
   .sheet { display: grid; grid-template-columns: 1fr 1fr; }
   .sheet li { width: auto; }
@@ -159,3 +161,4 @@ iframe { display: block; border: 0; transform-origin: 0 0; background: #fff; }
   .picker { position: static; }
   .panel { left: 12px; right: 12px; width: auto; }
 }
+@media (max-width: 370px) { .results td { white-space: normal; } }
