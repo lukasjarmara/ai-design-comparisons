@@ -40,6 +40,17 @@ const BRIEFS = [
           ['Barcelona', [68, 76], [45, 61], [17, 33]],
         ] },
       ],
+      why: {
+        name: 'Why Astra wins',
+        text: [
+          'Over 24 hours it gets more out of its engine. Engines start to fail below 62% health. Astra finishes with about 66% left and saves power mainly out of slow corners, where the tyres could not use it. Opus finishes with 70%, so it holds back more than it needs to.',
+          'Its car setup matters just as much, with less wing, taller gearing and more cooling than a car alone on track would want. But it only works with Astra’s way of driving: Opus gains almost nothing from the setup alone.',
+        ],
+        caption: 'Opus’s script with parts of Astra’s: time gained over 24 hours',
+        rows: [['Setup', 10], ['Setup and cornering', 55], ['Setup, cornering and engine use', 225], ['Astra’s own script', 260, true]],
+        after: 'With every part copied, Opus was level with Astra. Each time is the average of 84 races and could be off by 30 to 40 seconds. Neon loses mostly in the pits: with Astra’s pit plan it beat its own unchanged script in 70% of races.',
+        link: ['All the tests', 'https://github.com/lukasjarmara/pitwall/blob/main/contest/both-seasons/WHY-ASTRA.md'],
+      },
     },
     rounds: [
       { name: 'Race viewer', date: '23 Dec 2026', setup: 'Medium effort',

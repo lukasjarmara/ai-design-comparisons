@@ -30,13 +30,19 @@ const AUDIT = `<section class="brief" data-audit><header><h2>Smart-contract audi
 <tr data-model="Claude Opus 5.5"><td>Claude Opus 5.5</td><td>1 of 5</td><td>1</td><td>100%</td></tr>
 <tr data-model="GPT-6.2 Sol"><td>GPT-6.2 Sol</td><td colspan="3">Blocked by its provider’s cyber policy</td></tr></tbody></table></div></section>`;
 
+const whyOf = (w) => {
+  const full = Math.max(...w.rows.map((r) => r[1]));
+  return `<h4>${esc(w.name)}</h4>${w.text.map((x) => `<p>${esc(x)}</p>`).join('')}
+  <table class="steps"><caption>${esc(w.caption)}</caption><tbody>${w.rows.map(([label, v, own]) => `<tr${own ? ' class="lead"' : ''}><th scope="row">${esc(label)}</th><td>${v} s<i style="width:${100 * v / full}%"></i></td></tr>`).join('')}</tbody></table>
+  <p>${esc(w.after)} <a href="${w.link[1]}" target="_blank">${esc(w.link[0])}</a></p>`;
+};
 const resultsOf = (r) => `<section class="round results"><header><div><h3>${esc(r.name)}</h3><time>${r.date}</time><span class="setup">, ${r.setup[0].toLowerCase() + r.setup.slice(1)}</span></div></header>
   <p>${esc(r.result)} <a href="${r.link[1]}" target="_blank">${esc(r.link[0])}</a></p>
   <table><thead><tr><td></td>${r.models.map((m) => `<th scope="col">${m.replace(/^\S+ /, (w) => `<span>${w}</span>`)}</th>`).join('')}</tr></thead>
   ${r.groups.map((g) => `<tbody><tr><th scope="rowgroup" colspan="${r.models.length + 1}">${esc(g.name)}</th></tr>${g.rows.map(([label, ...values]) => {
     const now = values.map((v) => [v].flat().at(-1)), top = Math.max(...now), unit = g.percent ? '%' : '';
     return `<tr><th scope="row">${esc(label)}</th>${values.map((v, i) => `<td${g.percent && now[i] === top ? ' class="lead"' : ''}>${[v].flat().join(' → ')}${unit}${g.percent ? [v].flat().map((x) => `<i style="width:${x}%"></i>`).join('') : ''}</td>`).join('')}</tr>`;
-  }).join('')}</tbody>`).join('')}</table></section>`;
+  }).join('')}</tbody>`).join('')}</table>${r.why ? whyOf(r.why) : ''}</section>`;
 
 function drawIndex() {
   const only = $(':checked', filter).value;

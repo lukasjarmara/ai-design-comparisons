@@ -70,6 +70,10 @@ th { font-weight: 600; }
 .results td i:not(:last-child) { background: var(--edge); }
 .results .lead { font-weight: 600; }
 .results .lead i { background: var(--pencil); }
+.results h4 { margin: 36px 0 6px; font-size: 20px; line-height: 1.2; }
+.results p + p { margin-top: 8px; }
+.results .steps { margin: 18px 0 16px; }
+.results caption { text-align: left; font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid var(--ink); }
 
 /* Compare */
 #compare { display: contents; }
@@ -120,6 +124,7 @@ iframe { display: block; border: 0; transform-origin: 0 0; background: #fff; }
   .brief > header { position: static; }
   .round, .sheet { width: 100%; }
   .results tr > :first-child { width: 26%; padding-right: 8px; }
+  .results .steps tr > :first-child { width: 48%; }
   .results td, .results thead th { padding-right: 4px; }
   .results td { font-size: 13px; letter-spacing: -.02em; white-space: nowrap; }
   .results thead span { display: block; }
